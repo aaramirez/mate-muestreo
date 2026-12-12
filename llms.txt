@@ -1,0 +1,11 @@
+# Muestreo y control de calidad
+
+> Cómo se elige una muestra de una población finita y cómo se vigila un proceso: muestreo aleatorio simple, estratificado, sistemático, por conglomerados, en etapas y doble, estimadores de razón y regresión, marcos imperfectos, respuesta aleatorizada, captura-recaptura, gráficos de control y planes de muestreo de aceptación.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/mate-muestreo/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/mate-muestreo/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/mate-muestreo/temario.md)
