@@ -284,7 +284,7 @@ Por qué ninguna botella sale igual, qué es calidad y cuánto cuesta no tenerla
 - La variación en un proceso: causas comunes y causas asignables
 - Tolerancia estadística y capacidad del proceso: Cp y Cpk
 - Calidad de diseño y calidad de producto
-- Costos de calidad: de producción, de evaluación y de fallas
+- Costos de calidad: de prevención, de evaluación y de fallas
 - El control estadístico de calidad: objeto, instrumentos y secuencia
 
 **Laboratorios**
@@ -358,7 +358,7 @@ Usar la medición y no solo el sí o no, y vigilar una producción que no viene 
 - Por qué medir ahorra muestra frente a contar defectuosas
 - Procedimiento general con desviación conocida y desconocida
 - El procedimiento de Bowker y Goode
-- Sistemas de tablas: ABC-STD-414 (hoy ISO 3951)
+- Sistemas de tablas: MIL-STD-414 (hoy ANSI/ASQ Z1.9 e ISO 3951)
 - Producción continua: la dificultad de formar lotes
 - Planes de muestreo continuo de Dodge (CSP-1) para inspección por atributos
 

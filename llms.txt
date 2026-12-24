@@ -9,3 +9,29 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-muestreo/temario.md)
+
+## Parte 1 · Las bases del muestreo
+
+- [01. Elementos de muestreo](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.md)
+- [02. Muestreo aleatorio simple](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.md)
+- [03. Muestreo estratificado](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.md)
+- [04. Razón y regresión](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.md)
+
+## Parte 2 · Muestrear por grupos
+
+- [05. Muestreo sistemático](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.md)
+- [06. Conglomerados](https://aaramirez.github.io/mate-muestreo/06-conglomerados.md)
+- [07. Submuestreo](https://aaramirez.github.io/mate-muestreo/07-submuestreo.md)
+- [08. Muestreo doble](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.md)
+
+## Parte 3 · Cuando la realidad complica
+
+- [09. Marcos y errores ajenos](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.md)
+- [10. Respuesta aleatorizada y recaptura](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.md)
+
+## Parte 4 · Control estadístico de calidad
+
+- [11. Calidad y variación](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.md)
+- [12. Gráficos de control](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.md)
+- [13. Aceptación por atributos](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.md)
+- [14. Variables y producción continua](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.md)
