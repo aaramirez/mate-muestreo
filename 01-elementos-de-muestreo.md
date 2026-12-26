@@ -134,7 +134,7 @@ Con la **indicadora de inclusión** (*inclusion indicator*) $I_i=\mathbf 1\{i\in
 
 **Proposición 1.3** (la suma de las probabilidades de inclusión). En cualquier diseño, $\sum_{i\in U}\pi_i=E(|s|)$, el **tamaño esperado** (*expected size*, el promedio de $|s|$ sobre las muestras posibles) de la muestra. En un diseño de tamaño fijo $n$, $\sum_{i}\pi_i=n$, $\sum_{j\ne i}\pi_{ij}=(n-1)\pi_i$ y $\sum_{j\in U}\Delta_{ij}=0$ para cada $i$.
 
-**Demostración · [Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi).** El tamaño de la muestra es $|s|=\sum_iI_i$, y al tomar esperanza, $E|s|=\sum_i\pi_i$. Si el tamaño es fijo, $|s|=n$ con probabilidad 1 y $\sum_i\pi_i=n$. Además $I_i\sum_jI_j=I_i\,n$, y al tomar esperanza $\sum_{j}\pi_{ij}=n\pi_i$; como el término $j=i$ vale $\pi_i$, queda $\sum_{j\ne i}\pi_{ij}=(n-1)\pi_i$. Por último $\sum_j\Delta_{ij}=\sum_j\pi_{ij}-\pi_i\sum_j\pi_j=n\pi_i-\pi_in=0$. $\blacksquare$
+**Demostración · [Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi).** El tamaño de la muestra es $|s|=\sum_iI_i$, y al tomar esperanza, $E|s|=\sum_i\pi_i$. Si el tamaño es fijo, $|s|=n$ con probabilidad 1 y $\sum_i\pi_i=n$. Además $I_i\sum_jI_j=I_i\,n$, y al tomar esperanza $\sum_{j}\pi_{ij}=n\pi_i$; como el término $j=i$ vale $\pi_i$, queda $\sum_{j\ne i}\pi_{ij}=(n-1)\pi_i$. Por último $\sum_j\Delta_{ij}=\sum_j\pi_{ij}-\pi_i\sum_j\pi_j=n\pi_i-\pi_in=0$.
 
 ∎
 
@@ -150,7 +150,7 @@ que exige $\pi_i>0$ para todo $i$ (si no, hay unidades que ninguna muestra ve). 
 
 **Teorema 1.4** (Horvitz-Thompson es insesgado para el total). Si $\pi_i>0$ para todo $i\in U$, entonces $E(\hat Y_{HT})=Y=\sum_{i\in U}y_i$, para **cualquier** diseño.
 
-**Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ht-insesgado).** Los $y_i$ y los $\pi_i$ son constantes; solo $I_i$ es aleatoria. Por la linealidad de la esperanza en la última forma de [(1.2)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-ht), $E(\hat Y_{HT})=\sum_{i\in U}\dfrac{y_i}{\pi_i}E(I_i)=\sum_{i\in U}\dfrac{y_i}{\pi_i}\pi_i=\sum_{i\in U}y_i$. $\blacksquare$
+**Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ht-insesgado).** Los $y_i$ y los $\pi_i$ son constantes; solo $I_i$ es aleatoria. Por la linealidad de la esperanza en la última forma de [(1.2)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-ht), $E(\hat Y_{HT})=\sum_{i\in U}\dfrac{y_i}{\pi_i}E(I_i)=\sum_{i\in U}\dfrac{y_i}{\pi_i}\pi_i=\sum_{i\in U}y_i$.
 
 ∎
 
@@ -188,7 +188,7 @@ $$
 \operatorname{Var}(\hat Y_{HT})=-\frac12\sum_{i\ne j}\Delta_{ij}\Big(\frac{y_i}{\pi_i}-\frac{y_j}{\pi_j}\Big)^2 \quad\text{(forma de Sen-Yates-Grundy)}.\tag{1.4}
 $$
 
-**Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-var-ht).** Con $z_i=y_i/\pi_i$, $\operatorname{Var}\big(\sum_iI_iz_i\big)=\sum_i\sum_jz_iz_j\operatorname{Cov}(I_i,I_j)=\sum_i\sum_j\Delta_{ij}z_iz_j$. Para $j=i$, $\Delta_{ii}=\pi_i-\pi_i^2=\pi_i(1-\pi_i)$ y $z_i^2\Delta_{ii}=y_i^2(1-\pi_i)/\pi_i$. Para $j\ne i$, $\Delta_{ij}z_iz_j=(\pi_{ij}/(\pi_i\pi_j)-1)y_iy_j$. Eso prueba [(1.3)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-var-ht). Para [(1.4)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-syg), desarrolla $-\frac12\sum_i\sum_j\Delta_{ij}(z_i-z_j)^2=-\frac12\sum_i z_i^2\sum_j\Delta_{ij}-\frac12\sum_jz_j^2\sum_i\Delta_{ij}+\sum_i\sum_j\Delta_{ij}z_iz_j$; los dos primeros términos valen cero porque $\sum_j\Delta_{ij}=0$ en un diseño de tamaño fijo ([Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi)), y el tercero es la varianza. El término $i=j$ de $(z_i-z_j)^2$ es cero, y por eso la suma de la forma de Sen-Yates-Grundy es solo sobre $i\ne j$. $\blacksquare$
+**Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-var-ht).** Con $z_i=y_i/\pi_i$, $\operatorname{Var}\big(\sum_iI_iz_i\big)=\sum_i\sum_jz_iz_j\operatorname{Cov}(I_i,I_j)=\sum_i\sum_j\Delta_{ij}z_iz_j$. Para $j=i$, $\Delta_{ii}=\pi_i-\pi_i^2=\pi_i(1-\pi_i)$ y $z_i^2\Delta_{ii}=y_i^2(1-\pi_i)/\pi_i$. Para $j\ne i$, $\Delta_{ij}z_iz_j=(\pi_{ij}/(\pi_i\pi_j)-1)y_iy_j$. Eso prueba [(1.3)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-var-ht). Para [(1.4)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-syg), desarrolla $-\frac12\sum_i\sum_j\Delta_{ij}(z_i-z_j)^2=-\frac12\sum_i z_i^2\sum_j\Delta_{ij}-\frac12\sum_jz_j^2\sum_i\Delta_{ij}+\sum_i\sum_j\Delta_{ij}z_iz_j$; los dos primeros términos valen cero porque $\sum_j\Delta_{ij}=0$ en un diseño de tamaño fijo ([Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi)), y el tercero es la varianza. El término $i=j$ de $(z_i-z_j)^2$ es cero, y por eso la suma de la forma de Sen-Yates-Grundy es solo sobre $i\ne j$.
 
 ∎
 
@@ -374,7 +374,7 @@ El **error de muestreo** (*sampling error*) de una muestra es $\hat\theta(s)-\th
 
 **Proposición 1.6** (el error cuadrático medio). Si $\hat\theta$ tiene varianza finita, su **error cuadrático medio** (*mean squared error*, ECM) es $\operatorname{ECM}(\hat\theta)=E\big[(\hat\theta-\theta)^2\big]=\operatorname{Var}(\hat\theta)+B(\hat\theta)^2$.
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ecm).** Suma y resta $E(\hat\theta)$: $\hat\theta-\theta=\big(\hat\theta-E\hat\theta\big)+B$. Al elevar al cuadrado, el término cruzado es $2B\,E\big[\hat\theta-E\hat\theta\big]=0$, y queda $\operatorname{Var}(\hat\theta)+B^2$. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ecm).** Suma y resta $E(\hat\theta)$: $\hat\theta-\theta=\big(\hat\theta-E\hat\theta\big)+B$. Al elevar al cuadrado, el término cruzado es $2B\,E\big[\hat\theta-E\hat\theta\big]=0$, y queda $\operatorname{Var}(\hat\theta)+B^2$.
 
 ∎
 

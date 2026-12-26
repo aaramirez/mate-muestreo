@@ -61,7 +61,7 @@ $$
 \lambda(1-\lambda)=(2p-1)\pi\,[p-(1-p)]-(2p-1)^2\pi^2+p(1-p)=(2p-1)^2\pi(1-\pi)+p(1-p).
 $$
 
-Dividido entre $n(2p-1)^2$ da [(10.3)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-var-warner). Para la varianza estimada, $E[\hat\lambda(1-\hat\lambda)]=\lambda(1-\lambda)(1-1/n)$, así que dividir entre $n-1$ en lugar de $n$ la hace insesgada. $\blacksquare$
+Dividido entre $n(2p-1)^2$ da [(10.3)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-var-warner). Para la varianza estimada, $E[\hat\lambda(1-\hat\lambda)]=\lambda(1-\lambda)(1-1/n)$, así que dividir entre $n-1$ en lugar de $n$ la hace insesgada.
 
 ∎
 
@@ -178,7 +178,7 @@ $$
 \operatorname{Var}(\hat\pi)=\frac{\lambda(1-\lambda)}{n\,p'^2}.\tag{10.4}
 $$
 
-**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-teo-unrel).** Las $n$ respuestas son independientes y dan sí con probabilidad $\lambda=p'\pi+(1-p')\pi_Y$, así que $E(\hat\lambda)=\lambda$ y $\operatorname{Var}(\hat\lambda)=\lambda(1-\lambda)/n$. Despejando, $E(\hat\pi)=[\lambda-(1-p')\pi_Y]/p'=\pi$, y como $\hat\pi$ es $\hat\lambda/p'$ más una constante, su varianza es la de $\hat\lambda$ dividida entre $p'^2$. $\blacksquare$
+**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-teo-unrel).** Las $n$ respuestas son independientes y dan sí con probabilidad $\lambda=p'\pi+(1-p')\pi_Y$, así que $E(\hat\lambda)=\lambda$ y $\operatorname{Var}(\hat\lambda)=\lambda(1-\lambda)/n$. Despejando, $E(\hat\pi)=[\lambda-(1-p')\pi_Y]/p'=\pi$, y como $\hat\pi$ es $\hat\lambda/p'$ más una constante, su varianza es la de $\hat\lambda$ dividida entre $p'^2$.
 
 ∎
 
@@ -188,7 +188,7 @@ Para comparar justo hay que fijar la protección $\varepsilon$ y ver cuál varia
 
 **Proposición 10.5** (Warner y la no relacionada con $\pi_Y=\tfrac12$). Con $\pi_Y=\tfrac12$ el modelo de pregunta no relacionada con probabilidad $p'$ es el de Warner con $p=(1+p')/2$: mismas respuestas, misma protección, misma varianza.
 
-**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-unrel).** Con $\pi_Y=\tfrac12$ la probabilidad de sí es $\lambda=p'\pi+(1-p')/2$. En Warner con $p=(1+p')/2$, $2p-1=p'$ y $1-p=(1-p')/2$, y [(10.1)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-lambda) da $\lambda=p'\pi+(1-p')/2$, la misma. Dos modelos con la misma $\lambda$ en función de $\pi$ y las mismas $n$ respuestas independientes dan los mismos estimadores y la misma varianza. $\blacksquare$
+**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-unrel).** Con $\pi_Y=\tfrac12$ la probabilidad de sí es $\lambda=p'\pi+(1-p')/2$. En Warner con $p=(1+p')/2$, $2p-1=p'$ y $1-p=(1-p')/2$, y [(10.1)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-lambda) da $\lambda=p'\pi+(1-p')/2$, la misma. Dos modelos con la misma $\lambda$ en función de $\pi$ y las mismas $n$ respuestas independientes dan los mismos estimadores y la misma varianza.
 
 ∎
 
@@ -236,7 +236,7 @@ $$
 \frac{L(N)}{L(N-1)}=\frac{N-M}{N-M-n+m}\cdot\frac{N-n}{N}.
 $$
 
-Es mayor o igual que 1 si y solo si $(N-M)(N-n)\ge N(N-M-n+m)$. Desarrollando, $N^2-N(M+n)+Mn\ge N^2-N(M+n)+Nm$, es decir $Mn\ge Nm$, o sea $N\le Mn/m$. Entonces $L$ no decrece hasta que $N$ pasa de $Mn/m$. $\blacksquare$
+Es mayor o igual que 1 si y solo si $(N-M)(N-n)\ge N(N-M-n+m)$. Desarrollando, $N^2-N(M+n)+Mn\ge N^2-N(M+n)+Nm$, es decir $Mn\ge Nm$, o sea $N\le Mn/m$. Entonces $L$ no decrece hasta que $N$ pasa de $Mn/m$.
 
 ∎
 
@@ -276,7 +276,7 @@ $$
 E\!\left[\frac{(M+1)(n+1)}{m+1}\right]=(N+1)-(n+1)\frac{\binom{N-M}{n+1}}{\binom Nn}.
 $$
 
-Restar 1 da [(10.7)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-sesgo-chapman). El binomial $\binom{N-M}{n+1}$ es cero cuando $N-M<n+1$, es decir $M+n\ge N$. $\blacksquare$
+Restar 1 da [(10.7)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-sesgo-chapman). El binomial $\binom{N-M}{n+1}$ es cero cuando $N-M<n+1$, es decir $M+n\ge N$.
 
 ∎
 
@@ -313,7 +313,7 @@ $$
 \frac{(N-M)+M(1-d)\,c}{c\,(1-d)(1-l)}.\tag{10.9}
 $$
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-supuestos).** Sea $q$ la probabilidad de capturar a un pez no marcado. Se capturan $q(N-M)$ no marcados y $cqM(1-d)$ marcados vivos, de los que se reconocen $m=cqM(1-d)(1-l)$. El total capturado es $n=q(N-M)+cqM(1-d)$. Entonces $Mn/m=\big[(N-M)+cM(1-d)\big]\big/\big[c(1-d)(1-l)\big]$. $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-supuestos).** Sea $q$ la probabilidad de capturar a un pez no marcado. Se capturan $q(N-M)$ no marcados y $cqM(1-d)$ marcados vivos, de los que se reconocen $m=cqM(1-d)(1-l)$. El total capturado es $n=q(N-M)+cqM(1-d)$. Entonces $Mn/m=\big[(N-M)+cM(1-d)\big]\big/\big[c(1-d)(1-l)\big]$.
 
 ∎
 

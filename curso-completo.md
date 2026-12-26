@@ -504,7 +504,7 @@ Con la **indicadora de inclusión** (*inclusion indicator*) $I_i=\mathbf 1\{i\in
 
 **Proposición 1.3** (la suma de las probabilidades de inclusión). En cualquier diseño, $\sum_{i\in U}\pi_i=E(|s|)$, el **tamaño esperado** (*expected size*, el promedio de $|s|$ sobre las muestras posibles) de la muestra. En un diseño de tamaño fijo $n$, $\sum_{i}\pi_i=n$, $\sum_{j\ne i}\pi_{ij}=(n-1)\pi_i$ y $\sum_{j\in U}\Delta_{ij}=0$ para cada $i$.
 
-**Demostración · [Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi).** El tamaño de la muestra es $|s|=\sum_iI_i$, y al tomar esperanza, $E|s|=\sum_i\pi_i$. Si el tamaño es fijo, $|s|=n$ con probabilidad 1 y $\sum_i\pi_i=n$. Además $I_i\sum_jI_j=I_i\,n$, y al tomar esperanza $\sum_{j}\pi_{ij}=n\pi_i$; como el término $j=i$ vale $\pi_i$, queda $\sum_{j\ne i}\pi_{ij}=(n-1)\pi_i$. Por último $\sum_j\Delta_{ij}=\sum_j\pi_{ij}-\pi_i\sum_j\pi_j=n\pi_i-\pi_in=0$. $\blacksquare$
+**Demostración · [Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi).** El tamaño de la muestra es $|s|=\sum_iI_i$, y al tomar esperanza, $E|s|=\sum_i\pi_i$. Si el tamaño es fijo, $|s|=n$ con probabilidad 1 y $\sum_i\pi_i=n$. Además $I_i\sum_jI_j=I_i\,n$, y al tomar esperanza $\sum_{j}\pi_{ij}=n\pi_i$; como el término $j=i$ vale $\pi_i$, queda $\sum_{j\ne i}\pi_{ij}=(n-1)\pi_i$. Por último $\sum_j\Delta_{ij}=\sum_j\pi_{ij}-\pi_i\sum_j\pi_j=n\pi_i-\pi_in=0$.
 
 ∎
 
@@ -520,7 +520,7 @@ que exige $\pi_i>0$ para todo $i$ (si no, hay unidades que ninguna muestra ve). 
 
 **Teorema 1.4** (Horvitz-Thompson es insesgado para el total). Si $\pi_i>0$ para todo $i\in U$, entonces $E(\hat Y_{HT})=Y=\sum_{i\in U}y_i$, para **cualquier** diseño.
 
-**Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ht-insesgado).** Los $y_i$ y los $\pi_i$ son constantes; solo $I_i$ es aleatoria. Por la linealidad de la esperanza en la última forma de [(1.2)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-ht), $E(\hat Y_{HT})=\sum_{i\in U}\dfrac{y_i}{\pi_i}E(I_i)=\sum_{i\in U}\dfrac{y_i}{\pi_i}\pi_i=\sum_{i\in U}y_i$. $\blacksquare$
+**Demostración · [Teorema 1.4](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ht-insesgado).** Los $y_i$ y los $\pi_i$ son constantes; solo $I_i$ es aleatoria. Por la linealidad de la esperanza en la última forma de [(1.2)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-ht), $E(\hat Y_{HT})=\sum_{i\in U}\dfrac{y_i}{\pi_i}E(I_i)=\sum_{i\in U}\dfrac{y_i}{\pi_i}\pi_i=\sum_{i\in U}y_i$.
 
 ∎
 
@@ -558,7 +558,7 @@ $$
 \operatorname{Var}(\hat Y_{HT})=-\frac12\sum_{i\ne j}\Delta_{ij}\Big(\frac{y_i}{\pi_i}-\frac{y_j}{\pi_j}\Big)^2 \quad\text{(forma de Sen-Yates-Grundy)}.\tag{1.4}
 $$
 
-**Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-var-ht).** Con $z_i=y_i/\pi_i$, $\operatorname{Var}\big(\sum_iI_iz_i\big)=\sum_i\sum_jz_iz_j\operatorname{Cov}(I_i,I_j)=\sum_i\sum_j\Delta_{ij}z_iz_j$. Para $j=i$, $\Delta_{ii}=\pi_i-\pi_i^2=\pi_i(1-\pi_i)$ y $z_i^2\Delta_{ii}=y_i^2(1-\pi_i)/\pi_i$. Para $j\ne i$, $\Delta_{ij}z_iz_j=(\pi_{ij}/(\pi_i\pi_j)-1)y_iy_j$. Eso prueba [(1.3)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-var-ht). Para [(1.4)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-syg), desarrolla $-\frac12\sum_i\sum_j\Delta_{ij}(z_i-z_j)^2=-\frac12\sum_i z_i^2\sum_j\Delta_{ij}-\frac12\sum_jz_j^2\sum_i\Delta_{ij}+\sum_i\sum_j\Delta_{ij}z_iz_j$; los dos primeros términos valen cero porque $\sum_j\Delta_{ij}=0$ en un diseño de tamaño fijo ([Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi)), y el tercero es la varianza. El término $i=j$ de $(z_i-z_j)^2$ es cero, y por eso la suma de la forma de Sen-Yates-Grundy es solo sobre $i\ne j$. $\blacksquare$
+**Demostración · [Teorema 1.5](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-var-ht).** Con $z_i=y_i/\pi_i$, $\operatorname{Var}\big(\sum_iI_iz_i\big)=\sum_i\sum_jz_iz_j\operatorname{Cov}(I_i,I_j)=\sum_i\sum_j\Delta_{ij}z_iz_j$. Para $j=i$, $\Delta_{ii}=\pi_i-\pi_i^2=\pi_i(1-\pi_i)$ y $z_i^2\Delta_{ii}=y_i^2(1-\pi_i)/\pi_i$. Para $j\ne i$, $\Delta_{ij}z_iz_j=(\pi_{ij}/(\pi_i\pi_j)-1)y_iy_j$. Eso prueba [(1.3)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-var-ht). Para [(1.4)](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#eq:mue01-syg), desarrolla $-\frac12\sum_i\sum_j\Delta_{ij}(z_i-z_j)^2=-\frac12\sum_i z_i^2\sum_j\Delta_{ij}-\frac12\sum_jz_j^2\sum_i\Delta_{ij}+\sum_i\sum_j\Delta_{ij}z_iz_j$; los dos primeros términos valen cero porque $\sum_j\Delta_{ij}=0$ en un diseño de tamaño fijo ([Proposición 1.3](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-suma-pi)), y el tercero es la varianza. El término $i=j$ de $(z_i-z_j)^2$ es cero, y por eso la suma de la forma de Sen-Yates-Grundy es solo sobre $i\ne j$.
 
 ∎
 
@@ -744,7 +744,7 @@ El **error de muestreo** (*sampling error*) de una muestra es $\hat\theta(s)-\th
 
 **Proposición 1.6** (el error cuadrático medio). Si $\hat\theta$ tiene varianza finita, su **error cuadrático medio** (*mean squared error*, ECM) es $\operatorname{ECM}(\hat\theta)=E\big[(\hat\theta-\theta)^2\big]=\operatorname{Var}(\hat\theta)+B(\hat\theta)^2$.
 
-**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ecm).** Suma y resta $E(\hat\theta)$: $\hat\theta-\theta=\big(\hat\theta-E\hat\theta\big)+B$. Al elevar al cuadrado, el término cruzado es $2B\,E\big[\hat\theta-E\hat\theta\big]=0$, y queda $\operatorname{Var}(\hat\theta)+B^2$. $\blacksquare$
+**Demostración · [Proposición 1.6](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html#mue01-ecm).** Suma y resta $E(\hat\theta)$: $\hat\theta-\theta=\big(\hat\theta-E\hat\theta\big)+B$. Al elevar al cuadrado, el término cruzado es $2B\,E\big[\hat\theta-E\hat\theta\big]=0$, y queda $\operatorname{Var}(\hat\theta)+B^2$.
 
 ∎
 
@@ -898,7 +898,7 @@ $$
 \pi_i=\frac{\binom{N-1}{n-1}}{\binom Nn}=\frac{(N-1)!}{(n-1)!\,(N-n)!}\cdot\frac{n!\,(N-n)!}{N!}=\frac nN .
 $$
 
-Las que contienen a $i$ y a $j$ son $\binom{N-2}{n-2}$, y de la misma forma $\pi_{ij}=\binom{N-2}{n-2}/\binom Nn=\dfrac{n(n-1)}{N(N-1)}$. $\blacksquare$
+Las que contienen a $i$ y a $j$ son $\binom{N-2}{n-2}$, y de la misma forma $\pi_{ij}=\binom{N-2}{n-2}/\binom Nn=\dfrac{n(n-1)}{N(N-1)}$.
 
 ∎
 
@@ -934,7 +934,7 @@ Los estimadores naturales son los del cap. 1 con $\pi_i=n/N$: el promedio de la 
 
 **Teorema 2.4** (media y total insesgados). En el MAS, $E(\bar y)=\bar Y$ y $E(\hat Y)=Y$.
 
-**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-insesgado).** $\hat Y=N\bar y=\sum_s y_i/\pi_i$ con $\pi_i=n/N$ es el estimador de Horvitz-Thompson, insesgado por el [cap. 1](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html); y $\bar y=\hat Y/N$. Directamente: $\bar y=\frac1n\sum_{i\in U}I_iy_i$ y $E\bar y=\frac1n\sum_i\frac nNy_i=\bar Y$. $\blacksquare$
+**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-insesgado).** $\hat Y=N\bar y=\sum_s y_i/\pi_i$ con $\pi_i=n/N$ es el estimador de Horvitz-Thompson, insesgado por el [cap. 1](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html); y $\bar y=\hat Y/N$. Directamente: $\bar y=\frac1n\sum_{i\in U}I_iy_i$ y $E\bar y=\frac1n\sum_i\frac nNy_i=\bar Y$.
 
 ∎
 
@@ -958,7 +958,7 @@ $$
 \operatorname{Var}\Big(\sum_UI_iy_i\Big)=f(1-f)\Big[\sum_Uy_i^2-\frac1{N-1}\sum_{i\ne j}y_iy_j\Big].
 $$
 
-Con $\sum_{i\ne j}y_iy_j=Y^2-\sum_Uy_i^2$ el corchete es $\frac N{N-1}\big[\sum_Uy_i^2-Y^2/N\big]=\frac N{N-1}\sum_U(y_i-\bar Y)^2=NS^2$. Así $\operatorname{Var}(\sum_sy_i)=f(1-f)NS^2$, y al dividir entre $n^2$: $\operatorname{Var}(\bar y)=\dfrac{f(1-f)NS^2}{n^2}=\dfrac{(1-f)S^2}n$, porque $fN=n$. La del total es $N^2$ veces esa. $\blacksquare$
+Con $\sum_{i\ne j}y_iy_j=Y^2-\sum_Uy_i^2$ el corchete es $\frac N{N-1}\big[\sum_Uy_i^2-Y^2/N\big]=\frac N{N-1}\sum_U(y_i-\bar Y)^2=NS^2$. Así $\operatorname{Var}(\sum_sy_i)=f(1-f)NS^2$, y al dividir entre $n^2$: $\operatorname{Var}(\bar y)=\dfrac{f(1-f)NS^2}{n^2}=\dfrac{(1-f)S^2}n$, porque $fN=n$. La del total es $N^2$ veces esa.
 
 ∎
 
@@ -972,7 +972,7 @@ $$
 E\big[(n-1)s^2\big]=f(N-1)S^2+n\bar Y^2-(1-f)S^2-n\bar Y^2=S^2\big[n-f-1+f\big]=(n-1)S^2,
 $$
 
-usando $f(N-1)=n-f$. Dividir entre $n-1$ da $E(s^2)=S^2$, y multiplicar por $(1-f)/n$ da el segundo resultado. $\blacksquare$
+usando $f(N-1)=n-f$. Dividir entre $n-1$ da $E(s^2)=S^2$, y multiplicar por $(1-f)/n$ da el segundo resultado.
 
 ∎
 
@@ -1052,7 +1052,7 @@ $$
 
 Para una proporción, $S^2\approx P(1-P)\le\tfrac14$, con máximo en $P=\tfrac12$.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-n).** $z^2(1-n/N)S^2/n\le e^2$ se escribe $z^2S^2(\tfrac1n-\tfrac1N)\le e^2$, es decir $\tfrac1n\le\tfrac{e^2}{z^2S^2}+\tfrac1N=\tfrac1{n_0}+\tfrac1N$. Se invierte. Para la proporción, $P(1-P)=\tfrac14-(P-\tfrac12)^2\le\tfrac14$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-n).** $z^2(1-n/N)S^2/n\le e^2$ se escribe $z^2S^2(\tfrac1n-\tfrac1N)\le e^2$, es decir $\tfrac1n\le\tfrac{e^2}{z^2S^2}+\tfrac1N=\tfrac1{n_0}+\tfrac1N$. Se invierte. Para la proporción, $P(1-P)=\tfrac14-(P-\tfrac12)^2\le\tfrac14$.
 
 ∎
 
@@ -1097,7 +1097,7 @@ $$
 \operatorname{Var}(\bar y_d)=S_d^2\,E\Big[\frac1{n_d}-\frac1{N_d}\Big]\approx\frac{(1-f)S_d^2}{nP_d}.\tag{2.5}
 $$
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-dominio).** Las muestras de tamaño $n$ cuyo conjunto de miembros del grupo es $s_d$ (con $|s_d|=m$) son $\binom{N-N_d}{n-m}$ para cada $s_d$, el mismo número, así que dado $n_d=m$ todas las $s_d$ de tamaño $m$ son igual de probables: un MAS del grupo. Aplicar a ese MAS el teorema de la varianza de este capítulo, con $N_d$ en lugar de $N$ y $m$ en lugar de $n$, da la varianza condicional, y la esperanza condicional $\bar Y_d$ no depende de $n_d$, así que la esperanza total es $\bar Y_d$. La varianza total es la esperanza de la condicional (más la varianza de la esperanza condicional, que es cero). La aproximación pone $n_d\approx nP_d$ en $1/n_d$, y $\frac1{nP_d}-\frac1{N_d}=\frac{1-f}{nP_d}$. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-dominio).** Las muestras de tamaño $n$ cuyo conjunto de miembros del grupo es $s_d$ (con $|s_d|=m$) son $\binom{N-N_d}{n-m}$ para cada $s_d$, el mismo número, así que dado $n_d=m$ todas las $s_d$ de tamaño $m$ son igual de probables: un MAS del grupo. Aplicar a ese MAS el teorema de la varianza de este capítulo, con $N_d$ en lugar de $N$ y $m$ en lugar de $n$, da la varianza condicional, y la esperanza condicional $\bar Y_d$ no depende de $n_d$, así que la esperanza total es $\bar Y_d$. La varianza total es la esperanza de la condicional (más la varianza de la esperanza condicional, que es cero). La aproximación pone $n_d\approx nP_d$ en $1/n_d$, y $\frac1{nP_d}-\frac1{N_d}=\frac{1-f}{nP_d}$.
 
 ∎
 
@@ -1368,7 +1368,7 @@ $$
 
 Un estimador insesgado de ella se obtiene cambiando cada $S_h^2$ por $s_h^2$, si todos los $n_h\ge2$.
 
-**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#mue03-var-est).** Dentro del estrato $h$ la muestra es aleatoria simple de tamaño $n_h$, así que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) $E(\bar y_h)=\bar Y_h$ y $\operatorname{Var}(\bar y_h)=(1-f_h)S_h^2/n_h$, y $s_h^2$ es insesgado para $S_h^2$. Por linealidad, $E(\bar y_{st})=\sum_hW_h\bar Y_h=\bar Y$. Los sorteos de estratos distintos son independientes, y la varianza de una suma de variables independientes es la suma de las varianzas: $\operatorname{Var}(\bar y_{st})=\sum_hW_h^2\operatorname{Var}(\bar y_h)$, que es el primer miembro de [(3.2)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-var). Para la segunda igualdad, $W_h^2(1-f_h)S_h^2/n_h=W_h^2S_h^2/n_h-W_h^2S_h^2/N_h$ y $W_h^2/N_h=W_h/N$. La insesgadez del estimador de varianza viene de $E(s_h^2)=S_h^2$. $\blacksquare$
+**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#mue03-var-est).** Dentro del estrato $h$ la muestra es aleatoria simple de tamaño $n_h$, así que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) $E(\bar y_h)=\bar Y_h$ y $\operatorname{Var}(\bar y_h)=(1-f_h)S_h^2/n_h$, y $s_h^2$ es insesgado para $S_h^2$. Por linealidad, $E(\bar y_{st})=\sum_hW_h\bar Y_h=\bar Y$. Los sorteos de estratos distintos son independientes, y la varianza de una suma de variables independientes es la suma de las varianzas: $\operatorname{Var}(\bar y_{st})=\sum_hW_h^2\operatorname{Var}(\bar y_h)$, que es el primer miembro de [(3.2)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-var). Para la segunda igualdad, $W_h^2(1-f_h)S_h^2/n_h=W_h^2S_h^2/n_h-W_h^2S_h^2/N_h$ y $W_h^2/N_h=W_h/N$. La insesgadez del estimador de varianza viene de $E(s_h^2)=S_h^2$.
 
 ∎
 
@@ -1414,7 +1414,7 @@ $$
 \Big(\sum_hW_hS_h\sqrt{c_h}\Big)^2=\Big(\sum_ha_hb_h\Big)^2\le\Big(\sum_h\frac{W_h^2S_h^2}{n_h}\Big)\Big(\sum_hc_hn_h\Big)=V_0\,C' .
 $$
 
-Entonces $V_0\ge(\sum_hW_hS_h\sqrt{c_h})^2/C'$ para **toda** asignación con ese costo, y la igualdad ocurre si y solo si $a$ y $b$ son proporcionales: $W_hS_h/\sqrt{n_h}=\kappa\sqrt{c_hn_h}$, es decir $n_h=W_hS_h/(\kappa\sqrt{c_h})$. La constante $\kappa$ sale de la restricción: $\sum c_hn_h=\kappa^{-1}\sum W_hS_h\sqrt{c_h}=C'$, y sustituyendo queda [(3.3)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-opt). Con $c_h=1$ y $C'=n$ se obtiene el caso de Neyman. $\blacksquare$
+Entonces $V_0\ge(\sum_hW_hS_h\sqrt{c_h})^2/C'$ para **toda** asignación con ese costo, y la igualdad ocurre si y solo si $a$ y $b$ son proporcionales: $W_hS_h/\sqrt{n_h}=\kappa\sqrt{c_hn_h}$, es decir $n_h=W_hS_h/(\kappa\sqrt{c_h})$. La constante $\kappa$ sale de la restricción: $\sum c_hn_h=\kappa^{-1}\sum W_hS_h\sqrt{c_h}=C'$, y sustituyendo queda [(3.3)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-opt). Con $c_h=1$ y $C'=n$ se obtiene el caso de Neyman.
 
 ∎
 
@@ -1484,7 +1484,7 @@ $$
 (N-1)\Big(S^2-\sum_hW_hS_h^2\Big)=\sum_hW_hS_h^2-\sum_hS_h^2+N\sum_hW_h(\bar Y_h-\bar Y)^2,
 $$
 
-y como $\sum_hW_hS_h^2-\sum_hS_h^2=-\sum_h(1-W_h)S_h^2$, se obtiene [(3.5)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-dif). $\blacksquare$
+y como $\sum_hW_hS_h^2-\sum_hS_h^2=-\sum_h(1-W_h)S_h^2$, se obtiene [(3.5)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-dif).
 
 ∎
 
@@ -1537,7 +1537,7 @@ $$
 \sum_hW_hS_h\approx\frac1{\sqrt{12}}\int g(x)\,w(x)\,dx,\qquad\text{con la restricción}\qquad\int\frac{dx}{w(x)}=L .
 $$
 
-Se minimiza con un multiplicador de Lagrange (*Lagrange multiplier*, un número auxiliar $\lambda$ que mete la restricción en lo que se minimiza): el lagrangiano es $g\,w+\lambda/w$ y su derivada respecto de $w$, $g-\lambda/w^2$, se anula si $g=\lambda/w^2$, es decir $w(x)=\sqrt{\lambda/g(x)}\propto1/\sqrt{g(x)}$. Eso dice que la densidad de cortes, $1/w$, es proporcional a $\sqrt g$: cada estrato contiene el mismo $\int\sqrt g\,dx=\frac1L\int_a^b\sqrt g$. Al sustituir, $\int g\,w\,dx=\sqrt\lambda\int\sqrt g\,dx$ y, de la restricción, $\int dx/w=\int\sqrt{g/\lambda}\,dx=L$, o sea $\sqrt\lambda=\int\sqrt g/L$; luego $\sum_hW_hS_h\approx\frac1{\sqrt{12}\,L}\big(\int\sqrt g\big)^2$, y $\operatorname{Var}_{Ney}\approx(\sum W_hS_h)^2/n$ da la fórmula. $\blacksquare$
+Se minimiza con un multiplicador de Lagrange (*Lagrange multiplier*, un número auxiliar $\lambda$ que mete la restricción en lo que se minimiza): el lagrangiano es $g\,w+\lambda/w$ y su derivada respecto de $w$, $g-\lambda/w^2$, se anula si $g=\lambda/w^2$, es decir $w(x)=\sqrt{\lambda/g(x)}\propto1/\sqrt{g(x)}$. Eso dice que la densidad de cortes, $1/w$, es proporcional a $\sqrt g$: cada estrato contiene el mismo $\int\sqrt g\,dx=\frac1L\int_a^b\sqrt g$. Al sustituir, $\int g\,w\,dx=\sqrt\lambda\int\sqrt g\,dx$ y, de la restricción, $\int dx/w=\int\sqrt{g/\lambda}\,dx=L$, o sea $\sqrt\lambda=\int\sqrt g/L$; luego $\sum_hW_hS_h\approx\frac1{\sqrt{12}\,L}\big(\int\sqrt g\big)^2$, y $\operatorname{Var}_{Ney}\approx(\sum W_hS_h)^2/n$ da la fórmula.
 
 ∎
 
@@ -1879,7 +1879,7 @@ $$
 
 Un estimador de la varianza cambia $S_d^2$ por $s_d^2=\frac1{n-1}\sum_i(y_i-\hat Rx_i-\bar d)^2=s_y^2+\hat R^2s_x^2-2\hat Rs_{xy}$.
 
-**Demostración · [Teorema 4.2](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-razon-aprox).** Se escribe $\bar x=\bar X(1+\delta)$ con $\delta=(\bar x-\bar X)/\bar X$, que es pequeño cuando $n$ es grande: $E(\delta)=0$ y $\operatorname{Var}(\delta)=(1-f)C_x^2/n$. Por [(4.2)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-lineal), $\hat R-R=\bar d\,(1-\delta+\delta^2-\cdots)/\bar X$. Como $\bar d$ y $\delta$ son ambos de orden $1/\sqrt n$, el primer término $\bar d/\bar X$ es de orden $1/\sqrt n$ y el resto, de orden $1/n$ o menos. **Varianza.** Al quedarse con el primer término, $\operatorname{Var}(\hat R)\approx\operatorname{Var}(\bar d)/\bar X^2$. Los $d_i$ son una variable más de la población, con media cero, así que $\bar d$ es la media de una muestra aleatoria simple de $d_i$ y, por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), $\operatorname{Var}(\bar d)=(1-f)S_d^2/n$. Al desarrollar el cuadrado, $S_d^2=S_y^2+R^2S_x^2-2RS_{xy}$, que da [(4.3)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-var). **Sesgo.** Se toma esperanza: $E(\bar d)=0$, y el siguiente término es $-E(\bar d\,\delta)/\bar X=-\operatorname{Cov}(\bar d,\bar x)/\bar X^2$, con $E(\delta^2\bar d)$ de orden $n^{-3/2}$ y despreciable. La covarianza de dos medias muestrales es $\operatorname{Cov}(\bar d,\bar x)=(1-f)S_{dx}/n$ con $S_{dx}=S_{xy}-RS_x^2$. Al juntar, $E(\hat R-R)\approx-(1-f)(S_{xy}-RS_x^2)/(n\bar X^2)$, que es [(4.4)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-sesgo). Para la media $\bar y_R=\hat R\bar X$ basta multiplicar por $\bar X$, y para el total por $X$. $\blacksquare$
+**Demostración · [Teorema 4.2](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-razon-aprox).** Se escribe $\bar x=\bar X(1+\delta)$ con $\delta=(\bar x-\bar X)/\bar X$, que es pequeño cuando $n$ es grande: $E(\delta)=0$ y $\operatorname{Var}(\delta)=(1-f)C_x^2/n$. Por [(4.2)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-lineal), $\hat R-R=\bar d\,(1-\delta+\delta^2-\cdots)/\bar X$. Como $\bar d$ y $\delta$ son ambos de orden $1/\sqrt n$, el primer término $\bar d/\bar X$ es de orden $1/\sqrt n$ y el resto, de orden $1/n$ o menos. **Varianza.** Al quedarse con el primer término, $\operatorname{Var}(\hat R)\approx\operatorname{Var}(\bar d)/\bar X^2$. Los $d_i$ son una variable más de la población, con media cero, así que $\bar d$ es la media de una muestra aleatoria simple de $d_i$ y, por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), $\operatorname{Var}(\bar d)=(1-f)S_d^2/n$. Al desarrollar el cuadrado, $S_d^2=S_y^2+R^2S_x^2-2RS_{xy}$, que da [(4.3)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-var). **Sesgo.** Se toma esperanza: $E(\bar d)=0$, y el siguiente término es $-E(\bar d\,\delta)/\bar X=-\operatorname{Cov}(\bar d,\bar x)/\bar X^2$, con $E(\delta^2\bar d)$ de orden $n^{-3/2}$ y despreciable. La covarianza de dos medias muestrales es $\operatorname{Cov}(\bar d,\bar x)=(1-f)S_{dx}/n$ con $S_{dx}=S_{xy}-RS_x^2$. Al juntar, $E(\hat R-R)\approx-(1-f)(S_{xy}-RS_x^2)/(n\bar X^2)$, que es [(4.4)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-sesgo). Para la media $\bar y_R=\hat R\bar X$ basta multiplicar por $\bar X$, y para el total por $X$.
 
 ∎
 
@@ -1907,7 +1907,7 @@ $$
 
 La varianza relativa de la razón respecto a la de la media simple es $1+k^2-2k\rho$, con $k=C_x/C_y$.
 
-**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-umbral).** Dividiendo $S_d^2=S_y^2+R^2S_x^2-2RS_{xy}$ por $S_y^2$ y usando $S_{xy}=\rho S_xS_y$: $S_d^2/S_y^2=1+R^2S_x^2/S_y^2-2R\rho S_x/S_y$. Como $R=\bar Y/\bar X$, $RS_x/S_y=(\bar YS_x)/(\bar XS_y)=C_x/C_y=k$, así que $S_d^2/S_y^2=1+k^2-2k\rho$. Es menor que $1$ si y solo si $k^2<2k\rho$, es decir $\rho>k/2=C_x/(2C_y)$ (con $k>0$). $\blacksquare$
+**Demostración · [Teorema 4.3](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-umbral).** Dividiendo $S_d^2=S_y^2+R^2S_x^2-2RS_{xy}$ por $S_y^2$ y usando $S_{xy}=\rho S_xS_y$: $S_d^2/S_y^2=1+R^2S_x^2/S_y^2-2R\rho S_x/S_y$. Como $R=\bar Y/\bar X$, $RS_x/S_y=(\bar YS_x)/(\bar XS_y)=C_x/C_y=k$, así que $S_d^2/S_y^2=1+k^2-2k\rho$. Es menor que $1$ si y solo si $k^2<2k\rho$, es decir $\rho>k/2=C_x/(2C_y)$ (con $k>0$).
 
 ∎
 
@@ -1943,7 +1943,7 @@ $$
 
 Si $b$ se estima con la muestra, $\hat b=s_{xy}/s_x^2$ (el de mínimos cuadrados), el estimador $\bar y_{lr}=\bar y+\hat b(\bar X-\bar x)$ tiene, para $n$ grande, la misma varianza aproximada [(4.8)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-varreg) y un sesgo de orden $1/n$. Un estimador de ella es $\frac{1-f}{n(n-2)}\sum_i\bigl(y_i-\bar y-\hat b(x_i-\bar x)\bigr)^2$.
 
-**Demostración · [Teorema 4.4](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-reg).** Con $b_0$ fijo, $\bar y-b_0\bar x$ es la media de la variable $y_i-b_0x_i$, así que $\operatorname{Var}(\bar y-b_0\bar x)=\frac{1-f}nS_{y-b_0x}^2=\frac{1-f}n(S_y^2+b_0^2S_x^2-2b_0S_{xy})$, y $\bar y_{lr}=(\bar y-b_0\bar x)+b_0\bar X$ difiere de eso en una constante. El factor entre paréntesis es un polinomio de segundo grado en $b_0$, con mínimo donde la derivada $2b_0S_x^2-2S_{xy}$ se anula: $b_0=S_{xy}/S_x^2=B$; en el mínimo vale $S_y^2-S_{xy}^2/S_x^2=S_y^2(1-\rho^2)$. Para $\hat b$ aleatoria, $\bar y+\hat b(\bar X-\bar x)-[\bar y+B(\bar X-\bar x)]=(\hat b-B)(\bar X-\bar x)$, el producto de dos cantidades de orden $1/\sqrt n$, es decir de orden $1/n$: es despreciable frente al término de orden $1/\sqrt n$, y por eso la varianza aproximada es la misma. Su esperanza no es cero (por eso el sesgo, de orden $1/n$), pero no crece con el error estándar. $\blacksquare$
+**Demostración · [Teorema 4.4](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-reg).** Con $b_0$ fijo, $\bar y-b_0\bar x$ es la media de la variable $y_i-b_0x_i$, así que $\operatorname{Var}(\bar y-b_0\bar x)=\frac{1-f}nS_{y-b_0x}^2=\frac{1-f}n(S_y^2+b_0^2S_x^2-2b_0S_{xy})$, y $\bar y_{lr}=(\bar y-b_0\bar x)+b_0\bar X$ difiere de eso en una constante. El factor entre paréntesis es un polinomio de segundo grado en $b_0$, con mínimo donde la derivada $2b_0S_x^2-2S_{xy}$ se anula: $b_0=S_{xy}/S_x^2=B$; en el mínimo vale $S_y^2-S_{xy}^2/S_x^2=S_y^2(1-\rho^2)$. Para $\hat b$ aleatoria, $\bar y+\hat b(\bar X-\bar x)-[\bar y+B(\bar X-\bar x)]=(\hat b-B)(\bar X-\bar x)$, el producto de dos cantidades de orden $1/\sqrt n$, es decir de orden $1/n$: es despreciable frente al término de orden $1/\sqrt n$, y por eso la varianza aproximada es la misma. Su esperanza no es cero (por eso el sesgo, de orden $1/n$), pero no crece con el error estándar.
 
 ∎
 
@@ -1991,7 +1991,7 @@ $$
 
 Si las rectas por el origen de los estratos tienen pendientes $R_h$ muy distintas, la separada gana en varianza. Pero su sesgo es la suma de los $L$ sesgos de cada razón, de orden $\sum_hW_h/n_h$: no baja si se agregan estratos con pocos hogares cada uno, mientras que el de la combinada es de orden $1/n$.
 
-**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-sepcomb).** Cada $q_h$ es un polinomio de segundo grado en $r$ con mínimo en $B_h$ (el mismo argumento que en [Teorema 4.4](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-reg)), así que $q_h(r)=q_h(B_h)+S_{xh}^2(r-B_h)^2$. Al restar $q_h(R_h)$ de $q_h(R)$ queda $S_{xh}^2[(R-B_h)^2-(R_h-B_h)^2]$, y se suma con los pesos de [(4.10)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-vsepcomb). Para el sesgo, la razón separada es una razón dentro de cada estrato, con sesgo $\approx(1-f_h)(R_hS_{xh}^2-S_{xyh})/(n_h\bar X_h^2)$ por [Teorema 4.2](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-razon-aprox), y el estimador pondera esos sesgos con $W_h\bar X_h$; si cada estrato tiene pocos hogares, cada razón tiene un sesgo grande y los sesgos tienden a **sumarse con el mismo signo** (el de $R_hS_{xh}^2-S_{xyh}$) y no se compensan. La combinada, en cambio, es una sola razón de medias estratificadas, con sesgo del orden de la varianza de $\bar x_{st}$, que sí baja con $n$. $\blacksquare$
+**Demostración · [Proposición 4.5](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-sepcomb).** Cada $q_h$ es un polinomio de segundo grado en $r$ con mínimo en $B_h$ (el mismo argumento que en [Teorema 4.4](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-reg)), así que $q_h(r)=q_h(B_h)+S_{xh}^2(r-B_h)^2$. Al restar $q_h(R_h)$ de $q_h(R)$ queda $S_{xh}^2[(R-B_h)^2-(R_h-B_h)^2]$, y se suma con los pesos de [(4.10)](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#eq:mue04-vsepcomb). Para el sesgo, la razón separada es una razón dentro de cada estrato, con sesgo $\approx(1-f_h)(R_hS_{xh}^2-S_{xyh})/(n_h\bar X_h^2)$ por [Teorema 4.2](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html#mue04-razon-aprox), y el estimador pondera esos sesgos con $W_h\bar X_h$; si cada estrato tiene pocos hogares, cada razón tiene un sesgo grande y los sesgos tienden a **sumarse con el mismo signo** (el de $R_hS_{xh}^2-S_{xyh}$) y no se compensan. La combinada, en cambio, es una sola razón de medias estratificadas, con sesgo del orden de la varianza de $\bar x_{st}$, que sí baja con $n$.
 
 ∎
 
@@ -2263,7 +2263,7 @@ Los $k$ arranques posibles definen $k$ muestras disjuntas que juntas cubren el m
 
 **Proposición 5.2** (probabilidades de inclusión del sistemático). Si $N=nk$, toda muestra tiene exactamente $n$ unidades, $\pi_i=1/k$ para todo $i$, y $\pi_{ij}=1/k$ si $i\equiv j \pmod k$ y $\pi_{ij}=0$ en otro caso.
 
-**Demostración · [Proposición 5.2](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-inclusion).** La unidad $i$ está en la muestra si y solo si $r\equiv i\pmod k$, que ocurre con probabilidad $1/k$. Dos unidades están en la misma muestra si y solo si tienen el mismo residuo módulo $k$, y entonces están juntas con probabilidad $1/k$ (la de su arranque común); si tienen residuos distintos no pueden estar juntas jamás. Cada clase tiene $N/k=n$ unidades. $\blacksquare$
+**Demostración · [Proposición 5.2](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-inclusion).** La unidad $i$ está en la muestra si y solo si $r\equiv i\pmod k$, que ocurre con probabilidad $1/k$. Dos unidades están en la misma muestra si y solo si tienen el mismo residuo módulo $k$, y entonces están juntas con probabilidad $1/k$ (la de su arranque común); si tienen residuos distintos no pueden estar juntas jamás. Cada clase tiene $N/k=n$ unidades.
 
 ∎
 
@@ -2297,7 +2297,7 @@ El primero es el de Horvitz-Thompson con $\pi_i=1/k$: pesa cada hogar por $k$, y
 
 **Proposición 5.3** (insesgadez del sistemático). $\hat Y=k\sum_{s_r}y_i$ es insesgado para $Y$, aunque $N$ no sea múltiplo de $k$. Si $N=nk$, $\bar y$ es insesgado para $\bar Y$ y $p$ para $P$.
 
-**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado).** Las $k$ muestras son una partición del marco con $Y=\sum_{r=1}^k Y_r$, donde $Y_r=\sum_{i\in s_r}y_i$, y cada una sale con probabilidad $1/k$. Entonces $E(\hat Y)=\sum_r\frac1k\,kY_r=\sum_rY_r=Y$. Si $N=nk$ todas las muestras tienen $n$ unidades y $E(\bar y)=\sum_r\frac1k\frac{Y_r}{n}=\frac{Y}{nk}=\bar Y$. La proporción es el caso $y_i\in\{0,1\}$. $\blacksquare$
+**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado).** Las $k$ muestras son una partición del marco con $Y=\sum_{r=1}^k Y_r$, donde $Y_r=\sum_{i\in s_r}y_i$, y cada una sale con probabilidad $1/k$. Entonces $E(\hat Y)=\sum_r\frac1k\,kY_r=\sum_rY_r=Y$. Si $N=nk$ todas las muestras tienen $n$ unidades y $E(\bar y)=\sum_r\frac1k\frac{Y_r}{n}=\frac{Y}{nk}=\bar Y$. La proporción es el caso $y_i\in\{0,1\}$.
 
 ∎
 
@@ -2319,7 +2319,7 @@ $$
 \operatorname{Var}(\bar y)=\frac1k\sum_{r=1}^k(\bar y_r-\bar Y)^2 .\tag{5.3}
 $$
 
-**Demostración · [Teorema 5.5](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-varianza).** $\bar y$ toma el valor $\bar y_r$ con probabilidad $1/k$ y su esperanza es $\bar Y$ (proposición [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado)); la varianza de una variable discreta es el promedio de los desvíos al cuadrado respecto de su esperanza. $\blacksquare$
+**Demostración · [Teorema 5.5](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-varianza).** $\bar y$ toma el valor $\bar y_r$ con probabilidad $1/k$ y su esperanza es $\bar Y$ (proposición [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado)); la varianza de una variable discreta es el promedio de los desvíos al cuadrado respecto de su esperanza.
 
 ∎
 
@@ -2351,7 +2351,7 @@ $$
 \operatorname{Var}(\bar y)=\frac1{kn^2}\bigl[N\sigma^2+kn(n-1)\rho_w\sigma^2\bigr]=\frac{\sigma^2}{n}\bigl[1+(n-1)\rho_w\bigr],
 $$
 
-porque $N=nk$. Al sustituir $\sigma^2=\frac{N-1}{N}S^2$ sale la fórmula. $\blacksquare$
+porque $N=nk$. Al sustituir $\sigma^2=\frac{N-1}{N}S^2$ sale la fórmula.
 
 ∎
 
@@ -2359,7 +2359,7 @@ La estructura de la fórmula es la del muestreo por conglomerados: la varianza q
 
 **Corolario 5.7** (cuándo gana el sistemático). Con $N=nk$, la varianza del sistemático es menor que la del aleatorio simple del mismo tamaño si y solo si $\rho_w<-\dfrac1{N-1}$.
 
-**Demostración · [Corolario 5.7](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-criterio).** La del aleatorio simple del mismo tamaño es $(1-\frac1k)\frac{S^2}{n}=\frac{k-1}{k}\frac{S^2}n$. Por [(5.5)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-varrho) la desigualdad es $\frac{nk-1}{nk}[1+(n-1)\rho_w]<\frac{k-1}{k}$, o sea $1+(n-1)\rho_w<\frac{n(k-1)}{nk-1}$. Restando 1, $(n-1)\rho_w<\frac{nk-n-nk+1}{nk-1}=-\frac{n-1}{nk-1}$, y al dividir entre $n-1>0$ sale $\rho_w<-\frac1{nk-1}=-\frac1{N-1}$. $\blacksquare$
+**Demostración · [Corolario 5.7](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-criterio).** La del aleatorio simple del mismo tamaño es $(1-\frac1k)\frac{S^2}{n}=\frac{k-1}{k}\frac{S^2}n$. Por [(5.5)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-varrho) la desigualdad es $\frac{nk-1}{nk}[1+(n-1)\rho_w]<\frac{k-1}{k}$, o sea $1+(n-1)\rho_w<\frac{n(k-1)}{nk-1}$. Restando 1, $(n-1)\rho_w<\frac{nk-n-nk+1}{nk-1}=-\frac{n-1}{nk-1}$, y al dividir entre $n-1>0$ sale $\rho_w<-\frac1{nk-1}=-\frac1{N-1}$.
 
 ∎
 
@@ -2371,7 +2371,7 @@ El umbral $-1/(N-1)$ es diminuto (en Valle Claro, $-0{,}0001$), pero la fórmula
 
 **Proposición 5.8** (no existe un estimador insesgado de la varianza). Si $N=nk$ y $k\ge2$, no existe una función $v(s_r)$ de la muestra observada que sea insesgada para $\operatorname{Var}(\bar y)$ en **todas** las poblaciones $(y_1,\dots,y_N)$.
 
-**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-sinestimador).** Si $v_r$ depende solo de los valores de la clase $r$, la insesgadez exige, para todo $y\in\mathbb R^N$, que $\frac1k\sum_rv_r(y_{(r)})=\operatorname{Var}(\bar y)=\frac1k\sum_r\bar y_r^2-\bar Y^2$ (se desarrolla el cuadrado en [(5.3)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-var)), con $y_{(r)}$ los valores de la clase $r$ y $\bar Y=\frac1k\sum_r\bar y_r$. El lado izquierdo es una suma de funciones de bloques disjuntos de variables, así que su segunda diferencia cruzada (la derivada cruzada, si las $v_r$ son derivables) respecto de una variable $y_a$ de la clase $r$ y una $y_b$ de otra clase $t\ne r$ vale cero. En el derecho, $\frac1k\sum_r\bar y_r^2$ tampoco depende de pares de clases distintas, pero $\bar Y^2=\frac1{k^2}\bigl(\sum_r\bar y_r\bigr)^2$ sí, con $\dfrac{\partial^2\bar Y^2}{\partial y_a\,\partial y_b}=\dfrac2{k^2n^2}\neq0$. Las dos no coinciden, y la igualdad no puede valer para todas las poblaciones. $\blacksquare$
+**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-sinestimador).** Si $v_r$ depende solo de los valores de la clase $r$, la insesgadez exige, para todo $y\in\mathbb R^N$, que $\frac1k\sum_rv_r(y_{(r)})=\operatorname{Var}(\bar y)=\frac1k\sum_r\bar y_r^2-\bar Y^2$ (se desarrolla el cuadrado en [(5.3)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-var)), con $y_{(r)}$ los valores de la clase $r$ y $\bar Y=\frac1k\sum_r\bar y_r$. El lado izquierdo es una suma de funciones de bloques disjuntos de variables, así que su segunda diferencia cruzada (la derivada cruzada, si las $v_r$ son derivables) respecto de una variable $y_a$ de la clase $r$ y una $y_b$ de otra clase $t\ne r$ vale cero. En el derecho, $\frac1k\sum_r\bar y_r^2$ tampoco depende de pares de clases distintas, pero $\bar Y^2=\frac1{k^2}\bigl(\sum_r\bar y_r\bigr)^2$ sí, con $\dfrac{\partial^2\bar Y^2}{\partial y_a\,\partial y_b}=\dfrac2{k^2n^2}\neq0$. Las dos no coinciden, y la igualdad no puede valer para todas las poblaciones.
 
 ∎
 
@@ -2385,7 +2385,7 @@ El valor de $\rho_w$ lo decide el orden del marco. Tres casos de referencia.
 
 **Proposición 5.9** (el orden al azar convierte al sistemático en aleatorio simple). Si el marco se ordena con una permutación uniforme y luego se toma un sistemático con $N=nk$, la muestra resultante es un aleatorio simple de tamaño $n$, y por tanto $E\bigl[\operatorname{Var}(\bar y)\bigr]=\bigl(1-\frac nN\bigr)\frac{S^2}n$, con la esperanza tomada sobre las permutaciones.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-azar).** Fijado el arranque $r$, las posiciones $r,r+k,\dots$ son $n$ posiciones fijas, y bajo una permutación uniforme el conjunto de unidades que las ocupa es un subconjunto de tamaño $n$ elegido con la misma probabilidad entre todos. Eso no depende de $r$, así que la muestra es un aleatorio simple y $\bar y$ tiene su varianza, que es la varianza total (sobre arranque y permutación). Esa varianza total es $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]+\operatorname{Var}_\pi\bigl(E_r(\bar y\mid\pi)\bigr)$, y el segundo término es cero porque $E_r(\bar y\mid\pi)=\bar Y$ para toda permutación $\pi$. Queda $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]$, la varianza del aleatorio simple. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-azar).** Fijado el arranque $r$, las posiciones $r,r+k,\dots$ son $n$ posiciones fijas, y bajo una permutación uniforme el conjunto de unidades que las ocupa es un subconjunto de tamaño $n$ elegido con la misma probabilidad entre todos. Eso no depende de $r$, así que la muestra es un aleatorio simple y $\bar y$ tiene su varianza, que es la varianza total (sobre arranque y permutación). Esa varianza total es $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]+\operatorname{Var}_\pi\bigl(E_r(\bar y\mid\pi)\bigr)$, y el segundo término es cero porque $E_r(\bar y\mid\pi)=\bar Y$ para toda permutación $\pi$. Queda $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]$, la varianza del aleatorio simple.
 
 ∎
 
@@ -2395,7 +2395,7 @@ Lo que se ve en un marco concreto es una realización de ese orden al azar, que 
 
 **Proposición 5.10** (tendencia lineal). Si $y_i=i$ para $i=1,\dots,N$ con $N=nk$, entonces $\operatorname{Var}(\bar y)=\dfrac{k^2-1}{12}$, la del aleatorio simple es $\dfrac{(k-1)(N+1)}{12}$, y el cociente es $\dfrac{k+1}{N+1}\approx\dfrac1n$.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-tendencia).** La muestra $r$ tiene unidades $r+jk$, $j=0,\dots,n-1$, con promedio $\bar y_r=r+k\frac{n-1}2$. La media de la población es $\frac{N+1}2=\frac{nk+1}2$, y $\bar y_r-\bar Y=r-\frac{k+1}2$. Entonces $\operatorname{Var}=\frac1k\sum_{r=1}^k\bigl(r-\frac{k+1}2\bigr)^2=\frac{k^2-1}{12}$, la varianza de la uniforme discreta en $\{1,\dots,k\}$. El aleatorio simple tiene $S^2=\frac{N(N+1)}{12}$ y $(1-\frac nN)\frac{S^2}n=\frac{k-1}k\cdot\frac{N(N+1)}{12}\cdot\frac kN=\frac{(k-1)(N+1)}{12}$. El cociente es $\frac{k^2-1}{(k-1)(N+1)}=\frac{k+1}{N+1}$. $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-tendencia).** La muestra $r$ tiene unidades $r+jk$, $j=0,\dots,n-1$, con promedio $\bar y_r=r+k\frac{n-1}2$. La media de la población es $\frac{N+1}2=\frac{nk+1}2$, y $\bar y_r-\bar Y=r-\frac{k+1}2$. Entonces $\operatorname{Var}=\frac1k\sum_{r=1}^k\bigl(r-\frac{k+1}2\bigr)^2=\frac{k^2-1}{12}$, la varianza de la uniforme discreta en $\{1,\dots,k\}$. El aleatorio simple tiene $S^2=\frac{N(N+1)}{12}$ y $(1-\frac nN)\frac{S^2}n=\frac{k-1}k\cdot\frac{N(N+1)}{12}\cdot\frac kN=\frac{(k-1)(N+1)}{12}$. El cociente es $\frac{k^2-1}{(k-1)(N+1)}=\frac{k+1}{N+1}$.
 
 ∎
 
@@ -2736,7 +2736,7 @@ $$
 
 donde $\bar Y_i$ es la media de la manzana $i$ en la población. Un estimador insesgado de la varianza es $(1-\frac nK)\,s_b^2/n$, con $s_b^2$ la varianza de las $n$ medias muestrales. El factor $1-n/K$ es la **corrección por finitud** (*finite population correction*, `fpc` en el código de la práctica).
 
-**Demostración · [Teorema 6.2](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-igual).** Como todas las manzanas tienen $M$ hogares, $\bar Y=\frac1K\sum_i\bar Y_i$ y $\bar y_{cl}$ es la media de un aleatorio simple de $n$ elementos de la población de $K$ valores $\bar Y_1,\dots,\bar Y_K$. Por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), esa media es insesgada para $\bar Y$ con la varianza escrita, y $s_b^2$ es insesgada para $S_b^2$. $\blacksquare$
+**Demostración · [Teorema 6.2](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-igual).** Como todas las manzanas tienen $M$ hogares, $\bar Y=\frac1K\sum_i\bar Y_i$ y $\bar y_{cl}$ es la media de un aleatorio simple de $n$ elementos de la población de $K$ valores $\bar Y_1,\dots,\bar Y_K$. Por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), esa media es insesgada para $\bar Y$ con la varianza escrita, y $s_b^2$ es insesgada para $S_b^2$.
 
 ∎
 
@@ -2768,7 +2768,7 @@ $$
 \operatorname{Var}(\bar y_{cl})=\Bigl(1-\frac nK\Bigr)\frac{S_b^2}{n}=\Bigl(1-\frac nK\Bigr)\frac{S^2}{nM}\cdot\frac{(N-1)[1+(M-1)\rho]}{N-M},
 $$
 
-y el aleatorio simple de $nM$ hogares tiene $(1-\frac{nM}N)\frac{S^2}{nM}$ con el mismo $1-\frac nK=1-\frac{nM}N$. El cociente es la fórmula. Como $\frac{N-1}{N-M}\approx1$ cuando hay muchas manzanas, $\operatorname{deff}\approx1+(M-1)\rho$. $\blacksquare$
+y el aleatorio simple de $nM$ hogares tiene $(1-\frac{nM}N)\frac{S^2}{nM}$ con el mismo $1-\frac nK=1-\frac{nM}N$. El cociente es la fórmula. Como $\frac{N-1}{N-M}\approx1$ cuando hay muchas manzanas, $\operatorname{deff}\approx1+(M-1)\rho$.
 
 ∎
 
@@ -2908,7 +2908,7 @@ $$
 
 **Proposición 6.4** (el estimador insesgado del total). $\hat Y_u$ es insesgado para $Y$ y $\operatorname{Var}(\hat Y_u)=K^2\bigl(1-\frac nK\bigr)\dfrac{S_Y^2}{n}$, con $S_Y^2=\frac1{K-1}\sum_i(Y_i-\bar Y_K)^2$ la varianza de los totales de manzana y $\bar Y_K=Y/K$.
 
-**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-insesgado).** Es $K$ veces la media de un aleatorio simple de $n$ de los $K$ totales $Y_i$; se aplica el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). $\blacksquare$
+**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-insesgado).** Es $K$ veces la media de un aleatorio simple de $n$ de los $K$ totales $Y_i$; se aplica el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html).
 
 ∎
 
@@ -2944,7 +2944,7 @@ $$
 
 con estimador insesgado $\frac1{n(n-1)}\sum_t\bigl(Y_{i_t}/p_{i_t}-\hat Y_{HH}\bigr)^2$.
 
-**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-hh).** Los $Z_t=Y_{i_t}/p_{i_t}$ son independientes e idénticamente distribuidos con $E Z_t=\sum_ip_i\,Y_i/p_i=Y$ y $\operatorname{Var}Z_t=\sum_ip_i(Y_i/p_i-Y)^2$. Entonces $\hat Y_{HH}=\bar Z$ tiene esperanza $Y$ y varianza $\operatorname{Var}(Z_t)/n$. La varianza muestral de $Z_1,\dots,Z_n$ es insesgada para $\operatorname{Var}Z_t$, y dividida entre $n$ da el estimador. $\blacksquare$
+**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-hh).** Los $Z_t=Y_{i_t}/p_{i_t}$ son independientes e idénticamente distribuidos con $E Z_t=\sum_ip_i\,Y_i/p_i=Y$ y $\operatorname{Var}Z_t=\sum_ip_i(Y_i/p_i-Y)^2$. Entonces $\hat Y_{HH}=\bar Z$ tiene esperanza $Y$ y varianza $\operatorname{Var}(Z_t)/n$. La varianza muestral de $Z_1,\dots,Z_n$ es insesgada para $\operatorname{Var}Z_t$, y dividida entre $n$ da el estimador.
 
 ∎
 
@@ -2954,7 +2954,7 @@ Si $Y_i$ es **proporcional** a $M_i$, $Y_i/p_i=NY_i/M_i$ es constante y la varia
 
 **Proposición 6.7** (el método de Lahiri). En cada intento, la probabilidad de aceptar la manzana $i$ es $\frac1K\frac{M_i}{M_{\max}}$ y la de aceptar alguna es $\bar M/M_{\max}$. Dado que se acepta, $P(i)=M_i/N$.
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-lahiri).** Aceptar $i$ exige elegirla ($1/K$) y que $r\le M_i$ ($M_i/M_{\max}$). Sumando, $\sum_i\frac{M_i}{KM_{\max}}=\frac{\bar M}{M_{\max}}$. El cociente es $\frac{M_i/(KM_{\max})}{\bar M/M_{\max}}=\frac{M_i}{K\bar M}=\frac{M_i}N$. $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-lahiri).** Aceptar $i$ exige elegirla ($1/K$) y que $r\le M_i$ ($M_i/M_{\max}$). Sumando, $\sum_i\frac{M_i}{KM_{\max}}=\frac{\bar M}{M_{\max}}$. El cociente es $\frac{M_i/(KM_{\max})}{\bar M/M_{\max}}=\frac{M_i}{K\bar M}=\frac{M_i}N$.
 
 ∎
 
@@ -3182,7 +3182,7 @@ $$
 
 **Demostración · [Teorema 7.3](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-dos-etapas).** Se condiciona en la muestra $s_1$ de manzanas. Dado $s_1$, la segunda etapa es un aleatorio simple independiente en cada manzana elegida, así que $E(\bar y_i\mid s_1)=\bar Y_i$ y $\operatorname{Var}(\bar y_i\mid s_1)=(1-f_2)S_{2i}^2/m$, con las $\bar y_i$ independientes entre manzanas. Entonces $E(\bar y\mid s_1)=\frac1n\sum_{i\in s_1}\bar Y_i$ y $\operatorname{Var}(\bar y\mid s_1)=\frac1{n^2}\sum_{i\in s_1}(1-f_2)S_{2i}^2/m$.
 
-Se usa la ley de la varianza total, $\operatorname{Var}(\bar y)=\operatorname{Var}\big(E(\bar y\mid s_1)\big)+E\big(\operatorname{Var}(\bar y\mid s_1)\big)$. El primer término es la varianza de la media de un aleatorio simple de $n$ de los $K$ números $\bar Y_i$, que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) vale $(1-f_1)S_1^2/n$, y de paso $E(\bar y)=E\big(E(\bar y\mid s_1)\big)=\bar Y$. Para el segundo, cada manzana está en $s_1$ con probabilidad $n/K$, de modo que $E\big(\sum_{i\in s_1}S_{2i}^2\big)=\frac nK\sum_iS_{2i}^2=nS_2^2$ y $E\big(\operatorname{Var}(\bar y\mid s_1)\big)=\frac{1}{n^2}\cdot\frac{(1-f_2)\,nS_2^2}{m}$. Sumando los dos términos sale [(7.3)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var). $\blacksquare$
+Se usa la ley de la varianza total, $\operatorname{Var}(\bar y)=\operatorname{Var}\big(E(\bar y\mid s_1)\big)+E\big(\operatorname{Var}(\bar y\mid s_1)\big)$. El primer término es la varianza de la media de un aleatorio simple de $n$ de los $K$ números $\bar Y_i$, que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) vale $(1-f_1)S_1^2/n$, y de paso $E(\bar y)=E\big(E(\bar y\mid s_1)\big)=\bar Y$. Para el segundo, cada manzana está en $s_1$ con probabilidad $n/K$, de modo que $E\big(\sum_{i\in s_1}S_{2i}^2\big)=\frac nK\sum_iS_{2i}^2=nS_2^2$ y $E\big(\operatorname{Var}(\bar y\mid s_1)\big)=\frac{1}{n^2}\cdot\frac{(1-f_2)\,nS_2^2}{m}$. Sumando los dos términos sale [(7.3)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var).
 
 ∎
 
@@ -3192,7 +3192,7 @@ La varianza se estima con la muestra. Sean $s_b^2$ la varianza entre las $n$ med
 
 **Proposición 7.4** (un estimador insesgado de la varianza). El estimador $v(\bar y)=\dfrac{1-f_1}{n}\,s_b^2+\dfrac{f_1(1-f_2)}{nm}\,s_w^2$ es insesgado para [(7.3)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var).
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-est).** Dado $s_1$, $s_i^2$ es insesgada para $S_{2i}^2$ (aleatorio simple dentro de la manzana), así que $E(s_w^2)=S_2^2$. Para $s_b^2$ se escribe $\bar y_i=\bar Y_i+e_i$ con $E(e_i\mid s_1)=0$, $\operatorname{Var}(e_i\mid s_1)=(1-f_2)S_{2i}^2/m$ e independientes. La varianza muestral de los $\bar Y_i$ elegidos tiene esperanza $S_1^2$ (cap. 2), y la de los errores aporta, en promedio, $(1-f_2)S_2^2/m$; los productos cruzados tienen esperanza cero. Luego $E(s_b^2)=S_1^2+(1-f_2)S_2^2/m$. Entonces $E\,v=\frac{1-f_1}nS_1^2+\frac{(1-f_1)(1-f_2)}{nm}S_2^2+\frac{f_1(1-f_2)}{nm}S_2^2=\frac{1-f_1}nS_1^2+\frac{1-f_2}{nm}S_2^2$. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-est).** Dado $s_1$, $s_i^2$ es insesgada para $S_{2i}^2$ (aleatorio simple dentro de la manzana), así que $E(s_w^2)=S_2^2$. Para $s_b^2$ se escribe $\bar y_i=\bar Y_i+e_i$ con $E(e_i\mid s_1)=0$, $\operatorname{Var}(e_i\mid s_1)=(1-f_2)S_{2i}^2/m$ e independientes. La varianza muestral de los $\bar Y_i$ elegidos tiene esperanza $S_1^2$ (cap. 2), y la de los errores aporta, en promedio, $(1-f_2)S_2^2/m$; los productos cruzados tienen esperanza cero. Luego $E(s_b^2)=S_1^2+(1-f_2)S_2^2/m$. Entonces $E\,v=\frac{1-f_1}nS_1^2+\frac{(1-f_1)(1-f_2)}{nm}S_2^2+\frac{f_1(1-f_2)}{nm}S_2^2=\frac{1-f_1}nS_1^2+\frac{1-f_2}{nm}S_2^2$.
 
 ∎
 
@@ -3248,7 +3248,7 @@ $$
 
 Además $\widehat{\operatorname{Var}}=\dfrac1{n(n-1)}\sum_k(T_k-\bar T)^2$ es insesgado para ella y no necesita ninguna varianza de segunda etapa.
 
-**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-pps).** Los $T_k$ son independientes e idénticamente distribuidos, porque cada sorteo es independiente. Condicionando en la manzana $i$ de un sorteo, $E(T\mid i)=Y_i/p_i$ y $\operatorname{Var}(T\mid i)=\operatorname{Var}(\hat Y_i)/p_i^2$ con $\operatorname{Var}(\hat Y_i)=M_i^2(1-f_{2i})S_{2i}^2/m_i$. Entonces $E(T)=\sum_ip_iY_i/p_i=Y$, y por la ley de la varianza total $\operatorname{Var}(T)=\sum_ip_i\operatorname{Var}(\hat Y_i)/p_i^2+\sum_ip_i(Y_i/p_i-Y)^2$, que es $n$ veces [(7.7)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-pps). La media de $n$ copias independientes tiene varianza $\operatorname{Var}(T)/n$. La varianza muestral de variables independientes e idénticas es insesgada para su varianza (cap. 2), y de ahí el estimador final. $\blacksquare$
+**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-pps).** Los $T_k$ son independientes e idénticamente distribuidos, porque cada sorteo es independiente. Condicionando en la manzana $i$ de un sorteo, $E(T\mid i)=Y_i/p_i$ y $\operatorname{Var}(T\mid i)=\operatorname{Var}(\hat Y_i)/p_i^2$ con $\operatorname{Var}(\hat Y_i)=M_i^2(1-f_{2i})S_{2i}^2/m_i$. Entonces $E(T)=\sum_ip_iY_i/p_i=Y$, y por la ley de la varianza total $\operatorname{Var}(T)=\sum_ip_i\operatorname{Var}(\hat Y_i)/p_i^2+\sum_ip_i(Y_i/p_i-Y)^2$, que es $n$ veces [(7.7)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-pps). La media de $n$ copias independientes tiene varianza $\operatorname{Var}(T)/n$. La varianza muestral de variables independientes e idénticas es insesgada para su varianza (cap. 2), y de ahí el estimador final.
 
 ∎
 
@@ -3278,7 +3278,7 @@ Con $\pi_{ij}$ la probabilidad de que el hogar $j$ de la manzana $i$ quede en la
 
 **Proposición 7.6** (PPS y $m$ fijo dan una muestra autoponderada). Si las $n$ manzanas se eligen con probabilidad de inclusión $\pi_i=nM_i/N$ y dentro de cada una se sortean $m\le\min_iM_i$ hogares por un aleatorio simple, la probabilidad de inclusión de cada hogar es $\pi_{ij}=nm/N$ y su peso, $N/(nm)$, es el mismo para todos. Lo mismo ocurre si se eligen $n$ manzanas por aleatorio simple y en cada una se sortea la fracción $f_2=\text{constante}$ de sus hogares (con $\pi_{ij}=f_1f_2$), a costa de que el tamaño de la muestra deje de ser fijo.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-autoponderada).** Un hogar está en la muestra cuando se elige su manzana y, dentro de ella, él. Por probabilidad condicional, $\pi_{ij}=\pi_i\cdot P(j\mid i)=\dfrac{nM_i}{N}\cdot\dfrac m{M_i}=\dfrac{nm}{N}$, porque el $M_i$ se cancela. En el segundo diseño $\pi_{ij}=\dfrac nK\cdot f_2$. $\blacksquare$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-autoponderada).** Un hogar está en la muestra cuando se elige su manzana y, dentro de ella, él. Por probabilidad condicional, $\pi_{ij}=\pi_i\cdot P(j\mid i)=\dfrac{nM_i}{N}\cdot\dfrac m{M_i}=\dfrac{nm}{N}$, porque el $M_i$ se cancela. En el segundo diseño $\pi_{ij}=\dfrac nK\cdot f_2$.
 
 ∎
 
@@ -3312,7 +3312,7 @@ $$
 
 siempre que $S_u^2>0$ y que $1\le m_{\text{opt}}\le M$; si $m_{\text{opt}}>M$ se toma $m=M$ (el monoetápico) y si $m_{\text{opt}}<1$ se toma $m=1$.
 
-**Demostración · [Teorema 7.7](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-m-optimo).** Con $n=C/(c_1+c_2m)$, [(7.9)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-u) queda $\operatorname{Var}=\dfrac1C\Big(S_u^2+\dfrac{S_2^2}m\Big)(c_1+c_2m)-\dfrac{S_1^2}K=\dfrac1C\Big(c_1S_u^2+c_2S_2^2+c_2S_u^2\,m+\dfrac{c_1S_2^2}{m}\Big)-\dfrac{S_1^2}K$. El último término no depende de $m$. La función $g(m)=c_2S_u^2\,m+c_1S_2^2/m$ es convexa para $m>0$, y su derivada $c_2S_u^2-c_1S_2^2/m^2$ se anula en $m^2=c_1S_2^2/(c_2S_u^2)$, que es [(7.10)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-mopt). $\blacksquare$
+**Demostración · [Teorema 7.7](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-m-optimo).** Con $n=C/(c_1+c_2m)$, [(7.9)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-u) queda $\operatorname{Var}=\dfrac1C\Big(S_u^2+\dfrac{S_2^2}m\Big)(c_1+c_2m)-\dfrac{S_1^2}K=\dfrac1C\Big(c_1S_u^2+c_2S_2^2+c_2S_u^2\,m+\dfrac{c_1S_2^2}{m}\Big)-\dfrac{S_1^2}K$. El último término no depende de $m$. La función $g(m)=c_2S_u^2\,m+c_1S_2^2/m$ es convexa para $m>0$, y su derivada $c_2S_u^2-c_1S_2^2/m^2$ se anula en $m^2=c_1S_2^2/(c_2S_u^2)$, que es [(7.10)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-mopt).
 
 ∎
 
@@ -3511,7 +3511,7 @@ $$
 
 con $f_1=n/K$, $f_2=m/L$, $f_3=k/T$, $S_1^2$ la varianza entre medias de primarias, $S_2^2$ la de las medias de secundarias dentro de una primaria (promediada) y $S_3^2$ la de las terciarias dentro de una secundaria (promediada).
 
-**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-tres-etapas).** Se aplica el teorema [Teorema 7.3](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-dos-etapas) dos veces. Visto desde la primera etapa, cada primaria sorteada entrega la media de sus $m$ secundarias, $\bar y_i$, que es ella misma una estimación de la media verdadera $\bar Y_i$ con varianza condicional, por el teorema aplicado dentro de la primaria, $(1-f_2)S_{2i}^2/m+(1-f_3)S_{3i}^2/(mk)$. Entonces la ley de la varianza total en la primera etapa da $\operatorname{Var}(\bar y)=(1-f_1)S_1^2/n$ más el promedio de esas varianzas condicionales divididas entre $n$, que son los otros dos términos. $\blacksquare$
+**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-tres-etapas).** Se aplica el teorema [Teorema 7.3](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-dos-etapas) dos veces. Visto desde la primera etapa, cada primaria sorteada entrega la media de sus $m$ secundarias, $\bar y_i$, que es ella misma una estimación de la media verdadera $\bar Y_i$ con varianza condicional, por el teorema aplicado dentro de la primaria, $(1-f_2)S_{2i}^2/m+(1-f_3)S_{3i}^2/(mk)$. Entonces la ley de la varianza total en la primera etapa da $\operatorname{Var}(\bar y)=(1-f_1)S_1^2/n$ más el promedio de esas varianzas condicionales divididas entre $n$, que son los otros dos términos.
 
 ∎
 
@@ -3704,7 +3704,7 @@ $$
 
 **Demostración · [Teorema 8.2](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-estrat).** Se condiciona en la muestra de primera fase $s'$. Dado $s'$, la segunda fase es un estratificado con asignación fija en una población de tamaño $n'$ (la muestra $s'$): $\bar y_h$ es la media de un aleatorio simple de $n_h$ hogares de los $n'_h$ del estrato en $s'$. Entonces $E(\bar y_{st}'\mid s')=\sum_hw'_h\bar y'_h=\bar y'$, la media de $y$ sobre toda $s'$ (que no se observa), y $\operatorname{Var}(\bar y_{st}'\mid s')=\sum_hw_h'^2\Big(\frac1{n_h}-\frac1{n'_h}\Big)s_h'^2$, donde $s_h'^2$ es la varianza de $y$ entre los $n'_h$ hogares de $s'$ en el estrato $h$. Como $\bar y'$ es la media de un aleatorio simple de $n'$ hogares, $E(\bar y')=\bar Y$ (y con él $E(\bar y_{st}')=\bar Y$) y $\operatorname{Var}(\bar y')=(1-f')S^2/n'$.
 
-Falta la esperanza de la varianza condicional. Con $n_h=\nu_hn'_h$, el término del estrato es $w_h'^2\,\frac{1-\nu_h}{\nu_hn'_h}\,s_h'^2=\frac1{n'^2}\,n'_h\Big(\frac1{\nu_h}-1\Big)s_h'^2$. Dado $n'_h$, los hogares de $s'$ en el estrato son un aleatorio simple del estrato, así que $E(s_h'^2\mid n'_h)=S_h^2$, y $E(n'_h)=n'W_h$. La esperanza del término es $\frac1{n'}W_hS_h^2\big(\frac1{\nu_h}-1\big)$. Sumando sobre $h$ y agregando $\operatorname{Var}(\bar y')$ sale [(8.1)](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#eq:mue08-estrat). $\blacksquare$
+Falta la esperanza de la varianza condicional. Con $n_h=\nu_hn'_h$, el término del estrato es $w_h'^2\,\frac{1-\nu_h}{\nu_hn'_h}\,s_h'^2=\frac1{n'^2}\,n'_h\Big(\frac1{\nu_h}-1\Big)s_h'^2$. Dado $n'_h$, los hogares de $s'$ en el estrato son un aleatorio simple del estrato, así que $E(s_h'^2\mid n'_h)=S_h^2$, y $E(n'_h)=n'W_h$. La esperanza del término es $\frac1{n'}W_hS_h^2\big(\frac1{\nu_h}-1\big)$. Sumando sobre $h$ y agregando $\operatorname{Var}(\bar y')$ sale [(8.1)](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#eq:mue08-estrat).
 
 ∎
 
@@ -3718,7 +3718,7 @@ $$
 
 y vale $V_{\min}=\dfrac{\big(\sqrt{c_1Q}+\sqrt{c_2}\sum_hW_hS_h\big)^2}{C}-\dfrac{S^2}N$.
 
-**Demostración · [Proposición 8.3](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-nu-optimo).** Con $n'=C/(c_1+c_2\sum W_h\nu_h)$ la varianza es $V=\frac1C\big(Q+\sum_h\frac{W_hS_h^2}{\nu_h}\big)\big(c_1+c_2\sum_hW_h\nu_h\big)-\frac{S^2}N$. El producto de las dos sumas, por Cauchy-Schwarz con los vectores $\big(\sqrt Q,\sqrt{W_hS_h^2/\nu_h}\big)$ y $\big(\sqrt{c_1},\sqrt{c_2W_h\nu_h}\big)$, es al menos $\big(\sqrt{c_1Q}+\sqrt{c_2}\sum_hW_hS_h\big)^2$, porque $\sqrt{W_hS_h^2/\nu_h}\cdot\sqrt{c_2W_h\nu_h}=\sqrt{c_2}\,W_hS_h$. La igualdad se da cuando los dos vectores son proporcionales: $\sqrt Q/\sqrt{c_1}=S_h/(\nu_h\sqrt{c_2})$, que es [(8.2)](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#eq:mue08-nu). $\blacksquare$
+**Demostración · [Proposición 8.3](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-nu-optimo).** Con $n'=C/(c_1+c_2\sum W_h\nu_h)$ la varianza es $V=\frac1C\big(Q+\sum_h\frac{W_hS_h^2}{\nu_h}\big)\big(c_1+c_2\sum_hW_h\nu_h\big)-\frac{S^2}N$. El producto de las dos sumas, por Cauchy-Schwarz con los vectores $\big(\sqrt Q,\sqrt{W_hS_h^2/\nu_h}\big)$ y $\big(\sqrt{c_1},\sqrt{c_2W_h\nu_h}\big)$, es al menos $\big(\sqrt{c_1Q}+\sqrt{c_2}\sum_hW_hS_h\big)^2$, porque $\sqrt{W_hS_h^2/\nu_h}\cdot\sqrt{c_2W_h\nu_h}=\sqrt{c_2}\,W_hS_h$. La igualdad se da cuando los dos vectores son proporcionales: $\sqrt Q/\sqrt{c_1}=S_h/(\nu_h\sqrt{c_2})$, que es [(8.2)](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#eq:mue08-nu).
 
 ∎
 
@@ -3755,7 +3755,7 @@ $$
 
 Con $B$ la pendiente poblacional de mínimos cuadrados, $S_d^2=S_y^2(1-\rho^2)$ es la menor posible; con $B=R=\bar Y/\bar X$ queda el estimador de razón, con $S_d^2=S_y^2-2RS_{xy}+R^2S_x^2$. Reemplazar $B$ por $b$ y $R$ por $\hat R$ conserva esta varianza hasta términos de orden $1/n^2$ (linealización, como en el cap. 4).
 
-**Demostración · [Teorema 8.4](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-var-dd).** Se escribe $\bar y_d(B)=\bar d+B\bar x'$, con $\bar d$ la media de $d_i=y_i-Bx_i$ sobre $s$. Condicionando en $s'$, $s$ es un aleatorio simple de $s'$, así que $E(\bar d\mid s')=\bar d'$ (la media de $d$ sobre $s'$) y $\operatorname{Var}(\bar d\mid s')=\big(\frac1n-\frac1{n'}\big)s_d'^2$, con $s_d'^2$ la varianza de $d$ sobre $s'$. Entonces $E\big(\bar y_d(B)\mid s'\big)=\bar d'+B\bar x'=\bar y'$, la media de $y$ sobre $s'$. Como $s'$ es un aleatorio simple de la población, $E(\bar y')=\bar Y$ y $\operatorname{Var}(\bar y')=(\frac1{n'}-\frac1N)S_y^2$; además $E(s_d'^2)=S_d^2$. La ley de la varianza total da $\operatorname{Var}=\operatorname{Var}(\bar y')+E\big[\operatorname{Var}(\bar d\mid s')\big]=\big(\frac1{n'}-\frac1N\big)S_y^2+\big(\frac1n-\frac1{n'}\big)S_d^2$. Para la pendiente óptima, $S_d^2=S_y^2-2BS_{xy}+B^2S_x^2$ se minimiza en $B=S_{xy}/S_x^2$ y vale $S_y^2-S_{xy}^2/S_x^2=S_y^2(1-\rho^2)$. $\blacksquare$
+**Demostración · [Teorema 8.4](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-var-dd).** Se escribe $\bar y_d(B)=\bar d+B\bar x'$, con $\bar d$ la media de $d_i=y_i-Bx_i$ sobre $s$. Condicionando en $s'$, $s$ es un aleatorio simple de $s'$, así que $E(\bar d\mid s')=\bar d'$ (la media de $d$ sobre $s'$) y $\operatorname{Var}(\bar d\mid s')=\big(\frac1n-\frac1{n'}\big)s_d'^2$, con $s_d'^2$ la varianza de $d$ sobre $s'$. Entonces $E\big(\bar y_d(B)\mid s'\big)=\bar d'+B\bar x'=\bar y'$, la media de $y$ sobre $s'$. Como $s'$ es un aleatorio simple de la población, $E(\bar y')=\bar Y$ y $\operatorname{Var}(\bar y')=(\frac1{n'}-\frac1N)S_y^2$; además $E(s_d'^2)=S_d^2$. La ley de la varianza total da $\operatorname{Var}=\operatorname{Var}(\bar y')+E\big[\operatorname{Var}(\bar d\mid s')\big]=\big(\frac1{n'}-\frac1N\big)S_y^2+\big(\frac1n-\frac1{n'}\big)S_d^2$. Para la pendiente óptima, $S_d^2=S_y^2-2BS_{xy}+B^2S_x^2$ se minimiza en $B=S_{xy}/S_x^2$ y vale $S_y^2-S_{xy}^2/S_x^2=S_y^2(1-\rho^2)$.
 
 ∎
 
@@ -3807,7 +3807,7 @@ $$
 
 y vale $V_{\min}=\dfrac{\big(\sqrt{c_2S_d^2}+\sqrt{c_1D}\big)^2}{C}-\dfrac{S_y^2}N$. Si $c_1/c_2\ge D/S_d^2$, lo mejor es $n'=n$: no conviene una primera fase aparte.
 
-**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-optimo-doble).** $V+S_y^2/N=\dfrac{S_d^2}n+\dfrac D{n'}$ y $C=c_2n+c_1n'$. Por Cauchy-Schwarz con $a=\big(\sqrt{S_d^2/n},\sqrt{D/n'}\big)$ y $b=\big(\sqrt{c_2n},\sqrt{c_1n'}\big)$, $\Big(\dfrac{S_d^2}n+\dfrac D{n'}\Big)(c_2n+c_1n')\ge\big(\sqrt{c_2S_d^2}+\sqrt{c_1D}\big)^2$, es decir, $V+S_y^2/N\ge\big(\sqrt{c_2S_d^2}+\sqrt{c_1D}\big)^2/C$. La igualdad se da cuando $a$ y $b$ son proporcionales: $\sqrt{S_d^2/c_2}/n=\sqrt{D/c_1}/n'$, que da el cociente $n'/n$; con la restricción del costo salen $n$ y $n'$. La condición $n'\ge n$ equivale a $c_2D\ge c_1S_d^2$. $\blacksquare$
+**Demostración · [Teorema 8.5](https://aaramirez.github.io/mate-muestreo/08-muestreo-doble.html#mue08-optimo-doble).** $V+S_y^2/N=\dfrac{S_d^2}n+\dfrac D{n'}$ y $C=c_2n+c_1n'$. Por Cauchy-Schwarz con $a=\big(\sqrt{S_d^2/n},\sqrt{D/n'}\big)$ y $b=\big(\sqrt{c_2n},\sqrt{c_1n'}\big)$, $\Big(\dfrac{S_d^2}n+\dfrac D{n'}\Big)(c_2n+c_1n')\ge\big(\sqrt{c_2S_d^2}+\sqrt{c_1D}\big)^2$, es decir, $V+S_y^2/N\ge\big(\sqrt{c_2S_d^2}+\sqrt{c_1D}\big)^2/C$. La igualdad se da cuando $a$ y $b$ son proporcionales: $\sqrt{S_d^2/c_2}/n=\sqrt{D/c_1}/n'$, que da el cociente $n'/n$; con la restricción del costo salen $n$ y $n'$. La condición $n'\ge n$ equivale a $c_2D\ge c_1S_d^2$.
 
 ∎
 
@@ -4107,7 +4107,7 @@ $$
 
 con $\bar Y_f$ la media de las unidades que faltan. No depende de $n$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-cobertura).** Con el muestreo aleatorio simple del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), $E(\bar y)=\bar Y_A$. Por otro lado la media de la población es el promedio ponderado de las dos partes, $\bar Y=(1-W_f)\bar Y_A+W_f\bar Y_f$. Restando, $\bar Y_A-\bar Y=W_f\bar Y_A-W_f\bar Y_f=W_f(\bar Y_A-\bar Y_f)$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-cobertura).** Con el muestreo aleatorio simple del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), $E(\bar y)=\bar Y_A$. Por otro lado la media de la población es el promedio ponderado de las dos partes, $\bar Y=(1-W_f)\bar Y_A+W_f\bar Y_f$. Restando, $\bar Y_A-\bar Y=W_f\bar Y_A-W_f\bar Y_f=W_f(\bar Y_A-\bar Y_f)$.
 
 ∎
 
@@ -4121,7 +4121,7 @@ Si el marco tiene $M$ entradas, de las cuales $N$ son unidades de la población 
 
 **Proposición 9.4** (entradas ajenas). Con un muestreo aleatorio simple de $n$ entradas, el estimador $\hat Y=\frac Mn\sum_{j\in s}u_jy_j$ es insesgado para el total $Y$ de las unidades válidas. Además, condicionado en el número $n_u$ de entradas válidas que cayeron en la muestra, estas forman un muestreo aleatorio simple de las $N$ unidades válidas, y su media $\bar y_u$ es insesgada para $\bar Y$ con varianza $(1-n_u/N)S^2/n_u$.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ajenas).** Con $z_j=u_jy_j$, el total del marco es $\sum_jz_j=Y$ y el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) da que $\frac Mn\sum_sz_j$ es insesgado. Para la segunda parte, por simetría todos los subconjuntos de tamaño $n_u$ de las $N$ unidades válidas tienen la misma probabilidad de ser los que cayeron en la muestra, dado que son $n_u$. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ajenas).** Con $z_j=u_jy_j$, el total del marco es $\sum_jz_j=Y$ y el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) da que $\frac Mn\sum_sz_j$ es insesgado. Para la segunda parte, por simetría todos los subconjuntos de tamaño $n_u$ de las $N$ unidades válidas tienen la misma probabilidad de ser los que cayeron en la muestra, dado que son $n_u$.
 
 ∎
 
@@ -4137,7 +4137,7 @@ $$
 
 es insesgado para el total $Y$, mientras que $\frac Mn\sum_{j\in s}y_j$ estima $\sum_ik_iy_i\ne Y$.
 
-**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-mult).** Defino sobre las $M$ entradas la variable $v_j=y_{i(j)}/k_{i(j)}$. Como el hogar $i$ tiene $k_i$ entradas, $\sum_jv_j=\sum_ik_i\,y_i/k_i=Y$. Un muestreo aleatorio simple de entradas estima el total de $v$ con $\frac Mn\sum_sv_j$, insesgado por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). El estimador ingenuo es el mismo con $v_j=y_j$, cuyo total es $\sum_ik_iy_i$. $\blacksquare$
+**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-mult).** Defino sobre las $M$ entradas la variable $v_j=y_{i(j)}/k_{i(j)}$. Como el hogar $i$ tiene $k_i$ entradas, $\sum_jv_j=\sum_ik_i\,y_i/k_i=Y$. Un muestreo aleatorio simple de entradas estima el total de $v$ con $\frac Mn\sum_sv_j$, insesgado por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). El estimador ingenuo es el mismo con $v_j=y_j$, cuyo total es $\sum_ik_iy_i$.
 
 ∎
 
@@ -4171,7 +4171,7 @@ $$
 
 donde $S_z^2$ y $S_v^2$ son las varianzas poblacionales de $z$ en A y de $v$ en B.
 
-**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-hartley).** Cada suma es un estimador de expansión de un muestreo aleatorio simple, insesgado para el total de su variable ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)): el primero para $\sum_Az_i=Y_a+\theta Y_{ab}$ y el segundo para $\sum_Bv_i=(1-\theta)Y_{ab}+Y_b$. Los dos totales suman $Y_a+Y_{ab}+Y_b=Y$, sea cual sea $\theta$. Como las dos muestras son independientes, la varianza es la suma de las varianzas de los dos estimadores de expansión, cada una con la fórmula del muestreo aleatorio simple. $\blacksquare$
+**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-hartley).** Cada suma es un estimador de expansión de un muestreo aleatorio simple, insesgado para el total de su variable ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)): el primero para $\sum_Az_i=Y_a+\theta Y_{ab}$ y el segundo para $\sum_Bv_i=(1-\theta)Y_{ab}+Y_b$. Los dos totales suman $Y_a+Y_{ab}+Y_b=Y$, sea cual sea $\theta$. Como las dos muestras son independientes, la varianza es la suma de las varianzas de los dos estimadores de expansión, cada una con la fórmula del muestreo aleatorio simple.
 
 ∎
 
@@ -4209,7 +4209,7 @@ $$
 
 y su error cuadrático medio es, aproximadamente, $\operatorname{ECM}(\bar y_r)\approx\dfrac{(1-n_r/N_r)S_r^2}{n_r}+W_{nr}^2(\bar Y_r-\bar Y_{nr})^2$.
 
-**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr).** Dado $n_r$, los $n_r$ hogares que responden son un muestreo aleatorio simple del estrato de respondedores, así que $E(\bar y_r\mid n_r)=\bar Y_r$ y $\operatorname{Var}(\bar y_r\mid n_r)=(1-n_r/N_r)S_r^2/n_r$ ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)). Como $\bar Y=W_r\bar Y_r+W_{nr}\bar Y_{nr}$, se tiene $\bar Y_r-\bar Y=(1-W_r)\bar Y_r-W_{nr}\bar Y_{nr}=W_{nr}(\bar Y_r-\bar Y_{nr})$. El error cuadrático medio es varianza más sesgo al cuadrado (sección final), y se reemplaza $n_r$ por su valor esperado $nW_r$ en la varianza. $\blacksquare$
+**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr).** Dado $n_r$, los $n_r$ hogares que responden son un muestreo aleatorio simple del estrato de respondedores, así que $E(\bar y_r\mid n_r)=\bar Y_r$ y $\operatorname{Var}(\bar y_r\mid n_r)=(1-n_r/N_r)S_r^2/n_r$ ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)). Como $\bar Y=W_r\bar Y_r+W_{nr}\bar Y_{nr}$, se tiene $\bar Y_r-\bar Y=(1-W_r)\bar Y_r-W_{nr}\bar Y_{nr}=W_{nr}(\bar Y_r-\bar Y_{nr})$. El error cuadrático medio es varianza más sesgo al cuadrado (sección final), y se reemplaza $n_r$ por su valor esperado $nW_r$ en la varianza.
 
 ∎
 
@@ -4258,7 +4258,7 @@ donde $S_{nr}^2$ es la varianza poblacional del estrato de no respondedores y se
 
 **Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-hh).** Condiciona en la muestra del primer paso $s$, que fija $n_1$, $n_2$ y quiénes son los dos grupos. Dado $s$, $\bar y_{2r}$ es la media de un muestreo aleatorio simple de los $n_2$ no respondedores, y por tanto $E(\bar y^*\mid s)=\frac{n_1\bar y_1+n_2\bar y_{2}}{n}=\bar y_n$, la media de **toda** la muestra como si todos hubieran respondido. Entonces $E(\bar y^*)=E(\bar y_n)=\bar Y$.
 
-Para la varianza, $\operatorname{Var}(\bar y^*)=E[\operatorname{Var}(\bar y^*\mid s)]+\operatorname{Var}(E(\bar y^*\mid s))$. El segundo término es $\operatorname{Var}(\bar y_n)=(1-f)S^2/n$. En el primero, solo $\bar y_{2r}$ es aleatorio dado $s$: $\operatorname{Var}(\bar y^*\mid s)=\frac{n_2^2}{n^2}\,\frac{(1-r/n_2)\,s_2^2}{r}=\frac{n_2(K-1)\,s_2^2}{n^2}$, con $s_2^2$ la varianza de los $n_2$ no respondedores y $r=n_2/K$. Como el primer paso es aleatorio simple, $E(n_2)=nW_{nr}$ y, dado $n_2$, los no respondedores son un muestreo aleatorio simple del estrato, de modo que $E(s_2^2\mid n_2)=S_{nr}^2$. Entonces $E[\operatorname{Var}(\bar y^*\mid s)]=\frac{(K-1)}{n^2}\,E(n_2)\,S_{nr}^2=\frac{(K-1)W_{nr}S_{nr}^2}{n}$. $\blacksquare$
+Para la varianza, $\operatorname{Var}(\bar y^*)=E[\operatorname{Var}(\bar y^*\mid s)]+\operatorname{Var}(E(\bar y^*\mid s))$. El segundo término es $\operatorname{Var}(\bar y_n)=(1-f)S^2/n$. En el primero, solo $\bar y_{2r}$ es aleatorio dado $s$: $\operatorname{Var}(\bar y^*\mid s)=\frac{n_2^2}{n^2}\,\frac{(1-r/n_2)\,s_2^2}{r}=\frac{n_2(K-1)\,s_2^2}{n^2}$, con $s_2^2$ la varianza de los $n_2$ no respondedores y $r=n_2/K$. Como el primer paso es aleatorio simple, $E(n_2)=nW_{nr}$ y, dado $n_2$, los no respondedores son un muestreo aleatorio simple del estrato, de modo que $E(s_2^2\mid n_2)=S_{nr}^2$. Entonces $E[\operatorname{Var}(\bar y^*\mid s)]=\frac{(K-1)}{n^2}\,E(n_2)\,S_{nr}^2=\frac{(K-1)W_{nr}S_{nr}^2}{n}$.
 
 ∎
 
@@ -4286,7 +4286,7 @@ que equivale a darle a cada respondedor de la clase $h$ el peso $N_h/n_{hr}$, es
 
 **Proposición 9.14** (sesgo de las clases de ponderación). Con las clases fijas y $n_{hr}\ge1$, el sesgo esperado de [(9.8)](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#eq:mue09-clases) es $\sum_hW_h\,W_{h,nr}\,(\bar Y_{hr}-\bar Y_{h,nr})$: se anula si, dentro de cada clase, quienes responden y quienes no tienen la misma media.
 
-**Demostración · [Proposición 9.14](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-clases).** Dentro de la clase $h$, el [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr) da $E(\bar y_{hr})=\bar Y_{hr}$ y $\bar Y_{hr}-\bar Y_h=W_{h,nr}(\bar Y_{hr}-\bar Y_{h,nr})$. Como $\bar Y=\sum_hW_h\bar Y_h$, restando se obtiene el resultado. $\blacksquare$
+**Demostración · [Proposición 9.14](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-clases).** Dentro de la clase $h$, el [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr) da $E(\bar y_{hr})=\bar Y_{hr}$ y $\bar Y_{hr}-\bar Y_h=W_{h,nr}(\bar Y_{hr}-\bar Y_{h,nr})$. Como $\bar Y=\sum_hW_h\bar Y_h$, restando se obtiene el resultado.
 
 ∎
 
@@ -4315,7 +4315,7 @@ $$
 
 siempre que la matriz sea invertible. El estimador $\sum_rw_iy_i$ coincide con el estimador de regresión generalizado, el del [cap. 4](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html).
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-calib).** El lagrangiano es $\sum_r\frac{(w_i-d_i)^2}{2d_i}-\lambda^{\!\top}\big(\sum_rw_ix_i-T_x\big)$. Derivando respecto de $w_i$ e igualando a cero, $(w_i-d_i)/d_i=x_i^{\!\top}\lambda$, que es la forma de [(9.9)](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#eq:mue09-calib). Al imponer la restricción, $\sum_rd_ix_i+\sum_rd_ix_ix_i^{\!\top}\lambda=T_x$ y se despeja $\lambda$. Con $A=\sum_rd_ix_ix_i^{\!\top}$, $\sum_rw_iy_i=\sum_rd_iy_i+\lambda^{\!\top}\sum_rd_ix_iy_i$ y, como $A$ es simétrica, $\lambda^{\!\top}\sum_rd_ix_iy_i=(T_x-\sum_rd_ix_i)^{\!\top}A^{-1}\sum_rd_ix_iy_i=(T_x-\hat T_x)^{\!\top}\hat\beta$, con $\hat T_x=\sum_rd_ix_i$ y $\hat\beta$ la regresión ponderada de $y$ sobre $x$: es el estimador de regresión, $\hat Y_{HT}+(T_x-\hat T_x)^{\!\top}\hat\beta$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-calib).** El lagrangiano es $\sum_r\frac{(w_i-d_i)^2}{2d_i}-\lambda^{\!\top}\big(\sum_rw_ix_i-T_x\big)$. Derivando respecto de $w_i$ e igualando a cero, $(w_i-d_i)/d_i=x_i^{\!\top}\lambda$, que es la forma de [(9.9)](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#eq:mue09-calib). Al imponer la restricción, $\sum_rd_ix_i+\sum_rd_ix_ix_i^{\!\top}\lambda=T_x$ y se despeja $\lambda$. Con $A=\sum_rd_ix_ix_i^{\!\top}$, $\sum_rw_iy_i=\sum_rd_iy_i+\lambda^{\!\top}\sum_rd_ix_iy_i$ y, como $A$ es simétrica, $\lambda^{\!\top}\sum_rd_ix_iy_i=(T_x-\sum_rd_ix_i)^{\!\top}A^{-1}\sum_rd_ix_iy_i=(T_x-\hat T_x)^{\!\top}\hat\beta$, con $\hat T_x=\sum_rd_ix_i$ y $\hat\beta$ la regresión ponderada de $y$ sobre $x$: es el estimador de regresión, $\hat Y_{HT}+(T_x-\hat T_x)^{\!\top}\hat\beta$.
 
 ∎
 
@@ -4329,7 +4329,7 @@ $$
 
 con $\mathrm{cv}_w$ el coeficiente de variación de los pesos.
 
-**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-kish).** Por independencia, $\operatorname{Var}(\sum w_iy_i)=\sigma^2\sum w_i^2$, y se divide entre $(\sum w_i)^2$. Como $\sum w_i^2=n_r\bar w^2(1+\mathrm{cv}_w^2)$ y $\sum w_i=n_r\bar w$, el cociente es $\frac1{n_r}(1+\mathrm{cv}_w^2)$. $\blacksquare$
+**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-kish).** Por independencia, $\operatorname{Var}(\sum w_iy_i)=\sigma^2\sum w_i^2$, y se divide entre $(\sum w_i)^2$. Como $\sum w_i^2=n_r\bar w^2(1+\mathrm{cv}_w^2)$ y $\sum w_i=n_r\bar w$, el cociente es $\frac1{n_r}(1+\mathrm{cv}_w^2)$.
 
 ∎
 
@@ -4496,7 +4496,7 @@ $$
 
 con $s_r^2$ la varianza de los respondedores.
 
-**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-imputa).** La media del conjunto completo es $\big(n_r\bar y_r+(n-n_r)\bar y_r\big)/n=\bar y_r$. La suma de cuadrados alrededor de ella tiene $n_r$ términos de los respondedores, que suman $(n_r-1)s_r^2$, y $n-n_r$ términos nulos, de modo que $s_{\text{imp}}^2=(n_r-1)s_r^2/(n-1)$. $\blacksquare$
+**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-imputa).** La media del conjunto completo es $\big(n_r\bar y_r+(n-n_r)\bar y_r\big)/n=\bar y_r$. La suma de cuadrados alrededor de ella tiene $n_r$ términos de los respondedores, que suman $(n_r-1)s_r^2$, y $n-n_r$ términos nulos, de modo que $s_{\text{imp}}^2=(n_r-1)s_r^2/(n-1)$.
 
 ∎
 
@@ -4538,7 +4538,7 @@ $$
 \operatorname{Var}(\bar y^{\text{obs}})=\frac{(1-f)S^2}{n}+\frac{\sigma_b^2\,m}{n}+\operatorname{Var}(\bar e).\tag{9.12}
 $$
 
-**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-entrevistador).** Como las entrevistas se asignan al azar, los $b_k$ son independientes de la muestra y de los $y_i$. Cada entrevistador tiene el mismo $m$, así que $\bar b=\frac1J\sum_{k=1}^Jb_k$ tiene media $\mu_b$ y varianza $\sigma_b^2/J=\sigma_b^2m/n$. Los tres sumandos son independientes y la varianza de $\bar y$ es la del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). $\blacksquare$
+**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-entrevistador).** Como las entrevistas se asignan al azar, los $b_k$ son independientes de la muestra y de los $y_i$. Cada entrevistador tiene el mismo $m$, así que $\bar b=\frac1J\sum_{k=1}^Jb_k$ tiene media $\mu_b$ y varianza $\sigma_b^2/J=\sigma_b^2m/n$. Los tres sumandos son independientes y la varianza de $\bar y$ es la del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html).
 
 ∎
 
@@ -4564,7 +4564,7 @@ El error cuadrático medio reúne las dos clases de error en un solo número, y 
 
 **Proposición 9.20** (el error cuadrático medio). Para un estimador $\hat\theta$ de $\theta$, $\operatorname{ECM}(\hat\theta)=E(\hat\theta-\theta)^2=\operatorname{Var}(\hat\theta)+\big(E\hat\theta-\theta\big)^2$.
 
-**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ecm).** Se suma y se resta $E\hat\theta$ dentro del cuadrado: $E[(\hat\theta-E\hat\theta)+(E\hat\theta-\theta)]^2=\operatorname{Var}(\hat\theta)+(E\hat\theta-\theta)^2+2(E\hat\theta-\theta)E(\hat\theta-E\hat\theta)$, y el último término es cero porque $E(\hat\theta-E\hat\theta)=0$. $\blacksquare$
+**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ecm).** Se suma y se resta $E\hat\theta$ dentro del cuadrado: $E[(\hat\theta-E\hat\theta)+(E\hat\theta-\theta)]^2=\operatorname{Var}(\hat\theta)+(E\hat\theta-\theta)^2+2(E\hat\theta-\theta)E(\hat\theta-E\hat\theta)$, y el último término es cero porque $E(\hat\theta-E\hat\theta)=0$.
 
 ∎
 
@@ -4733,7 +4733,7 @@ $$
 \lambda(1-\lambda)=(2p-1)\pi\,[p-(1-p)]-(2p-1)^2\pi^2+p(1-p)=(2p-1)^2\pi(1-\pi)+p(1-p).
 $$
 
-Dividido entre $n(2p-1)^2$ da [(10.3)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-var-warner). Para la varianza estimada, $E[\hat\lambda(1-\hat\lambda)]=\lambda(1-\lambda)(1-1/n)$, así que dividir entre $n-1$ en lugar de $n$ la hace insesgada. $\blacksquare$
+Dividido entre $n(2p-1)^2$ da [(10.3)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-var-warner). Para la varianza estimada, $E[\hat\lambda(1-\hat\lambda)]=\lambda(1-\lambda)(1-1/n)$, así que dividir entre $n-1$ en lugar de $n$ la hace insesgada.
 
 ∎
 
@@ -4850,7 +4850,7 @@ $$
 \operatorname{Var}(\hat\pi)=\frac{\lambda(1-\lambda)}{n\,p'^2}.\tag{10.4}
 $$
 
-**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-teo-unrel).** Las $n$ respuestas son independientes y dan sí con probabilidad $\lambda=p'\pi+(1-p')\pi_Y$, así que $E(\hat\lambda)=\lambda$ y $\operatorname{Var}(\hat\lambda)=\lambda(1-\lambda)/n$. Despejando, $E(\hat\pi)=[\lambda-(1-p')\pi_Y]/p'=\pi$, y como $\hat\pi$ es $\hat\lambda/p'$ más una constante, su varianza es la de $\hat\lambda$ dividida entre $p'^2$. $\blacksquare$
+**Demostración · [Teorema 10.4](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-teo-unrel).** Las $n$ respuestas son independientes y dan sí con probabilidad $\lambda=p'\pi+(1-p')\pi_Y$, así que $E(\hat\lambda)=\lambda$ y $\operatorname{Var}(\hat\lambda)=\lambda(1-\lambda)/n$. Despejando, $E(\hat\pi)=[\lambda-(1-p')\pi_Y]/p'=\pi$, y como $\hat\pi$ es $\hat\lambda/p'$ más una constante, su varianza es la de $\hat\lambda$ dividida entre $p'^2$.
 
 ∎
 
@@ -4860,7 +4860,7 @@ Para comparar justo hay que fijar la protección $\varepsilon$ y ver cuál varia
 
 **Proposición 10.5** (Warner y la no relacionada con $\pi_Y=\tfrac12$). Con $\pi_Y=\tfrac12$ el modelo de pregunta no relacionada con probabilidad $p'$ es el de Warner con $p=(1+p')/2$: mismas respuestas, misma protección, misma varianza.
 
-**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-unrel).** Con $\pi_Y=\tfrac12$ la probabilidad de sí es $\lambda=p'\pi+(1-p')/2$. En Warner con $p=(1+p')/2$, $2p-1=p'$ y $1-p=(1-p')/2$, y [(10.1)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-lambda) da $\lambda=p'\pi+(1-p')/2$, la misma. Dos modelos con la misma $\lambda$ en función de $\pi$ y las mismas $n$ respuestas independientes dan los mismos estimadores y la misma varianza. $\blacksquare$
+**Demostración · [Proposición 10.5](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-unrel).** Con $\pi_Y=\tfrac12$ la probabilidad de sí es $\lambda=p'\pi+(1-p')/2$. En Warner con $p=(1+p')/2$, $2p-1=p'$ y $1-p=(1-p')/2$, y [(10.1)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-lambda) da $\lambda=p'\pi+(1-p')/2$, la misma. Dos modelos con la misma $\lambda$ en función de $\pi$ y las mismas $n$ respuestas independientes dan los mismos estimadores y la misma varianza.
 
 ∎
 
@@ -4908,7 +4908,7 @@ $$
 \frac{L(N)}{L(N-1)}=\frac{N-M}{N-M-n+m}\cdot\frac{N-n}{N}.
 $$
 
-Es mayor o igual que 1 si y solo si $(N-M)(N-n)\ge N(N-M-n+m)$. Desarrollando, $N^2-N(M+n)+Mn\ge N^2-N(M+n)+Nm$, es decir $Mn\ge Nm$, o sea $N\le Mn/m$. Entonces $L$ no decrece hasta que $N$ pasa de $Mn/m$. $\blacksquare$
+Es mayor o igual que 1 si y solo si $(N-M)(N-n)\ge N(N-M-n+m)$. Desarrollando, $N^2-N(M+n)+Mn\ge N^2-N(M+n)+Nm$, es decir $Mn\ge Nm$, o sea $N\le Mn/m$. Entonces $L$ no decrece hasta que $N$ pasa de $Mn/m$.
 
 ∎
 
@@ -4948,7 +4948,7 @@ $$
 E\!\left[\frac{(M+1)(n+1)}{m+1}\right]=(N+1)-(n+1)\frac{\binom{N-M}{n+1}}{\binom Nn}.
 $$
 
-Restar 1 da [(10.7)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-sesgo-chapman). El binomial $\binom{N-M}{n+1}$ es cero cuando $N-M<n+1$, es decir $M+n\ge N$. $\blacksquare$
+Restar 1 da [(10.7)](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#eq:mue10-sesgo-chapman). El binomial $\binom{N-M}{n+1}$ es cero cuando $N-M<n+1$, es decir $M+n\ge N$.
 
 ∎
 
@@ -4985,7 +4985,7 @@ $$
 \frac{(N-M)+M(1-d)\,c}{c\,(1-d)(1-l)}.\tag{10.9}
 $$
 
-**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-supuestos).** Sea $q$ la probabilidad de capturar a un pez no marcado. Se capturan $q(N-M)$ no marcados y $cqM(1-d)$ marcados vivos, de los que se reconocen $m=cqM(1-d)(1-l)$. El total capturado es $n=q(N-M)+cqM(1-d)$. Entonces $Mn/m=\big[(N-M)+cM(1-d)\big]\big/\big[c(1-d)(1-l)\big]$. $\blacksquare$
+**Demostración · [Proposición 10.10](https://aaramirez.github.io/mate-muestreo/10-respuesta-aleatorizada-y-captura-recaptura.html#mue10-prop-supuestos).** Sea $q$ la probabilidad de capturar a un pez no marcado. Se capturan $q(N-M)$ no marcados y $cqM(1-d)$ marcados vivos, de los que se reconocen $m=cqM(1-d)(1-l)$. El total capturado es $n=q(N-M)+cqM(1-d)$. Entonces $Mn/m=\big[(N-M)+cM(1-d)\big]\big/\big[c(1-d)(1-l)\big]$.
 
 ∎
 
@@ -5175,7 +5175,7 @@ $$
 
 con $p=2\Phi(-3C_p)$ cuando el proceso está centrado ($\mu=m$) y $p=\Phi(-3C_{pk})$ aproximadamente cuando está muy descentrado. Además $C_p$ no depende de $\mu$.
 
-**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-fraccion-fuera).** Estandarizar $Z=(X-\mu)/\sigma$ da las dos colas de $p$. Por [(11.1)](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#eq:mue11-cp-cpk), $C_{pk}=(d-|\mu-m|)/(3\sigma)$, así que el límite más cercano está a distancia $d-|\mu-m|=3\sigma C_{pk}$ de la media y su cola vale $\Phi(-3C_{pk})$. El límite lejano está a distancia $d+|\mu-m|\ge d-|\mu-m|$, y por tanto su cola, $\Phi\big(-(d+|\mu-m|)/\sigma\big)$, es a lo más $\Phi(-3C_{pk})$ y es positiva. Sumando las dos colas, $\Phi(-3C_{pk})<p\le2\Phi(-3C_{pk})$, y la cota superior se alcanza cuando $\mu=m$, donde las dos distancias son iguales a $d=3\sigma C_p$. En ese caso $p=2\Phi(-3C_p)$. Por último, $C_p$ solo contiene $\mathrm{LSE}-\mathrm{LIE}$ y $\sigma$, no $\mu$. $\blacksquare$
+**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-fraccion-fuera).** Estandarizar $Z=(X-\mu)/\sigma$ da las dos colas de $p$. Por [(11.1)](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#eq:mue11-cp-cpk), $C_{pk}=(d-|\mu-m|)/(3\sigma)$, así que el límite más cercano está a distancia $d-|\mu-m|=3\sigma C_{pk}$ de la media y su cola vale $\Phi(-3C_{pk})$. El límite lejano está a distancia $d+|\mu-m|\ge d-|\mu-m|$, y por tanto su cola, $\Phi\big(-(d+|\mu-m|)/\sigma\big)$, es a lo más $\Phi(-3C_{pk})$ y es positiva. Sumando las dos colas, $\Phi(-3C_{pk})<p\le2\Phi(-3C_{pk})$, y la cota superior se alcanza cuando $\mu=m$, donde las dos distancias son iguales a $d=3\sigma C_p$. En ese caso $p=2\Phi(-3C_p)$. Por último, $C_p$ solo contiene $\mathrm{LSE}-\mathrm{LIE}$ y $\sigma$, no $\mu$.
 
 ∎
 
@@ -5207,7 +5207,7 @@ De ahí vienen los criterios habituales: $C_{pk}\ge4/3$ (que se suele escribir 1
 
 **Teorema 11.3** (la varianza de una suma). Sean $X_1,\dots,X_n$ independientes con varianzas $\sigma_i^2$ y $G=\sum_i c_iX_i$. Entonces $E(G)=\sum c_i\mu_i$ y $\operatorname{Var}(G)=\sum c_i^2\sigma_i^2$. Si además cada $X_i$ es normal, $G$ es normal.
 
-**Demostración · [Teorema 11.3](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-suma-tolerancias).** La esperanza es lineal. Para la varianza, $\operatorname{Var}(G)=E\big[(\sum c_i(X_i-\mu_i))^2\big]=\sum_i c_i^2\sigma_i^2+\sum_{i\ne j}c_ic_j\operatorname{Cov}(X_i,X_j)$, y las covarianzas son 0 por independencia. La suma de normales independientes es normal (se demuestra con la función generadora de momentos, en [Probabilidad, cap. 13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html)). $\blacksquare$
+**Demostración · [Teorema 11.3](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-suma-tolerancias).** La esperanza es lineal. Para la varianza, $\operatorname{Var}(G)=E\big[(\sum c_i(X_i-\mu_i))^2\big]=\sum_i c_i^2\sigma_i^2+\sum_{i\ne j}c_ic_j\operatorname{Cov}(X_i,X_j)$, y las covarianzas son 0 por independencia. La suma de normales independientes es normal (se demuestra con la función generadora de momentos, en [Probabilidad, cap. 13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html)).
 
 ∎
 
@@ -5549,7 +5549,7 @@ $$
 
 donde $\Phi$ es la función de distribución normal estándar. En particular, $p(0)=2\Phi(-3)=0{,}0027$ es la falsa alarma.
 
-**Demostración · [Teorema 12.2](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-tres-sigmas).** $\bar X$ sale de los límites si $Z=(\bar X-\mu_0)\sqrt n/\sigma$ cae fuera de $[-3,3]$. Si la media es $\mu_1=\mu_0+\delta\sigma$, entonces $Z$ es normal con media $\delta\sqrt n$ y varianza 1, es decir, $Z=\delta\sqrt n+W$ con $W\sim N(0,1)$. Por lo tanto $P(Z>3)=P(W>3-\delta\sqrt n)=\Phi(-3+\delta\sqrt n)$ y $P(Z<-3)=P(W<-3-\delta\sqrt n)=\Phi(-3-\delta\sqrt n)$. Con $\delta=0$, cada cola vale $\Phi(-3)=0{,}00135$. $\blacksquare$
+**Demostración · [Teorema 12.2](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-tres-sigmas).** $\bar X$ sale de los límites si $Z=(\bar X-\mu_0)\sqrt n/\sigma$ cae fuera de $[-3,3]$. Si la media es $\mu_1=\mu_0+\delta\sigma$, entonces $Z$ es normal con media $\delta\sqrt n$ y varianza 1, es decir, $Z=\delta\sqrt n+W$ con $W\sim N(0,1)$. Por lo tanto $P(Z>3)=P(W>3-\delta\sqrt n)=\Phi(-3+\delta\sqrt n)$ y $P(Z<-3)=P(W<-3-\delta\sqrt n)=\Phi(-3-\delta\sqrt n)$. Con $\delta=0$, cada cola vale $\Phi(-3)=0{,}00135$.
 
 ∎
 
@@ -5576,7 +5576,7 @@ $$
 \mathrm{LCS}_R=D_4\bar R,\ \ \mathrm{LCI}_R=D_3\bar R,\quad D_4=1+\frac{3d_3}{d_2},\ \ D_3=\max\Big(0,\,1-\frac{3d_3}{d_2}\Big).\tag{12.4}
 $$
 
-**Demostración · [Teorema 12.3](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-constantes).** Para $\bar X$: el límite es $\bar{\bar X}\pm3\hat\sigma/\sqrt n=\bar{\bar X}\pm3\bar R/(d_2\sqrt n)$, que define $A_2$. Para $R$: bajo control, $E(R)=d_2\sigma$ y $\operatorname{SD}(R)=d_3\sigma$, así que los límites a tres sigmas son $d_2\sigma\pm3d_3\sigma$. Se sustituye $\sigma$ por $\bar R/d_2$: $d_2\sigma$ pasa a ser $\bar R$ y $3d_3\sigma$ pasa a ser $3d_3\bar R/d_2$, de modo que $\mathrm{LCS}_R=\bar R(1+3d_3/d_2)=D_4\bar R$ y $\mathrm{LCI}_R=\bar R(1-3d_3/d_2)$. Un rango no puede ser negativo, así que si esa cota inferior sale negativa se toma 0 ($D_3=0$). $\blacksquare$
+**Demostración · [Teorema 12.3](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-constantes).** Para $\bar X$: el límite es $\bar{\bar X}\pm3\hat\sigma/\sqrt n=\bar{\bar X}\pm3\bar R/(d_2\sqrt n)$, que define $A_2$. Para $R$: bajo control, $E(R)=d_2\sigma$ y $\operatorname{SD}(R)=d_3\sigma$, así que los límites a tres sigmas son $d_2\sigma\pm3d_3\sigma$. Se sustituye $\sigma$ por $\bar R/d_2$: $d_2\sigma$ pasa a ser $\bar R$ y $3d_3\sigma$ pasa a ser $3d_3\bar R/d_2$, de modo que $\mathrm{LCS}_R=\bar R(1+3d_3/d_2)=D_4\bar R$ y $\mathrm{LCI}_R=\bar R(1-3d_3/d_2)$. Un rango no puede ser negativo, así que si esa cota inferior sale negativa se toma 0 ($D_3=0$).
 
 ∎
 
@@ -5617,7 +5617,7 @@ $$
 
 y los del gráfico $u$, $\bar u\pm3\sqrt{\bar u/n_i}$. Un límite inferior negativo se reemplaza por 0.
 
-**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-atributos).** $X$ es suma de $n$ ensayos de Bernoulli independientes, cada uno con varianza $p(1-p)$, así que $\operatorname{Var}(X)=np(1-p)$ y $\operatorname{Var}(X/n)=p(1-p)/n$. Para una Poisson, $\sum_k k\,e^{-c}c^k/k!=c$ y $\sum_kk(k-1)e^{-c}c^k/k!=c^2$, de donde $\operatorname{Var}(C)=c^2+c-c^2=c$. Como los límites de Shewhart son «centro $\pm3$ desviaciones», se reemplazan la media y la desviación por esas expresiones, con el parámetro desconocido estimado por $\bar p$ o $\bar c$. Para $u=C/n_i$ (con $C\sim\mathrm{Poisson}(n_iu)$) se tiene $\operatorname{Var}(u)=u/n_i$. $\blacksquare$
+**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-atributos).** $X$ es suma de $n$ ensayos de Bernoulli independientes, cada uno con varianza $p(1-p)$, así que $\operatorname{Var}(X)=np(1-p)$ y $\operatorname{Var}(X/n)=p(1-p)/n$. Para una Poisson, $\sum_k k\,e^{-c}c^k/k!=c$ y $\sum_kk(k-1)e^{-c}c^k/k!=c^2$, de donde $\operatorname{Var}(C)=c^2+c-c^2=c$. Como los límites de Shewhart son «centro $\pm3$ desviaciones», se reemplazan la media y la desviación por esas expresiones, con el parámetro desconocido estimado por $\bar p$ o $\bar c$. Para $u=C/n_i$ (con $C\sim\mathrm{Poisson}(n_iu)$) se tiene $\operatorname{Var}(u)=u/n_i$.
 
 ∎
 
@@ -5668,7 +5668,7 @@ $$
 \mathrm{ARL}=E(N)=\frac1p,\qquad \operatorname{Var}(N)=\frac{1-p}{p^2}.\tag{12.7}
 $$
 
-**Demostración · [Teorema 12.5](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-arl).** $N=k$ exige $k-1$ subgrupos sin señal (cada uno con probabilidad $1-p$) y señal en el $k$-ésimo, lo que da $P(N=k)=(1-p)^{k-1}p$. Como $N$ toma valores enteros positivos, $E(N)=\sum_{k\ge1}P(N\ge k)$ y $P(N\ge k)=(1-p)^{k-1}$, de modo que $E(N)=\sum_{k\ge1}(1-p)^{k-1}=\dfrac1{1-(1-p)}=\dfrac1p$ por la serie geométrica. Para la varianza, $E[N(N-1)]=\sum_{k\ge2}k(k-1)(1-p)^{k-1}p=p(1-p)\cdot\dfrac{2}{p^3}=\dfrac{2(1-p)}{p^2}$, con $\sum_{k\ge2}k(k-1)q^{k-2}=2/(1-q)^3$ para $q=1-p$. Entonces $\operatorname{Var}(N)=E[N(N-1)]+E(N)-E(N)^2=\dfrac{2(1-p)}{p^2}+\dfrac1p-\dfrac1{p^2}=\dfrac{1-p}{p^2}$. $\blacksquare$
+**Demostración · [Teorema 12.5](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-arl).** $N=k$ exige $k-1$ subgrupos sin señal (cada uno con probabilidad $1-p$) y señal en el $k$-ésimo, lo que da $P(N=k)=(1-p)^{k-1}p$. Como $N$ toma valores enteros positivos, $E(N)=\sum_{k\ge1}P(N\ge k)$ y $P(N\ge k)=(1-p)^{k-1}$, de modo que $E(N)=\sum_{k\ge1}(1-p)^{k-1}=\dfrac1{1-(1-p)}=\dfrac1p$ por la serie geométrica. Para la varianza, $E[N(N-1)]=\sum_{k\ge2}k(k-1)(1-p)^{k-1}p=p(1-p)\cdot\dfrac{2}{p^3}=\dfrac{2(1-p)}{p^2}$, con $\sum_{k\ge2}k(k-1)q^{k-2}=2/(1-q)^3$ para $q=1-p$. Entonces $\operatorname{Var}(N)=E[N(N-1)]+E(N)-E(N)^2=\dfrac{2(1-p)}{p^2}+\dfrac1p-\dfrac1{p^2}=\dfrac{1-p}{p^2}$.
 
 ∎
 
@@ -5733,7 +5733,7 @@ $$
 
 Los límites de control son $\mu_0\pm L\,\sigma_{Z}$, con $L$ elegido para el $\mathrm{ARL}_0$ deseado.
 
-**Demostración · [Teorema 12.6](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-ewma-varianza).** Como $\mu_0$ es constante, $\operatorname{Var}(Z_t)=\lambda^2\sum_{j=0}^{t-1}(1-\lambda)^{2j}\sigma_{\bar x}^2$, porque las $\bar X$ son independientes y los pesos se elevan al cuadrado. La suma geométrica de razón $(1-\lambda)^2$ vale $\dfrac{1-(1-\lambda)^{2t}}{1-(1-\lambda)^2}$ y $1-(1-\lambda)^2=\lambda(2-\lambda)$. Por tanto $\operatorname{Var}(Z_t)=\sigma_{\bar x}^2\lambda^2\dfrac{1-(1-\lambda)^{2t}}{\lambda(2-\lambda)}=\sigma_{\bar x}^2\dfrac{\lambda}{2-\lambda}\big[1-(1-\lambda)^{2t}\big]$. Como $|1-\lambda|<1$ cuando $0<\lambda\le1$, $(1-\lambda)^{2t}\to0$ y se obtiene el límite. $\blacksquare$
+**Demostración · [Teorema 12.6](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-ewma-varianza).** Como $\mu_0$ es constante, $\operatorname{Var}(Z_t)=\lambda^2\sum_{j=0}^{t-1}(1-\lambda)^{2j}\sigma_{\bar x}^2$, porque las $\bar X$ son independientes y los pesos se elevan al cuadrado. La suma geométrica de razón $(1-\lambda)^2$ vale $\dfrac{1-(1-\lambda)^{2t}}{1-(1-\lambda)^2}$ y $1-(1-\lambda)^2=\lambda(2-\lambda)$. Por tanto $\operatorname{Var}(Z_t)=\sigma_{\bar x}^2\lambda^2\dfrac{1-(1-\lambda)^{2t}}{\lambda(2-\lambda)}=\sigma_{\bar x}^2\dfrac{\lambda}{2-\lambda}\big[1-(1-\lambda)^{2t}\big]$. Como $|1-\lambda|<1$ cuando $0<\lambda\le1$, $(1-\lambda)^{2t}\to0$ y se obtiene el límite.
 
 ∎
 
@@ -6073,7 +6073,7 @@ Una es el límite de la otra cuando el lote es grande frente a la muestra.
 
 **Proposición 13.3** (de la hipergeométrica a la binomial). Si $N\to\infty$ con $D/N\to p$ y $n$ y $k$ fijos, entonces $\binom Dk\binom{N-D}{n-k}\big/\binom Nn\to\binom nk p^k(1-p)^{n-k}$.
 
-**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-limite).** Escribe el cociente como $\binom nk\dfrac{D(D-1)\cdots(D-k+1)\;(N-D)(N-D-1)\cdots(N-D-n+k+1)}{N(N-1)\cdots(N-n+1)}$. El numerador tiene $k+(n-k)=n$ factores y el denominador también. Cada factor $D-i$ dividido entre $N$ tiende a $p$ y cada $N-D-j$ dividido entre $N$ tiende a $1-p$, y cada $N-m$ dividido entre $N$ tiende a 1. Al repartir una $N$ a cada factor queda $\binom nk\,p^k(1-p)^{n-k}$ en el límite. $\blacksquare$
+**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-limite).** Escribe el cociente como $\binom nk\dfrac{D(D-1)\cdots(D-k+1)\;(N-D)(N-D-1)\cdots(N-D-n+k+1)}{N(N-1)\cdots(N-n+1)}$. El numerador tiene $k+(n-k)=n$ factores y el denominador también. Cada factor $D-i$ dividido entre $N$ tiende a $p$ y cada $N-D-j$ dividido entre $N$ tiende a $1-p$, y cada $N-m$ dividido entre $N$ tiende a 1. Al repartir una $N$ a cada factor queda $\binom nk\,p^k(1-p)^{n-k}$ en el límite.
 
 ∎
 
@@ -6094,7 +6094,7 @@ Que la curva baje siempre con $p$ lo asegura una fórmula que se usará de nuevo
 
 **Lema 13.4** (la derivada de la probabilidad de aceptación). Sea $Y\sim\text{Bin}(n-1,p)$. En el modelo binomial, $\dfrac{d}{dp}P_a(p)=-n\,P(Y=c)$. En particular $P_a$ es estrictamente decreciente en $p\in(0,1)$.
 
-**Demostración · [Lema 13.4](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-lema-deriv).** Deriva término a término $\sum_{k\le c}\binom nk p^k(1-p)^{n-k}$: cada sumando da $\binom nk\big[kp^{k-1}(1-p)^{n-k}-(n-k)p^k(1-p)^{n-k-1}\big]$. Con $k\binom nk=n\binom{n-1}{k-1}$ y $(n-k)\binom nk=n\binom{n-1}{k}$, el sumando es $n\,[\,b(k-1)-b(k)\,]$, con $b(j)=\binom{n-1}{j}p^j(1-p)^{n-1-j}$ y $b(-1)=0$. La suma telescópica de $k=0$ a $c$ vale $n\,[\,b(-1)-b(c)\,]=-n\,b(c)$. $\blacksquare$
+**Demostración · [Lema 13.4](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-lema-deriv).** Deriva término a término $\sum_{k\le c}\binom nk p^k(1-p)^{n-k}$: cada sumando da $\binom nk\big[kp^{k-1}(1-p)^{n-k}-(n-k)p^k(1-p)^{n-k-1}\big]$. Con $k\binom nk=n\binom{n-1}{k-1}$ y $(n-k)\binom nk=n\binom{n-1}{k}$, el sumando es $n\,[\,b(k-1)-b(k)\,]$, con $b(j)=\binom{n-1}{j}p^j(1-p)^{n-1-j}$ y $b(-1)=0$. La suma telescópica de $k=0$ a $c$ vale $n\,[\,b(-1)-b(c)\,]=-n\,b(c)$.
 
 ∎
 
@@ -6290,7 +6290,7 @@ Se fijan dos números $B<1<A$ y se sigue inspeccionando mientras $B<L_k<A$. Si $
 
 **Teorema 13.6** (las aproximaciones de Wald). Sean $\alpha'$ y $\beta'$ las probabilidades de error **reales** del plan con fronteras $A$ y $B$ (rechazar un lote con $p_0$ y aceptar uno con $p_1$). Si el plan termina con probabilidad 1, entonces $\alpha'\le(1-\beta')/A$ y $\beta'\le B(1-\alpha')$. En particular, con $A=\dfrac{1-\beta}{\alpha}$ y $B=\dfrac{\beta}{1-\alpha}$ se tiene $\alpha'\le\dfrac{\alpha}{1-\beta}$, $\beta'\le\dfrac{\beta}{1-\alpha}$ y $\alpha'+\beta'\le\alpha+\beta$.
 
-**Demostración · [Teorema 13.6](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-teo-wald).** Sea $R$ el suceso «el plan rechaza», y para cada trayectoria que termina en rechazo se tiene $L_k\ge A$. La razón de verosimilitudes es la razón de las probabilidades de esa trayectoria bajo $H_1$ y bajo $H_0$, así que, sumando sobre las trayectorias que rechazan, $P_1(R)=\sum_{\text{trayectorias}}L_k\,P_0(\text{trayectoria})\ge A\,P_0(R)$. Como $P_1(R)=1-\beta'$ y $P_0(R)=\alpha'$, queda $1-\beta'\ge A\alpha'$. Igual para el suceso «acepta» $S$: en cada trayectoria $L_k\le B$, luego $P_1(S)\le B\,P_0(S)$, o sea $\beta'\le B(1-\alpha')$. Con los valores de $A$ y $B$ dados, las dos desigualdades son $\alpha'(1-\beta)\le\alpha(1-\beta')\le\alpha$ y $\beta'(1-\alpha)\le\beta(1-\alpha')\le\beta$, de donde salen las cotas individuales. Al sumarlas, $\alpha'-\alpha'\beta+\beta'-\alpha\beta'\le\alpha-\alpha\beta'+\beta-\beta\alpha'$, y al cancelar $-\alpha\beta'$ y $-\alpha'\beta$ de los dos lados queda $\alpha'+\beta'\le\alpha+\beta$. $\blacksquare$
+**Demostración · [Teorema 13.6](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-teo-wald).** Sea $R$ el suceso «el plan rechaza», y para cada trayectoria que termina en rechazo se tiene $L_k\ge A$. La razón de verosimilitudes es la razón de las probabilidades de esa trayectoria bajo $H_1$ y bajo $H_0$, así que, sumando sobre las trayectorias que rechazan, $P_1(R)=\sum_{\text{trayectorias}}L_k\,P_0(\text{trayectoria})\ge A\,P_0(R)$. Como $P_1(R)=1-\beta'$ y $P_0(R)=\alpha'$, queda $1-\beta'\ge A\alpha'$. Igual para el suceso «acepta» $S$: en cada trayectoria $L_k\le B$, luego $P_1(S)\le B\,P_0(S)$, o sea $\beta'\le B(1-\alpha')$. Con los valores de $A$ y $B$ dados, las dos desigualdades son $\alpha'(1-\beta)\le\alpha(1-\beta')\le\alpha$ y $\beta'(1-\alpha)\le\beta(1-\alpha')\le\beta$, de donde salen las cotas individuales. Al sumarlas, $\alpha'-\alpha'\beta+\beta'-\alpha\beta'\le\alpha-\alpha\beta'+\beta-\beta\alpha'$, y al cancelar $-\alpha\beta'$ y $-\alpha'\beta$ de los dos lados queda $\alpha'+\beta'\le\alpha+\beta$.
 
 ∎
 
@@ -6346,7 +6346,7 @@ $$
 \text{AOQ}(p)=\frac{p\,P_a(p)\,(N-n)}{N},\qquad \text{ATI}(p)=n+\big(1-P_a(p)\big)(N-n).\tag{13.7}
 $$
 
-**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-aoq).** Un lote que llega tiene en promedio $Np$ defectuosas. Con probabilidad $1-P_a$ se rechaza, se inspecciona entero y sale sin defectuosas: aporta 0. Con probabilidad $P_a$ se acepta, y las $n$ unidades de la muestra salen (con las defectuosas ya cambiadas) sin defectuosas, de modo que las que quedan son las de las otras $N-n$ unidades, en promedio $p(N-n)$: aporta $p(N-n)$ defectuosas de un total de $N$ unidades. Por esperanza total el promedio de defectuosas por unidad que sale es $P_a\cdot p(N-n)/N+(1-P_a)\cdot0$. Para el ATI, el lote aceptado cuesta $n$ inspecciones y el rechazado cuesta $n$ de la muestra más las $N-n$ restantes. $\blacksquare$
+**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-aoq).** Un lote que llega tiene en promedio $Np$ defectuosas. Con probabilidad $1-P_a$ se rechaza, se inspecciona entero y sale sin defectuosas: aporta 0. Con probabilidad $P_a$ se acepta, y las $n$ unidades de la muestra salen (con las defectuosas ya cambiadas) sin defectuosas, de modo que las que quedan son las de las otras $N-n$ unidades, en promedio $p(N-n)$: aporta $p(N-n)$ defectuosas de un total de $N$ unidades. Por esperanza total el promedio de defectuosas por unidad que sale es $P_a\cdot p(N-n)/N+(1-P_a)\cdot0$. Para el ATI, el lote aceptado cuesta $n$ inspecciones y el rechazado cuesta $n$ de la muestra más las $N-n$ restantes.
 
 ∎
 
@@ -6515,7 +6515,7 @@ El plan $(n,k)$ con $\sigma$ conocida: se miden $n$ botellas y se **acepta si $\
 
 **Proposición 14.2** (la curva característica con $\sigma$ conocida). Para el plan $(n,k)$ con $\sigma$ conocida, la probabilidad de aceptar un lote con fracción defectuosa $p$ es $P_a(p)=\Phi\big(\sqrt n\,(u_p-k)\big)$.
 
-**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-prop-pa).** En un lote con media $\mu$, $\bar x\sim N(\mu,\sigma^2/n)$. Se acepta si $\bar x\ge L+k\sigma$, es decir, si $Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}\ge\dfrac{L+k\sigma-\mu}{\sigma/\sqrt n}=\sqrt n\Big(k-\dfrac{\mu-L}\sigma\Big)=\sqrt n\,(k-u_p)$. Como $Z$ es normal estándar, $P(Z\ge-t)=\Phi(t)$ con $t=\sqrt n(u_p-k)$. $\blacksquare$
+**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-prop-pa).** En un lote con media $\mu$, $\bar x\sim N(\mu,\sigma^2/n)$. Se acepta si $\bar x\ge L+k\sigma$, es decir, si $Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}\ge\dfrac{L+k\sigma-\mu}{\sigma/\sqrt n}=\sqrt n\Big(k-\dfrac{\mu-L}\sigma\Big)=\sqrt n\,(k-u_p)$. Como $Z$ es normal estándar, $P(Z\ge-t)=\Phi(t)$ con $t=\sqrt n(u_p-k)$.
 
 ∎
 
@@ -6527,7 +6527,7 @@ $$
 n=\Big(\frac{z_{1-\alpha}+z_{1-\beta}}{u_0-u_1}\Big)^2,\qquad k=\frac{u_0\,z_{1-\beta}+u_1\,z_{1-\alpha}}{z_{1-\alpha}+z_{1-\beta}} .\tag{14.2}
 $$
 
-**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-teo-plan).** Por la proposición, $P_a(p_0)=1-\alpha$ equivale a $\sqrt n\,(u_0-k)=z_{1-\alpha}$, y $P_a(p_1)=\beta$ a $\sqrt n\,(u_1-k)=z_\beta=-z_{1-\beta}$. Al restar la segunda de la primera, $\sqrt n\,(u_0-u_1)=z_{1-\alpha}+z_{1-\beta}$, que da $n$. Al sustituir en la primera, $k=u_0-z_{1-\alpha}/\sqrt n=u_0-z_{1-\alpha}\dfrac{u_0-u_1}{z_{1-\alpha}+z_{1-\beta}}$, y al juntar las fracciones sale la fórmula de $k$. $\blacksquare$
+**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-teo-plan).** Por la proposición, $P_a(p_0)=1-\alpha$ equivale a $\sqrt n\,(u_0-k)=z_{1-\alpha}$, y $P_a(p_1)=\beta$ a $\sqrt n\,(u_1-k)=z_\beta=-z_{1-\beta}$. Al restar la segunda de la primera, $\sqrt n\,(u_0-u_1)=z_{1-\alpha}+z_{1-\beta}$, que da $n$. Al sustituir en la primera, $k=u_0-z_{1-\alpha}/\sqrt n=u_0-z_{1-\alpha}\dfrac{u_0-u_1}{z_{1-\alpha}+z_{1-\beta}}$, y al juntar las fracciones sale la fórmula de $k$.
 
 ∎
 
@@ -6639,7 +6639,7 @@ $$
 E[U]=\frac{1-q^i}{p\,q^i}.
 $$
 
-En la fase 2 cada unidad tiene probabilidad $fp$ de ser defectuosa e inspeccionada (el suceso que termina la fase), así que $V$ es geométrica con $E[V]=1/(fp)$, y se inspeccionan $f\,E[V]=1/p$ unidades en promedio. Con $E[U]+1/p=\dfrac{1}{p\,q^i}$ y $E[U]+\dfrac1{fp}=\dfrac{(1-q^i)+q^i/f}{p\,q^i}$, el cociente es [(14.4)](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#eq:mue14-F). Para la AOQ, las unidades inspeccionadas salen sin defectos y las no inspeccionadas (una fracción $1-F$) conservan su fracción defectuosa $p$ por independencia: $\text{AOQ}=p\,(1-F)$. $\blacksquare$
+En la fase 2 cada unidad tiene probabilidad $fp$ de ser defectuosa e inspeccionada (el suceso que termina la fase), así que $V$ es geométrica con $E[V]=1/(fp)$, y se inspeccionan $f\,E[V]=1/p$ unidades en promedio. Con $E[U]+1/p=\dfrac{1}{p\,q^i}$ y $E[U]+\dfrac1{fp}=\dfrac{(1-q^i)+q^i/f}{p\,q^i}$, el cociente es [(14.4)](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#eq:mue14-F). Para la AOQ, las unidades inspeccionadas salen sin defectos y las no inspeccionadas (una fracción $1-F$) conservan su fracción defectuosa $p$ por independencia: $\text{AOQ}=p\,(1-F)$.
 
 ∎
 

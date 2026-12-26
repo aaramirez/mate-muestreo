@@ -57,7 +57,7 @@ $$
 
 donde $\Phi$ es la función de distribución normal estándar. En particular, $p(0)=2\Phi(-3)=0{,}0027$ es la falsa alarma.
 
-**Demostración · [Teorema 12.2](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-tres-sigmas).** $\bar X$ sale de los límites si $Z=(\bar X-\mu_0)\sqrt n/\sigma$ cae fuera de $[-3,3]$. Si la media es $\mu_1=\mu_0+\delta\sigma$, entonces $Z$ es normal con media $\delta\sqrt n$ y varianza 1, es decir, $Z=\delta\sqrt n+W$ con $W\sim N(0,1)$. Por lo tanto $P(Z>3)=P(W>3-\delta\sqrt n)=\Phi(-3+\delta\sqrt n)$ y $P(Z<-3)=P(W<-3-\delta\sqrt n)=\Phi(-3-\delta\sqrt n)$. Con $\delta=0$, cada cola vale $\Phi(-3)=0{,}00135$. $\blacksquare$
+**Demostración · [Teorema 12.2](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-tres-sigmas).** $\bar X$ sale de los límites si $Z=(\bar X-\mu_0)\sqrt n/\sigma$ cae fuera de $[-3,3]$. Si la media es $\mu_1=\mu_0+\delta\sigma$, entonces $Z$ es normal con media $\delta\sqrt n$ y varianza 1, es decir, $Z=\delta\sqrt n+W$ con $W\sim N(0,1)$. Por lo tanto $P(Z>3)=P(W>3-\delta\sqrt n)=\Phi(-3+\delta\sqrt n)$ y $P(Z<-3)=P(W<-3-\delta\sqrt n)=\Phi(-3-\delta\sqrt n)$. Con $\delta=0$, cada cola vale $\Phi(-3)=0{,}00135$.
 
 ∎
 
@@ -84,7 +84,7 @@ $$
 \mathrm{LCS}_R=D_4\bar R,\ \ \mathrm{LCI}_R=D_3\bar R,\quad D_4=1+\frac{3d_3}{d_2},\ \ D_3=\max\Big(0,\,1-\frac{3d_3}{d_2}\Big).\tag{12.4}
 $$
 
-**Demostración · [Teorema 12.3](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-constantes).** Para $\bar X$: el límite es $\bar{\bar X}\pm3\hat\sigma/\sqrt n=\bar{\bar X}\pm3\bar R/(d_2\sqrt n)$, que define $A_2$. Para $R$: bajo control, $E(R)=d_2\sigma$ y $\operatorname{SD}(R)=d_3\sigma$, así que los límites a tres sigmas son $d_2\sigma\pm3d_3\sigma$. Se sustituye $\sigma$ por $\bar R/d_2$: $d_2\sigma$ pasa a ser $\bar R$ y $3d_3\sigma$ pasa a ser $3d_3\bar R/d_2$, de modo que $\mathrm{LCS}_R=\bar R(1+3d_3/d_2)=D_4\bar R$ y $\mathrm{LCI}_R=\bar R(1-3d_3/d_2)$. Un rango no puede ser negativo, así que si esa cota inferior sale negativa se toma 0 ($D_3=0$). $\blacksquare$
+**Demostración · [Teorema 12.3](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-constantes).** Para $\bar X$: el límite es $\bar{\bar X}\pm3\hat\sigma/\sqrt n=\bar{\bar X}\pm3\bar R/(d_2\sqrt n)$, que define $A_2$. Para $R$: bajo control, $E(R)=d_2\sigma$ y $\operatorname{SD}(R)=d_3\sigma$, así que los límites a tres sigmas son $d_2\sigma\pm3d_3\sigma$. Se sustituye $\sigma$ por $\bar R/d_2$: $d_2\sigma$ pasa a ser $\bar R$ y $3d_3\sigma$ pasa a ser $3d_3\bar R/d_2$, de modo que $\mathrm{LCS}_R=\bar R(1+3d_3/d_2)=D_4\bar R$ y $\mathrm{LCI}_R=\bar R(1-3d_3/d_2)$. Un rango no puede ser negativo, así que si esa cota inferior sale negativa se toma 0 ($D_3=0$).
 
 ∎
 
@@ -125,7 +125,7 @@ $$
 
 y los del gráfico $u$, $\bar u\pm3\sqrt{\bar u/n_i}$. Un límite inferior negativo se reemplaza por 0.
 
-**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-atributos).** $X$ es suma de $n$ ensayos de Bernoulli independientes, cada uno con varianza $p(1-p)$, así que $\operatorname{Var}(X)=np(1-p)$ y $\operatorname{Var}(X/n)=p(1-p)/n$. Para una Poisson, $\sum_k k\,e^{-c}c^k/k!=c$ y $\sum_kk(k-1)e^{-c}c^k/k!=c^2$, de donde $\operatorname{Var}(C)=c^2+c-c^2=c$. Como los límites de Shewhart son «centro $\pm3$ desviaciones», se reemplazan la media y la desviación por esas expresiones, con el parámetro desconocido estimado por $\bar p$ o $\bar c$. Para $u=C/n_i$ (con $C\sim\mathrm{Poisson}(n_iu)$) se tiene $\operatorname{Var}(u)=u/n_i$. $\blacksquare$
+**Demostración · [Teorema 12.4](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-atributos).** $X$ es suma de $n$ ensayos de Bernoulli independientes, cada uno con varianza $p(1-p)$, así que $\operatorname{Var}(X)=np(1-p)$ y $\operatorname{Var}(X/n)=p(1-p)/n$. Para una Poisson, $\sum_k k\,e^{-c}c^k/k!=c$ y $\sum_kk(k-1)e^{-c}c^k/k!=c^2$, de donde $\operatorname{Var}(C)=c^2+c-c^2=c$. Como los límites de Shewhart son «centro $\pm3$ desviaciones», se reemplazan la media y la desviación por esas expresiones, con el parámetro desconocido estimado por $\bar p$ o $\bar c$. Para $u=C/n_i$ (con $C\sim\mathrm{Poisson}(n_iu)$) se tiene $\operatorname{Var}(u)=u/n_i$.
 
 ∎
 
@@ -176,7 +176,7 @@ $$
 \mathrm{ARL}=E(N)=\frac1p,\qquad \operatorname{Var}(N)=\frac{1-p}{p^2}.\tag{12.7}
 $$
 
-**Demostración · [Teorema 12.5](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-arl).** $N=k$ exige $k-1$ subgrupos sin señal (cada uno con probabilidad $1-p$) y señal en el $k$-ésimo, lo que da $P(N=k)=(1-p)^{k-1}p$. Como $N$ toma valores enteros positivos, $E(N)=\sum_{k\ge1}P(N\ge k)$ y $P(N\ge k)=(1-p)^{k-1}$, de modo que $E(N)=\sum_{k\ge1}(1-p)^{k-1}=\dfrac1{1-(1-p)}=\dfrac1p$ por la serie geométrica. Para la varianza, $E[N(N-1)]=\sum_{k\ge2}k(k-1)(1-p)^{k-1}p=p(1-p)\cdot\dfrac{2}{p^3}=\dfrac{2(1-p)}{p^2}$, con $\sum_{k\ge2}k(k-1)q^{k-2}=2/(1-q)^3$ para $q=1-p$. Entonces $\operatorname{Var}(N)=E[N(N-1)]+E(N)-E(N)^2=\dfrac{2(1-p)}{p^2}+\dfrac1p-\dfrac1{p^2}=\dfrac{1-p}{p^2}$. $\blacksquare$
+**Demostración · [Teorema 12.5](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-arl).** $N=k$ exige $k-1$ subgrupos sin señal (cada uno con probabilidad $1-p$) y señal en el $k$-ésimo, lo que da $P(N=k)=(1-p)^{k-1}p$. Como $N$ toma valores enteros positivos, $E(N)=\sum_{k\ge1}P(N\ge k)$ y $P(N\ge k)=(1-p)^{k-1}$, de modo que $E(N)=\sum_{k\ge1}(1-p)^{k-1}=\dfrac1{1-(1-p)}=\dfrac1p$ por la serie geométrica. Para la varianza, $E[N(N-1)]=\sum_{k\ge2}k(k-1)(1-p)^{k-1}p=p(1-p)\cdot\dfrac{2}{p^3}=\dfrac{2(1-p)}{p^2}$, con $\sum_{k\ge2}k(k-1)q^{k-2}=2/(1-q)^3$ para $q=1-p$. Entonces $\operatorname{Var}(N)=E[N(N-1)]+E(N)-E(N)^2=\dfrac{2(1-p)}{p^2}+\dfrac1p-\dfrac1{p^2}=\dfrac{1-p}{p^2}$.
 
 ∎
 
@@ -241,7 +241,7 @@ $$
 
 Los límites de control son $\mu_0\pm L\,\sigma_{Z}$, con $L$ elegido para el $\mathrm{ARL}_0$ deseado.
 
-**Demostración · [Teorema 12.6](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-ewma-varianza).** Como $\mu_0$ es constante, $\operatorname{Var}(Z_t)=\lambda^2\sum_{j=0}^{t-1}(1-\lambda)^{2j}\sigma_{\bar x}^2$, porque las $\bar X$ son independientes y los pesos se elevan al cuadrado. La suma geométrica de razón $(1-\lambda)^2$ vale $\dfrac{1-(1-\lambda)^{2t}}{1-(1-\lambda)^2}$ y $1-(1-\lambda)^2=\lambda(2-\lambda)$. Por tanto $\operatorname{Var}(Z_t)=\sigma_{\bar x}^2\lambda^2\dfrac{1-(1-\lambda)^{2t}}{\lambda(2-\lambda)}=\sigma_{\bar x}^2\dfrac{\lambda}{2-\lambda}\big[1-(1-\lambda)^{2t}\big]$. Como $|1-\lambda|<1$ cuando $0<\lambda\le1$, $(1-\lambda)^{2t}\to0$ y se obtiene el límite. $\blacksquare$
+**Demostración · [Teorema 12.6](https://aaramirez.github.io/mate-muestreo/12-graficos-de-control.html#mue12-ewma-varianza).** Como $\mu_0$ es constante, $\operatorname{Var}(Z_t)=\lambda^2\sum_{j=0}^{t-1}(1-\lambda)^{2j}\sigma_{\bar x}^2$, porque las $\bar X$ son independientes y los pesos se elevan al cuadrado. La suma geométrica de razón $(1-\lambda)^2$ vale $\dfrac{1-(1-\lambda)^{2t}}{1-(1-\lambda)^2}$ y $1-(1-\lambda)^2=\lambda(2-\lambda)$. Por tanto $\operatorname{Var}(Z_t)=\sigma_{\bar x}^2\lambda^2\dfrac{1-(1-\lambda)^{2t}}{\lambda(2-\lambda)}=\sigma_{\bar x}^2\dfrac{\lambda}{2-\lambda}\big[1-(1-\lambda)^{2t}\big]$. Como $|1-\lambda|<1$ cuando $0<\lambda\le1$, $(1-\lambda)^{2t}\to0$ y se obtiene el límite.
 
 ∎
 

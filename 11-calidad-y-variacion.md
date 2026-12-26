@@ -79,7 +79,7 @@ $$
 
 con $p=2\Phi(-3C_p)$ cuando el proceso está centrado ($\mu=m$) y $p=\Phi(-3C_{pk})$ aproximadamente cuando está muy descentrado. Además $C_p$ no depende de $\mu$.
 
-**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-fraccion-fuera).** Estandarizar $Z=(X-\mu)/\sigma$ da las dos colas de $p$. Por [(11.1)](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#eq:mue11-cp-cpk), $C_{pk}=(d-|\mu-m|)/(3\sigma)$, así que el límite más cercano está a distancia $d-|\mu-m|=3\sigma C_{pk}$ de la media y su cola vale $\Phi(-3C_{pk})$. El límite lejano está a distancia $d+|\mu-m|\ge d-|\mu-m|$, y por tanto su cola, $\Phi\big(-(d+|\mu-m|)/\sigma\big)$, es a lo más $\Phi(-3C_{pk})$ y es positiva. Sumando las dos colas, $\Phi(-3C_{pk})<p\le2\Phi(-3C_{pk})$, y la cota superior se alcanza cuando $\mu=m$, donde las dos distancias son iguales a $d=3\sigma C_p$. En ese caso $p=2\Phi(-3C_p)$. Por último, $C_p$ solo contiene $\mathrm{LSE}-\mathrm{LIE}$ y $\sigma$, no $\mu$. $\blacksquare$
+**Demostración · [Teorema 11.2](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-fraccion-fuera).** Estandarizar $Z=(X-\mu)/\sigma$ da las dos colas de $p$. Por [(11.1)](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#eq:mue11-cp-cpk), $C_{pk}=(d-|\mu-m|)/(3\sigma)$, así que el límite más cercano está a distancia $d-|\mu-m|=3\sigma C_{pk}$ de la media y su cola vale $\Phi(-3C_{pk})$. El límite lejano está a distancia $d+|\mu-m|\ge d-|\mu-m|$, y por tanto su cola, $\Phi\big(-(d+|\mu-m|)/\sigma\big)$, es a lo más $\Phi(-3C_{pk})$ y es positiva. Sumando las dos colas, $\Phi(-3C_{pk})<p\le2\Phi(-3C_{pk})$, y la cota superior se alcanza cuando $\mu=m$, donde las dos distancias son iguales a $d=3\sigma C_p$. En ese caso $p=2\Phi(-3C_p)$. Por último, $C_p$ solo contiene $\mathrm{LSE}-\mathrm{LIE}$ y $\sigma$, no $\mu$.
 
 ∎
 
@@ -111,7 +111,7 @@ De ahí vienen los criterios habituales: $C_{pk}\ge4/3$ (que se suele escribir 1
 
 **Teorema 11.3** (la varianza de una suma). Sean $X_1,\dots,X_n$ independientes con varianzas $\sigma_i^2$ y $G=\sum_i c_iX_i$. Entonces $E(G)=\sum c_i\mu_i$ y $\operatorname{Var}(G)=\sum c_i^2\sigma_i^2$. Si además cada $X_i$ es normal, $G$ es normal.
 
-**Demostración · [Teorema 11.3](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-suma-tolerancias).** La esperanza es lineal. Para la varianza, $\operatorname{Var}(G)=E\big[(\sum c_i(X_i-\mu_i))^2\big]=\sum_i c_i^2\sigma_i^2+\sum_{i\ne j}c_ic_j\operatorname{Cov}(X_i,X_j)$, y las covarianzas son 0 por independencia. La suma de normales independientes es normal (se demuestra con la función generadora de momentos, en [Probabilidad, cap. 13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html)). $\blacksquare$
+**Demostración · [Teorema 11.3](https://aaramirez.github.io/mate-muestreo/11-calidad-y-variacion.html#mue11-suma-tolerancias).** La esperanza es lineal. Para la varianza, $\operatorname{Var}(G)=E\big[(\sum c_i(X_i-\mu_i))^2\big]=\sum_i c_i^2\sigma_i^2+\sum_{i\ne j}c_ic_j\operatorname{Cov}(X_i,X_j)$, y las covarianzas son 0 por independencia. La suma de normales independientes es normal (se demuestra con la función generadora de momentos, en [Probabilidad, cap. 13](https://aaramirez.github.io/mate-probabilidad/13-sumas-y-teoremas-limite.html)).
 
 ∎
 

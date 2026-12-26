@@ -68,7 +68,7 @@ Una es el límite de la otra cuando el lote es grande frente a la muestra.
 
 **Proposición 13.3** (de la hipergeométrica a la binomial). Si $N\to\infty$ con $D/N\to p$ y $n$ y $k$ fijos, entonces $\binom Dk\binom{N-D}{n-k}\big/\binom Nn\to\binom nk p^k(1-p)^{n-k}$.
 
-**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-limite).** Escribe el cociente como $\binom nk\dfrac{D(D-1)\cdots(D-k+1)\;(N-D)(N-D-1)\cdots(N-D-n+k+1)}{N(N-1)\cdots(N-n+1)}$. El numerador tiene $k+(n-k)=n$ factores y el denominador también. Cada factor $D-i$ dividido entre $N$ tiende a $p$ y cada $N-D-j$ dividido entre $N$ tiende a $1-p$, y cada $N-m$ dividido entre $N$ tiende a 1. Al repartir una $N$ a cada factor queda $\binom nk\,p^k(1-p)^{n-k}$ en el límite. $\blacksquare$
+**Demostración · [Proposición 13.3](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-limite).** Escribe el cociente como $\binom nk\dfrac{D(D-1)\cdots(D-k+1)\;(N-D)(N-D-1)\cdots(N-D-n+k+1)}{N(N-1)\cdots(N-n+1)}$. El numerador tiene $k+(n-k)=n$ factores y el denominador también. Cada factor $D-i$ dividido entre $N$ tiende a $p$ y cada $N-D-j$ dividido entre $N$ tiende a $1-p$, y cada $N-m$ dividido entre $N$ tiende a 1. Al repartir una $N$ a cada factor queda $\binom nk\,p^k(1-p)^{n-k}$ en el límite.
 
 ∎
 
@@ -89,7 +89,7 @@ Que la curva baje siempre con $p$ lo asegura una fórmula que se usará de nuevo
 
 **Lema 13.4** (la derivada de la probabilidad de aceptación). Sea $Y\sim\text{Bin}(n-1,p)$. En el modelo binomial, $\dfrac{d}{dp}P_a(p)=-n\,P(Y=c)$. En particular $P_a$ es estrictamente decreciente en $p\in(0,1)$.
 
-**Demostración · [Lema 13.4](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-lema-deriv).** Deriva término a término $\sum_{k\le c}\binom nk p^k(1-p)^{n-k}$: cada sumando da $\binom nk\big[kp^{k-1}(1-p)^{n-k}-(n-k)p^k(1-p)^{n-k-1}\big]$. Con $k\binom nk=n\binom{n-1}{k-1}$ y $(n-k)\binom nk=n\binom{n-1}{k}$, el sumando es $n\,[\,b(k-1)-b(k)\,]$, con $b(j)=\binom{n-1}{j}p^j(1-p)^{n-1-j}$ y $b(-1)=0$. La suma telescópica de $k=0$ a $c$ vale $n\,[\,b(-1)-b(c)\,]=-n\,b(c)$. $\blacksquare$
+**Demostración · [Lema 13.4](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-lema-deriv).** Deriva término a término $\sum_{k\le c}\binom nk p^k(1-p)^{n-k}$: cada sumando da $\binom nk\big[kp^{k-1}(1-p)^{n-k}-(n-k)p^k(1-p)^{n-k-1}\big]$. Con $k\binom nk=n\binom{n-1}{k-1}$ y $(n-k)\binom nk=n\binom{n-1}{k}$, el sumando es $n\,[\,b(k-1)-b(k)\,]$, con $b(j)=\binom{n-1}{j}p^j(1-p)^{n-1-j}$ y $b(-1)=0$. La suma telescópica de $k=0$ a $c$ vale $n\,[\,b(-1)-b(c)\,]=-n\,b(c)$.
 
 ∎
 
@@ -285,7 +285,7 @@ Se fijan dos números $B<1<A$ y se sigue inspeccionando mientras $B<L_k<A$. Si $
 
 **Teorema 13.6** (las aproximaciones de Wald). Sean $\alpha'$ y $\beta'$ las probabilidades de error **reales** del plan con fronteras $A$ y $B$ (rechazar un lote con $p_0$ y aceptar uno con $p_1$). Si el plan termina con probabilidad 1, entonces $\alpha'\le(1-\beta')/A$ y $\beta'\le B(1-\alpha')$. En particular, con $A=\dfrac{1-\beta}{\alpha}$ y $B=\dfrac{\beta}{1-\alpha}$ se tiene $\alpha'\le\dfrac{\alpha}{1-\beta}$, $\beta'\le\dfrac{\beta}{1-\alpha}$ y $\alpha'+\beta'\le\alpha+\beta$.
 
-**Demostración · [Teorema 13.6](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-teo-wald).** Sea $R$ el suceso «el plan rechaza», y para cada trayectoria que termina en rechazo se tiene $L_k\ge A$. La razón de verosimilitudes es la razón de las probabilidades de esa trayectoria bajo $H_1$ y bajo $H_0$, así que, sumando sobre las trayectorias que rechazan, $P_1(R)=\sum_{\text{trayectorias}}L_k\,P_0(\text{trayectoria})\ge A\,P_0(R)$. Como $P_1(R)=1-\beta'$ y $P_0(R)=\alpha'$, queda $1-\beta'\ge A\alpha'$. Igual para el suceso «acepta» $S$: en cada trayectoria $L_k\le B$, luego $P_1(S)\le B\,P_0(S)$, o sea $\beta'\le B(1-\alpha')$. Con los valores de $A$ y $B$ dados, las dos desigualdades son $\alpha'(1-\beta)\le\alpha(1-\beta')\le\alpha$ y $\beta'(1-\alpha)\le\beta(1-\alpha')\le\beta$, de donde salen las cotas individuales. Al sumarlas, $\alpha'-\alpha'\beta+\beta'-\alpha\beta'\le\alpha-\alpha\beta'+\beta-\beta\alpha'$, y al cancelar $-\alpha\beta'$ y $-\alpha'\beta$ de los dos lados queda $\alpha'+\beta'\le\alpha+\beta$. $\blacksquare$
+**Demostración · [Teorema 13.6](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-teo-wald).** Sea $R$ el suceso «el plan rechaza», y para cada trayectoria que termina en rechazo se tiene $L_k\ge A$. La razón de verosimilitudes es la razón de las probabilidades de esa trayectoria bajo $H_1$ y bajo $H_0$, así que, sumando sobre las trayectorias que rechazan, $P_1(R)=\sum_{\text{trayectorias}}L_k\,P_0(\text{trayectoria})\ge A\,P_0(R)$. Como $P_1(R)=1-\beta'$ y $P_0(R)=\alpha'$, queda $1-\beta'\ge A\alpha'$. Igual para el suceso «acepta» $S$: en cada trayectoria $L_k\le B$, luego $P_1(S)\le B\,P_0(S)$, o sea $\beta'\le B(1-\alpha')$. Con los valores de $A$ y $B$ dados, las dos desigualdades son $\alpha'(1-\beta)\le\alpha(1-\beta')\le\alpha$ y $\beta'(1-\alpha)\le\beta(1-\alpha')\le\beta$, de donde salen las cotas individuales. Al sumarlas, $\alpha'-\alpha'\beta+\beta'-\alpha\beta'\le\alpha-\alpha\beta'+\beta-\beta\alpha'$, y al cancelar $-\alpha\beta'$ y $-\alpha'\beta$ de los dos lados queda $\alpha'+\beta'\le\alpha+\beta$.
 
 ∎
 
@@ -341,7 +341,7 @@ $$
 \text{AOQ}(p)=\frac{p\,P_a(p)\,(N-n)}{N},\qquad \text{ATI}(p)=n+\big(1-P_a(p)\big)(N-n).\tag{13.7}
 $$
 
-**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-aoq).** Un lote que llega tiene en promedio $Np$ defectuosas. Con probabilidad $1-P_a$ se rechaza, se inspecciona entero y sale sin defectuosas: aporta 0. Con probabilidad $P_a$ se acepta, y las $n$ unidades de la muestra salen (con las defectuosas ya cambiadas) sin defectuosas, de modo que las que quedan son las de las otras $N-n$ unidades, en promedio $p(N-n)$: aporta $p(N-n)$ defectuosas de un total de $N$ unidades. Por esperanza total el promedio de defectuosas por unidad que sale es $P_a\cdot p(N-n)/N+(1-P_a)\cdot0$. Para el ATI, el lote aceptado cuesta $n$ inspecciones y el rechazado cuesta $n$ de la muestra más las $N-n$ restantes. $\blacksquare$
+**Demostración · [Proposición 13.9](https://aaramirez.github.io/mate-muestreo/13-aceptacion-por-atributos.html#mue13-prop-aoq).** Un lote que llega tiene en promedio $Np$ defectuosas. Con probabilidad $1-P_a$ se rechaza, se inspecciona entero y sale sin defectuosas: aporta 0. Con probabilidad $P_a$ se acepta, y las $n$ unidades de la muestra salen (con las defectuosas ya cambiadas) sin defectuosas, de modo que las que quedan son las de las otras $N-n$ unidades, en promedio $p(N-n)$: aporta $p(N-n)$ defectuosas de un total de $N$ unidades. Por esperanza total el promedio de defectuosas por unidad que sale es $P_a\cdot p(N-n)/N+(1-P_a)\cdot0$. Para el ATI, el lote aceptado cuesta $n$ inspecciones y el rechazado cuesta $n$ de la muestra más las $N-n$ restantes.
 
 ∎
 

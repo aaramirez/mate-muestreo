@@ -45,7 +45,7 @@ El plan $(n,k)$ con $\sigma$ conocida: se miden $n$ botellas y se **acepta si $\
 
 **Proposición 14.2** (la curva característica con $\sigma$ conocida). Para el plan $(n,k)$ con $\sigma$ conocida, la probabilidad de aceptar un lote con fracción defectuosa $p$ es $P_a(p)=\Phi\big(\sqrt n\,(u_p-k)\big)$.
 
-**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-prop-pa).** En un lote con media $\mu$, $\bar x\sim N(\mu,\sigma^2/n)$. Se acepta si $\bar x\ge L+k\sigma$, es decir, si $Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}\ge\dfrac{L+k\sigma-\mu}{\sigma/\sqrt n}=\sqrt n\Big(k-\dfrac{\mu-L}\sigma\Big)=\sqrt n\,(k-u_p)$. Como $Z$ es normal estándar, $P(Z\ge-t)=\Phi(t)$ con $t=\sqrt n(u_p-k)$. $\blacksquare$
+**Demostración · [Proposición 14.2](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-prop-pa).** En un lote con media $\mu$, $\bar x\sim N(\mu,\sigma^2/n)$. Se acepta si $\bar x\ge L+k\sigma$, es decir, si $Z=\dfrac{\bar x-\mu}{\sigma/\sqrt n}\ge\dfrac{L+k\sigma-\mu}{\sigma/\sqrt n}=\sqrt n\Big(k-\dfrac{\mu-L}\sigma\Big)=\sqrt n\,(k-u_p)$. Como $Z$ es normal estándar, $P(Z\ge-t)=\Phi(t)$ con $t=\sqrt n(u_p-k)$.
 
 ∎
 
@@ -57,7 +57,7 @@ $$
 n=\Big(\frac{z_{1-\alpha}+z_{1-\beta}}{u_0-u_1}\Big)^2,\qquad k=\frac{u_0\,z_{1-\beta}+u_1\,z_{1-\alpha}}{z_{1-\alpha}+z_{1-\beta}} .\tag{14.2}
 $$
 
-**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-teo-plan).** Por la proposición, $P_a(p_0)=1-\alpha$ equivale a $\sqrt n\,(u_0-k)=z_{1-\alpha}$, y $P_a(p_1)=\beta$ a $\sqrt n\,(u_1-k)=z_\beta=-z_{1-\beta}$. Al restar la segunda de la primera, $\sqrt n\,(u_0-u_1)=z_{1-\alpha}+z_{1-\beta}$, que da $n$. Al sustituir en la primera, $k=u_0-z_{1-\alpha}/\sqrt n=u_0-z_{1-\alpha}\dfrac{u_0-u_1}{z_{1-\alpha}+z_{1-\beta}}$, y al juntar las fracciones sale la fórmula de $k$. $\blacksquare$
+**Demostración · [Teorema 14.3](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#mue14-teo-plan).** Por la proposición, $P_a(p_0)=1-\alpha$ equivale a $\sqrt n\,(u_0-k)=z_{1-\alpha}$, y $P_a(p_1)=\beta$ a $\sqrt n\,(u_1-k)=z_\beta=-z_{1-\beta}$. Al restar la segunda de la primera, $\sqrt n\,(u_0-u_1)=z_{1-\alpha}+z_{1-\beta}$, que da $n$. Al sustituir en la primera, $k=u_0-z_{1-\alpha}/\sqrt n=u_0-z_{1-\alpha}\dfrac{u_0-u_1}{z_{1-\alpha}+z_{1-\beta}}$, y al juntar las fracciones sale la fórmula de $k$.
 
 ∎
 
@@ -169,7 +169,7 @@ $$
 E[U]=\frac{1-q^i}{p\,q^i}.
 $$
 
-En la fase 2 cada unidad tiene probabilidad $fp$ de ser defectuosa e inspeccionada (el suceso que termina la fase), así que $V$ es geométrica con $E[V]=1/(fp)$, y se inspeccionan $f\,E[V]=1/p$ unidades en promedio. Con $E[U]+1/p=\dfrac{1}{p\,q^i}$ y $E[U]+\dfrac1{fp}=\dfrac{(1-q^i)+q^i/f}{p\,q^i}$, el cociente es [(14.4)](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#eq:mue14-F). Para la AOQ, las unidades inspeccionadas salen sin defectos y las no inspeccionadas (una fracción $1-F$) conservan su fracción defectuosa $p$ por independencia: $\text{AOQ}=p\,(1-F)$. $\blacksquare$
+En la fase 2 cada unidad tiene probabilidad $fp$ de ser defectuosa e inspeccionada (el suceso que termina la fase), así que $V$ es geométrica con $E[V]=1/(fp)$, y se inspeccionan $f\,E[V]=1/p$ unidades en promedio. Con $E[U]+1/p=\dfrac{1}{p\,q^i}$ y $E[U]+\dfrac1{fp}=\dfrac{(1-q^i)+q^i/f}{p\,q^i}$, el cociente es [(14.4)](https://aaramirez.github.io/mate-muestreo/14-aceptacion-por-variables-y-continua.html#eq:mue14-F). Para la AOQ, las unidades inspeccionadas salen sin defectos y las no inspeccionadas (una fracción $1-F$) conservan su fracción defectuosa $p$ por independencia: $\text{AOQ}=p\,(1-F)$.
 
 ∎
 

@@ -78,7 +78,7 @@ $$
 
 **Demostración · [Teorema 7.3](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-dos-etapas).** Se condiciona en la muestra $s_1$ de manzanas. Dado $s_1$, la segunda etapa es un aleatorio simple independiente en cada manzana elegida, así que $E(\bar y_i\mid s_1)=\bar Y_i$ y $\operatorname{Var}(\bar y_i\mid s_1)=(1-f_2)S_{2i}^2/m$, con las $\bar y_i$ independientes entre manzanas. Entonces $E(\bar y\mid s_1)=\frac1n\sum_{i\in s_1}\bar Y_i$ y $\operatorname{Var}(\bar y\mid s_1)=\frac1{n^2}\sum_{i\in s_1}(1-f_2)S_{2i}^2/m$.
 
-Se usa la ley de la varianza total, $\operatorname{Var}(\bar y)=\operatorname{Var}\big(E(\bar y\mid s_1)\big)+E\big(\operatorname{Var}(\bar y\mid s_1)\big)$. El primer término es la varianza de la media de un aleatorio simple de $n$ de los $K$ números $\bar Y_i$, que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) vale $(1-f_1)S_1^2/n$, y de paso $E(\bar y)=E\big(E(\bar y\mid s_1)\big)=\bar Y$. Para el segundo, cada manzana está en $s_1$ con probabilidad $n/K$, de modo que $E\big(\sum_{i\in s_1}S_{2i}^2\big)=\frac nK\sum_iS_{2i}^2=nS_2^2$ y $E\big(\operatorname{Var}(\bar y\mid s_1)\big)=\frac{1}{n^2}\cdot\frac{(1-f_2)\,nS_2^2}{m}$. Sumando los dos términos sale [(7.3)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var). $\blacksquare$
+Se usa la ley de la varianza total, $\operatorname{Var}(\bar y)=\operatorname{Var}\big(E(\bar y\mid s_1)\big)+E\big(\operatorname{Var}(\bar y\mid s_1)\big)$. El primer término es la varianza de la media de un aleatorio simple de $n$ de los $K$ números $\bar Y_i$, que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) vale $(1-f_1)S_1^2/n$, y de paso $E(\bar y)=E\big(E(\bar y\mid s_1)\big)=\bar Y$. Para el segundo, cada manzana está en $s_1$ con probabilidad $n/K$, de modo que $E\big(\sum_{i\in s_1}S_{2i}^2\big)=\frac nK\sum_iS_{2i}^2=nS_2^2$ y $E\big(\operatorname{Var}(\bar y\mid s_1)\big)=\frac{1}{n^2}\cdot\frac{(1-f_2)\,nS_2^2}{m}$. Sumando los dos términos sale [(7.3)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var).
 
 ∎
 
@@ -88,7 +88,7 @@ La varianza se estima con la muestra. Sean $s_b^2$ la varianza entre las $n$ med
 
 **Proposición 7.4** (un estimador insesgado de la varianza). El estimador $v(\bar y)=\dfrac{1-f_1}{n}\,s_b^2+\dfrac{f_1(1-f_2)}{nm}\,s_w^2$ es insesgado para [(7.3)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var).
 
-**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-est).** Dado $s_1$, $s_i^2$ es insesgada para $S_{2i}^2$ (aleatorio simple dentro de la manzana), así que $E(s_w^2)=S_2^2$. Para $s_b^2$ se escribe $\bar y_i=\bar Y_i+e_i$ con $E(e_i\mid s_1)=0$, $\operatorname{Var}(e_i\mid s_1)=(1-f_2)S_{2i}^2/m$ e independientes. La varianza muestral de los $\bar Y_i$ elegidos tiene esperanza $S_1^2$ (cap. 2), y la de los errores aporta, en promedio, $(1-f_2)S_2^2/m$; los productos cruzados tienen esperanza cero. Luego $E(s_b^2)=S_1^2+(1-f_2)S_2^2/m$. Entonces $E\,v=\frac{1-f_1}nS_1^2+\frac{(1-f_1)(1-f_2)}{nm}S_2^2+\frac{f_1(1-f_2)}{nm}S_2^2=\frac{1-f_1}nS_1^2+\frac{1-f_2}{nm}S_2^2$. $\blacksquare$
+**Demostración · [Proposición 7.4](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-est).** Dado $s_1$, $s_i^2$ es insesgada para $S_{2i}^2$ (aleatorio simple dentro de la manzana), así que $E(s_w^2)=S_2^2$. Para $s_b^2$ se escribe $\bar y_i=\bar Y_i+e_i$ con $E(e_i\mid s_1)=0$, $\operatorname{Var}(e_i\mid s_1)=(1-f_2)S_{2i}^2/m$ e independientes. La varianza muestral de los $\bar Y_i$ elegidos tiene esperanza $S_1^2$ (cap. 2), y la de los errores aporta, en promedio, $(1-f_2)S_2^2/m$; los productos cruzados tienen esperanza cero. Luego $E(s_b^2)=S_1^2+(1-f_2)S_2^2/m$. Entonces $E\,v=\frac{1-f_1}nS_1^2+\frac{(1-f_1)(1-f_2)}{nm}S_2^2+\frac{f_1(1-f_2)}{nm}S_2^2=\frac{1-f_1}nS_1^2+\frac{1-f_2}{nm}S_2^2$.
 
 ∎
 
@@ -144,7 +144,7 @@ $$
 
 Además $\widehat{\operatorname{Var}}=\dfrac1{n(n-1)}\sum_k(T_k-\bar T)^2$ es insesgado para ella y no necesita ninguna varianza de segunda etapa.
 
-**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-pps).** Los $T_k$ son independientes e idénticamente distribuidos, porque cada sorteo es independiente. Condicionando en la manzana $i$ de un sorteo, $E(T\mid i)=Y_i/p_i$ y $\operatorname{Var}(T\mid i)=\operatorname{Var}(\hat Y_i)/p_i^2$ con $\operatorname{Var}(\hat Y_i)=M_i^2(1-f_{2i})S_{2i}^2/m_i$. Entonces $E(T)=\sum_ip_iY_i/p_i=Y$, y por la ley de la varianza total $\operatorname{Var}(T)=\sum_ip_i\operatorname{Var}(\hat Y_i)/p_i^2+\sum_ip_i(Y_i/p_i-Y)^2$, que es $n$ veces [(7.7)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-pps). La media de $n$ copias independientes tiene varianza $\operatorname{Var}(T)/n$. La varianza muestral de variables independientes e idénticas es insesgada para su varianza (cap. 2), y de ahí el estimador final. $\blacksquare$
+**Demostración · [Teorema 7.5](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-pps).** Los $T_k$ son independientes e idénticamente distribuidos, porque cada sorteo es independiente. Condicionando en la manzana $i$ de un sorteo, $E(T\mid i)=Y_i/p_i$ y $\operatorname{Var}(T\mid i)=\operatorname{Var}(\hat Y_i)/p_i^2$ con $\operatorname{Var}(\hat Y_i)=M_i^2(1-f_{2i})S_{2i}^2/m_i$. Entonces $E(T)=\sum_ip_iY_i/p_i=Y$, y por la ley de la varianza total $\operatorname{Var}(T)=\sum_ip_i\operatorname{Var}(\hat Y_i)/p_i^2+\sum_ip_i(Y_i/p_i-Y)^2$, que es $n$ veces [(7.7)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-pps). La media de $n$ copias independientes tiene varianza $\operatorname{Var}(T)/n$. La varianza muestral de variables independientes e idénticas es insesgada para su varianza (cap. 2), y de ahí el estimador final.
 
 ∎
 
@@ -174,7 +174,7 @@ Con $\pi_{ij}$ la probabilidad de que el hogar $j$ de la manzana $i$ quede en la
 
 **Proposición 7.6** (PPS y $m$ fijo dan una muestra autoponderada). Si las $n$ manzanas se eligen con probabilidad de inclusión $\pi_i=nM_i/N$ y dentro de cada una se sortean $m\le\min_iM_i$ hogares por un aleatorio simple, la probabilidad de inclusión de cada hogar es $\pi_{ij}=nm/N$ y su peso, $N/(nm)$, es el mismo para todos. Lo mismo ocurre si se eligen $n$ manzanas por aleatorio simple y en cada una se sortea la fracción $f_2=\text{constante}$ de sus hogares (con $\pi_{ij}=f_1f_2$), a costa de que el tamaño de la muestra deje de ser fijo.
 
-**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-autoponderada).** Un hogar está en la muestra cuando se elige su manzana y, dentro de ella, él. Por probabilidad condicional, $\pi_{ij}=\pi_i\cdot P(j\mid i)=\dfrac{nM_i}{N}\cdot\dfrac m{M_i}=\dfrac{nm}{N}$, porque el $M_i$ se cancela. En el segundo diseño $\pi_{ij}=\dfrac nK\cdot f_2$. $\blacksquare$
+**Demostración · [Proposición 7.6](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-autoponderada).** Un hogar está en la muestra cuando se elige su manzana y, dentro de ella, él. Por probabilidad condicional, $\pi_{ij}=\pi_i\cdot P(j\mid i)=\dfrac{nM_i}{N}\cdot\dfrac m{M_i}=\dfrac{nm}{N}$, porque el $M_i$ se cancela. En el segundo diseño $\pi_{ij}=\dfrac nK\cdot f_2$.
 
 ∎
 
@@ -208,7 +208,7 @@ $$
 
 siempre que $S_u^2>0$ y que $1\le m_{\text{opt}}\le M$; si $m_{\text{opt}}>M$ se toma $m=M$ (el monoetápico) y si $m_{\text{opt}}<1$ se toma $m=1$.
 
-**Demostración · [Teorema 7.7](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-m-optimo).** Con $n=C/(c_1+c_2m)$, [(7.9)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-u) queda $\operatorname{Var}=\dfrac1C\Big(S_u^2+\dfrac{S_2^2}m\Big)(c_1+c_2m)-\dfrac{S_1^2}K=\dfrac1C\Big(c_1S_u^2+c_2S_2^2+c_2S_u^2\,m+\dfrac{c_1S_2^2}{m}\Big)-\dfrac{S_1^2}K$. El último término no depende de $m$. La función $g(m)=c_2S_u^2\,m+c_1S_2^2/m$ es convexa para $m>0$, y su derivada $c_2S_u^2-c_1S_2^2/m^2$ se anula en $m^2=c_1S_2^2/(c_2S_u^2)$, que es [(7.10)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-mopt). $\blacksquare$
+**Demostración · [Teorema 7.7](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-m-optimo).** Con $n=C/(c_1+c_2m)$, [(7.9)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-var-u) queda $\operatorname{Var}=\dfrac1C\Big(S_u^2+\dfrac{S_2^2}m\Big)(c_1+c_2m)-\dfrac{S_1^2}K=\dfrac1C\Big(c_1S_u^2+c_2S_2^2+c_2S_u^2\,m+\dfrac{c_1S_2^2}{m}\Big)-\dfrac{S_1^2}K$. El último término no depende de $m$. La función $g(m)=c_2S_u^2\,m+c_1S_2^2/m$ es convexa para $m>0$, y su derivada $c_2S_u^2-c_1S_2^2/m^2$ se anula en $m^2=c_1S_2^2/(c_2S_u^2)$, que es [(7.10)](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#eq:mue07-mopt).
 
 ∎
 
@@ -407,7 +407,7 @@ $$
 
 con $f_1=n/K$, $f_2=m/L$, $f_3=k/T$, $S_1^2$ la varianza entre medias de primarias, $S_2^2$ la de las medias de secundarias dentro de una primaria (promediada) y $S_3^2$ la de las terciarias dentro de una secundaria (promediada).
 
-**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-tres-etapas).** Se aplica el teorema [Teorema 7.3](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-dos-etapas) dos veces. Visto desde la primera etapa, cada primaria sorteada entrega la media de sus $m$ secundarias, $\bar y_i$, que es ella misma una estimación de la media verdadera $\bar Y_i$ con varianza condicional, por el teorema aplicado dentro de la primaria, $(1-f_2)S_{2i}^2/m+(1-f_3)S_{3i}^2/(mk)$. Entonces la ley de la varianza total en la primera etapa da $\operatorname{Var}(\bar y)=(1-f_1)S_1^2/n$ más el promedio de esas varianzas condicionales divididas entre $n$, que son los otros dos términos. $\blacksquare$
+**Demostración · [Proposición 7.8](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-tres-etapas).** Se aplica el teorema [Teorema 7.3](https://aaramirez.github.io/mate-muestreo/07-submuestreo.html#mue07-var-dos-etapas) dos veces. Visto desde la primera etapa, cada primaria sorteada entrega la media de sus $m$ secundarias, $\bar y_i$, que es ella misma una estimación de la media verdadera $\bar Y_i$ con varianza condicional, por el teorema aplicado dentro de la primaria, $(1-f_2)S_{2i}^2/m+(1-f_3)S_{3i}^2/(mk)$. Entonces la ley de la varianza total en la primera etapa da $\operatorname{Var}(\bar y)=(1-f_1)S_1^2/n$ más el promedio de esas varianzas condicionales divididas entre $n$, que son los otros dos términos.
 
 ∎
 

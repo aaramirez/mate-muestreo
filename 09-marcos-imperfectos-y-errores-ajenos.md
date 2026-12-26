@@ -44,7 +44,7 @@ $$
 
 con $\bar Y_f$ la media de las unidades que faltan. No depende de $n$.
 
-**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-cobertura).** Con el muestreo aleatorio simple del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), $E(\bar y)=\bar Y_A$. Por otro lado la media de la población es el promedio ponderado de las dos partes, $\bar Y=(1-W_f)\bar Y_A+W_f\bar Y_f$. Restando, $\bar Y_A-\bar Y=W_f\bar Y_A-W_f\bar Y_f=W_f(\bar Y_A-\bar Y_f)$. $\blacksquare$
+**Demostración · [Proposición 9.2](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-cobertura).** Con el muestreo aleatorio simple del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), $E(\bar y)=\bar Y_A$. Por otro lado la media de la población es el promedio ponderado de las dos partes, $\bar Y=(1-W_f)\bar Y_A+W_f\bar Y_f$. Restando, $\bar Y_A-\bar Y=W_f\bar Y_A-W_f\bar Y_f=W_f(\bar Y_A-\bar Y_f)$.
 
 ∎
 
@@ -58,7 +58,7 @@ Si el marco tiene $M$ entradas, de las cuales $N$ son unidades de la población 
 
 **Proposición 9.4** (entradas ajenas). Con un muestreo aleatorio simple de $n$ entradas, el estimador $\hat Y=\frac Mn\sum_{j\in s}u_jy_j$ es insesgado para el total $Y$ de las unidades válidas. Además, condicionado en el número $n_u$ de entradas válidas que cayeron en la muestra, estas forman un muestreo aleatorio simple de las $N$ unidades válidas, y su media $\bar y_u$ es insesgada para $\bar Y$ con varianza $(1-n_u/N)S^2/n_u$.
 
-**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ajenas).** Con $z_j=u_jy_j$, el total del marco es $\sum_jz_j=Y$ y el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) da que $\frac Mn\sum_sz_j$ es insesgado. Para la segunda parte, por simetría todos los subconjuntos de tamaño $n_u$ de las $N$ unidades válidas tienen la misma probabilidad de ser los que cayeron en la muestra, dado que son $n_u$. $\blacksquare$
+**Demostración · [Proposición 9.4](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ajenas).** Con $z_j=u_jy_j$, el total del marco es $\sum_jz_j=Y$ y el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) da que $\frac Mn\sum_sz_j$ es insesgado. Para la segunda parte, por simetría todos los subconjuntos de tamaño $n_u$ de las $N$ unidades válidas tienen la misma probabilidad de ser los que cayeron en la muestra, dado que son $n_u$.
 
 ∎
 
@@ -74,7 +74,7 @@ $$
 
 es insesgado para el total $Y$, mientras que $\frac Mn\sum_{j\in s}y_j$ estima $\sum_ik_iy_i\ne Y$.
 
-**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-mult).** Defino sobre las $M$ entradas la variable $v_j=y_{i(j)}/k_{i(j)}$. Como el hogar $i$ tiene $k_i$ entradas, $\sum_jv_j=\sum_ik_i\,y_i/k_i=Y$. Un muestreo aleatorio simple de entradas estima el total de $v$ con $\frac Mn\sum_sv_j$, insesgado por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). El estimador ingenuo es el mismo con $v_j=y_j$, cuyo total es $\sum_ik_iy_i$. $\blacksquare$
+**Demostración · [Proposición 9.5](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-mult).** Defino sobre las $M$ entradas la variable $v_j=y_{i(j)}/k_{i(j)}$. Como el hogar $i$ tiene $k_i$ entradas, $\sum_jv_j=\sum_ik_i\,y_i/k_i=Y$. Un muestreo aleatorio simple de entradas estima el total de $v$ con $\frac Mn\sum_sv_j$, insesgado por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). El estimador ingenuo es el mismo con $v_j=y_j$, cuyo total es $\sum_ik_iy_i$.
 
 ∎
 
@@ -108,7 +108,7 @@ $$
 
 donde $S_z^2$ y $S_v^2$ son las varianzas poblacionales de $z$ en A y de $v$ en B.
 
-**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-hartley).** Cada suma es un estimador de expansión de un muestreo aleatorio simple, insesgado para el total de su variable ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)): el primero para $\sum_Az_i=Y_a+\theta Y_{ab}$ y el segundo para $\sum_Bv_i=(1-\theta)Y_{ab}+Y_b$. Los dos totales suman $Y_a+Y_{ab}+Y_b=Y$, sea cual sea $\theta$. Como las dos muestras son independientes, la varianza es la suma de las varianzas de los dos estimadores de expansión, cada una con la fórmula del muestreo aleatorio simple. $\blacksquare$
+**Demostración · [Teorema 9.7](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-hartley).** Cada suma es un estimador de expansión de un muestreo aleatorio simple, insesgado para el total de su variable ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)): el primero para $\sum_Az_i=Y_a+\theta Y_{ab}$ y el segundo para $\sum_Bv_i=(1-\theta)Y_{ab}+Y_b$. Los dos totales suman $Y_a+Y_{ab}+Y_b=Y$, sea cual sea $\theta$. Como las dos muestras son independientes, la varianza es la suma de las varianzas de los dos estimadores de expansión, cada una con la fórmula del muestreo aleatorio simple.
 
 ∎
 
@@ -146,7 +146,7 @@ $$
 
 y su error cuadrático medio es, aproximadamente, $\operatorname{ECM}(\bar y_r)\approx\dfrac{(1-n_r/N_r)S_r^2}{n_r}+W_{nr}^2(\bar Y_r-\bar Y_{nr})^2$.
 
-**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr).** Dado $n_r$, los $n_r$ hogares que responden son un muestreo aleatorio simple del estrato de respondedores, así que $E(\bar y_r\mid n_r)=\bar Y_r$ y $\operatorname{Var}(\bar y_r\mid n_r)=(1-n_r/N_r)S_r^2/n_r$ ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)). Como $\bar Y=W_r\bar Y_r+W_{nr}\bar Y_{nr}$, se tiene $\bar Y_r-\bar Y=(1-W_r)\bar Y_r-W_{nr}\bar Y_{nr}=W_{nr}(\bar Y_r-\bar Y_{nr})$. El error cuadrático medio es varianza más sesgo al cuadrado (sección final), y se reemplaza $n_r$ por su valor esperado $nW_r$ en la varianza. $\blacksquare$
+**Demostración · [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr).** Dado $n_r$, los $n_r$ hogares que responden son un muestreo aleatorio simple del estrato de respondedores, así que $E(\bar y_r\mid n_r)=\bar Y_r$ y $\operatorname{Var}(\bar y_r\mid n_r)=(1-n_r/N_r)S_r^2/n_r$ ([cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html)). Como $\bar Y=W_r\bar Y_r+W_{nr}\bar Y_{nr}$, se tiene $\bar Y_r-\bar Y=(1-W_r)\bar Y_r-W_{nr}\bar Y_{nr}=W_{nr}(\bar Y_r-\bar Y_{nr})$. El error cuadrático medio es varianza más sesgo al cuadrado (sección final), y se reemplaza $n_r$ por su valor esperado $nW_r$ en la varianza.
 
 ∎
 
@@ -195,7 +195,7 @@ donde $S_{nr}^2$ es la varianza poblacional del estrato de no respondedores y se
 
 **Demostración · [Teorema 9.12](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-hh).** Condiciona en la muestra del primer paso $s$, que fija $n_1$, $n_2$ y quiénes son los dos grupos. Dado $s$, $\bar y_{2r}$ es la media de un muestreo aleatorio simple de los $n_2$ no respondedores, y por tanto $E(\bar y^*\mid s)=\frac{n_1\bar y_1+n_2\bar y_{2}}{n}=\bar y_n$, la media de **toda** la muestra como si todos hubieran respondido. Entonces $E(\bar y^*)=E(\bar y_n)=\bar Y$.
 
-Para la varianza, $\operatorname{Var}(\bar y^*)=E[\operatorname{Var}(\bar y^*\mid s)]+\operatorname{Var}(E(\bar y^*\mid s))$. El segundo término es $\operatorname{Var}(\bar y_n)=(1-f)S^2/n$. En el primero, solo $\bar y_{2r}$ es aleatorio dado $s$: $\operatorname{Var}(\bar y^*\mid s)=\frac{n_2^2}{n^2}\,\frac{(1-r/n_2)\,s_2^2}{r}=\frac{n_2(K-1)\,s_2^2}{n^2}$, con $s_2^2$ la varianza de los $n_2$ no respondedores y $r=n_2/K$. Como el primer paso es aleatorio simple, $E(n_2)=nW_{nr}$ y, dado $n_2$, los no respondedores son un muestreo aleatorio simple del estrato, de modo que $E(s_2^2\mid n_2)=S_{nr}^2$. Entonces $E[\operatorname{Var}(\bar y^*\mid s)]=\frac{(K-1)}{n^2}\,E(n_2)\,S_{nr}^2=\frac{(K-1)W_{nr}S_{nr}^2}{n}$. $\blacksquare$
+Para la varianza, $\operatorname{Var}(\bar y^*)=E[\operatorname{Var}(\bar y^*\mid s)]+\operatorname{Var}(E(\bar y^*\mid s))$. El segundo término es $\operatorname{Var}(\bar y_n)=(1-f)S^2/n$. En el primero, solo $\bar y_{2r}$ es aleatorio dado $s$: $\operatorname{Var}(\bar y^*\mid s)=\frac{n_2^2}{n^2}\,\frac{(1-r/n_2)\,s_2^2}{r}=\frac{n_2(K-1)\,s_2^2}{n^2}$, con $s_2^2$ la varianza de los $n_2$ no respondedores y $r=n_2/K$. Como el primer paso es aleatorio simple, $E(n_2)=nW_{nr}$ y, dado $n_2$, los no respondedores son un muestreo aleatorio simple del estrato, de modo que $E(s_2^2\mid n_2)=S_{nr}^2$. Entonces $E[\operatorname{Var}(\bar y^*\mid s)]=\frac{(K-1)}{n^2}\,E(n_2)\,S_{nr}^2=\frac{(K-1)W_{nr}S_{nr}^2}{n}$.
 
 ∎
 
@@ -223,7 +223,7 @@ que equivale a darle a cada respondedor de la clase $h$ el peso $N_h/n_{hr}$, es
 
 **Proposición 9.14** (sesgo de las clases de ponderación). Con las clases fijas y $n_{hr}\ge1$, el sesgo esperado de [(9.8)](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#eq:mue09-clases) es $\sum_hW_h\,W_{h,nr}\,(\bar Y_{hr}-\bar Y_{h,nr})$: se anula si, dentro de cada clase, quienes responden y quienes no tienen la misma media.
 
-**Demostración · [Proposición 9.14](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-clases).** Dentro de la clase $h$, el [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr) da $E(\bar y_{hr})=\bar Y_{hr}$ y $\bar Y_{hr}-\bar Y_h=W_{h,nr}(\bar Y_{hr}-\bar Y_{h,nr})$. Como $\bar Y=\sum_hW_h\bar Y_h$, restando se obtiene el resultado. $\blacksquare$
+**Demostración · [Proposición 9.14](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-clases).** Dentro de la clase $h$, el [Teorema 9.10](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-teo-sesgo-nr) da $E(\bar y_{hr})=\bar Y_{hr}$ y $\bar Y_{hr}-\bar Y_h=W_{h,nr}(\bar Y_{hr}-\bar Y_{h,nr})$. Como $\bar Y=\sum_hW_h\bar Y_h$, restando se obtiene el resultado.
 
 ∎
 
@@ -252,7 +252,7 @@ $$
 
 siempre que la matriz sea invertible. El estimador $\sum_rw_iy_i$ coincide con el estimador de regresión generalizado, el del [cap. 4](https://aaramirez.github.io/mate-muestreo/04-estimadores-de-razon-y-regresion.html).
 
-**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-calib).** El lagrangiano es $\sum_r\frac{(w_i-d_i)^2}{2d_i}-\lambda^{\!\top}\big(\sum_rw_ix_i-T_x\big)$. Derivando respecto de $w_i$ e igualando a cero, $(w_i-d_i)/d_i=x_i^{\!\top}\lambda$, que es la forma de [(9.9)](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#eq:mue09-calib). Al imponer la restricción, $\sum_rd_ix_i+\sum_rd_ix_ix_i^{\!\top}\lambda=T_x$ y se despeja $\lambda$. Con $A=\sum_rd_ix_ix_i^{\!\top}$, $\sum_rw_iy_i=\sum_rd_iy_i+\lambda^{\!\top}\sum_rd_ix_iy_i$ y, como $A$ es simétrica, $\lambda^{\!\top}\sum_rd_ix_iy_i=(T_x-\sum_rd_ix_i)^{\!\top}A^{-1}\sum_rd_ix_iy_i=(T_x-\hat T_x)^{\!\top}\hat\beta$, con $\hat T_x=\sum_rd_ix_i$ y $\hat\beta$ la regresión ponderada de $y$ sobre $x$: es el estimador de regresión, $\hat Y_{HT}+(T_x-\hat T_x)^{\!\top}\hat\beta$. $\blacksquare$
+**Demostración · [Proposición 9.15](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-calib).** El lagrangiano es $\sum_r\frac{(w_i-d_i)^2}{2d_i}-\lambda^{\!\top}\big(\sum_rw_ix_i-T_x\big)$. Derivando respecto de $w_i$ e igualando a cero, $(w_i-d_i)/d_i=x_i^{\!\top}\lambda$, que es la forma de [(9.9)](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#eq:mue09-calib). Al imponer la restricción, $\sum_rd_ix_i+\sum_rd_ix_ix_i^{\!\top}\lambda=T_x$ y se despeja $\lambda$. Con $A=\sum_rd_ix_ix_i^{\!\top}$, $\sum_rw_iy_i=\sum_rd_iy_i+\lambda^{\!\top}\sum_rd_ix_iy_i$ y, como $A$ es simétrica, $\lambda^{\!\top}\sum_rd_ix_iy_i=(T_x-\sum_rd_ix_i)^{\!\top}A^{-1}\sum_rd_ix_iy_i=(T_x-\hat T_x)^{\!\top}\hat\beta$, con $\hat T_x=\sum_rd_ix_i$ y $\hat\beta$ la regresión ponderada de $y$ sobre $x$: es el estimador de regresión, $\hat Y_{HT}+(T_x-\hat T_x)^{\!\top}\hat\beta$.
 
 ∎
 
@@ -266,7 +266,7 @@ $$
 
 con $\mathrm{cv}_w$ el coeficiente de variación de los pesos.
 
-**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-kish).** Por independencia, $\operatorname{Var}(\sum w_iy_i)=\sigma^2\sum w_i^2$, y se divide entre $(\sum w_i)^2$. Como $\sum w_i^2=n_r\bar w^2(1+\mathrm{cv}_w^2)$ y $\sum w_i=n_r\bar w$, el cociente es $\frac1{n_r}(1+\mathrm{cv}_w^2)$. $\blacksquare$
+**Demostración · [Proposición 9.16](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-kish).** Por independencia, $\operatorname{Var}(\sum w_iy_i)=\sigma^2\sum w_i^2$, y se divide entre $(\sum w_i)^2$. Como $\sum w_i^2=n_r\bar w^2(1+\mathrm{cv}_w^2)$ y $\sum w_i=n_r\bar w$, el cociente es $\frac1{n_r}(1+\mathrm{cv}_w^2)$.
 
 ∎
 
@@ -433,7 +433,7 @@ $$
 
 con $s_r^2$ la varianza de los respondedores.
 
-**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-imputa).** La media del conjunto completo es $\big(n_r\bar y_r+(n-n_r)\bar y_r\big)/n=\bar y_r$. La suma de cuadrados alrededor de ella tiene $n_r$ términos de los respondedores, que suman $(n_r-1)s_r^2$, y $n-n_r$ términos nulos, de modo que $s_{\text{imp}}^2=(n_r-1)s_r^2/(n-1)$. $\blacksquare$
+**Demostración · [Proposición 9.17](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-imputa).** La media del conjunto completo es $\big(n_r\bar y_r+(n-n_r)\bar y_r\big)/n=\bar y_r$. La suma de cuadrados alrededor de ella tiene $n_r$ términos de los respondedores, que suman $(n_r-1)s_r^2$, y $n-n_r$ términos nulos, de modo que $s_{\text{imp}}^2=(n_r-1)s_r^2/(n-1)$.
 
 ∎
 
@@ -475,7 +475,7 @@ $$
 \operatorname{Var}(\bar y^{\text{obs}})=\frac{(1-f)S^2}{n}+\frac{\sigma_b^2\,m}{n}+\operatorname{Var}(\bar e).\tag{9.12}
 $$
 
-**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-entrevistador).** Como las entrevistas se asignan al azar, los $b_k$ son independientes de la muestra y de los $y_i$. Cada entrevistador tiene el mismo $m$, así que $\bar b=\frac1J\sum_{k=1}^Jb_k$ tiene media $\mu_b$ y varianza $\sigma_b^2/J=\sigma_b^2m/n$. Los tres sumandos son independientes y la varianza de $\bar y$ es la del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). $\blacksquare$
+**Demostración · [Proposición 9.18](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-entrevistador).** Como las entrevistas se asignan al azar, los $b_k$ son independientes de la muestra y de los $y_i$. Cada entrevistador tiene el mismo $m$, así que $\bar b=\frac1J\sum_{k=1}^Jb_k$ tiene media $\mu_b$ y varianza $\sigma_b^2/J=\sigma_b^2m/n$. Los tres sumandos son independientes y la varianza de $\bar y$ es la del [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html).
 
 ∎
 
@@ -501,7 +501,7 @@ El error cuadrático medio reúne las dos clases de error en un solo número, y 
 
 **Proposición 9.20** (el error cuadrático medio). Para un estimador $\hat\theta$ de $\theta$, $\operatorname{ECM}(\hat\theta)=E(\hat\theta-\theta)^2=\operatorname{Var}(\hat\theta)+\big(E\hat\theta-\theta\big)^2$.
 
-**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ecm).** Se suma y se resta $E\hat\theta$ dentro del cuadrado: $E[(\hat\theta-E\hat\theta)+(E\hat\theta-\theta)]^2=\operatorname{Var}(\hat\theta)+(E\hat\theta-\theta)^2+2(E\hat\theta-\theta)E(\hat\theta-E\hat\theta)$, y el último término es cero porque $E(\hat\theta-E\hat\theta)=0$. $\blacksquare$
+**Demostración · [Proposición 9.20](https://aaramirez.github.io/mate-muestreo/09-marcos-imperfectos-y-errores-ajenos.html#mue09-prop-ecm).** Se suma y se resta $E\hat\theta$ dentro del cuadrado: $E[(\hat\theta-E\hat\theta)+(E\hat\theta-\theta)]^2=\operatorname{Var}(\hat\theta)+(E\hat\theta-\theta)^2+2(E\hat\theta-\theta)E(\hat\theta-E\hat\theta)$, y el último término es cero porque $E(\hat\theta-E\hat\theta)=0$.
 
 ∎
 

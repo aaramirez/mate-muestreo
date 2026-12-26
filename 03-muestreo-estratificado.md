@@ -55,7 +55,7 @@ $$
 
 Un estimador insesgado de ella se obtiene cambiando cada $S_h^2$ por $s_h^2$, si todos los $n_h\ge2$.
 
-**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#mue03-var-est).** Dentro del estrato $h$ la muestra es aleatoria simple de tamaño $n_h$, así que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) $E(\bar y_h)=\bar Y_h$ y $\operatorname{Var}(\bar y_h)=(1-f_h)S_h^2/n_h$, y $s_h^2$ es insesgado para $S_h^2$. Por linealidad, $E(\bar y_{st})=\sum_hW_h\bar Y_h=\bar Y$. Los sorteos de estratos distintos son independientes, y la varianza de una suma de variables independientes es la suma de las varianzas: $\operatorname{Var}(\bar y_{st})=\sum_hW_h^2\operatorname{Var}(\bar y_h)$, que es el primer miembro de [(3.2)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-var). Para la segunda igualdad, $W_h^2(1-f_h)S_h^2/n_h=W_h^2S_h^2/n_h-W_h^2S_h^2/N_h$ y $W_h^2/N_h=W_h/N$. La insesgadez del estimador de varianza viene de $E(s_h^2)=S_h^2$. $\blacksquare$
+**Demostración · [Teorema 3.2](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#mue03-var-est).** Dentro del estrato $h$ la muestra es aleatoria simple de tamaño $n_h$, así que por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html) $E(\bar y_h)=\bar Y_h$ y $\operatorname{Var}(\bar y_h)=(1-f_h)S_h^2/n_h$, y $s_h^2$ es insesgado para $S_h^2$. Por linealidad, $E(\bar y_{st})=\sum_hW_h\bar Y_h=\bar Y$. Los sorteos de estratos distintos son independientes, y la varianza de una suma de variables independientes es la suma de las varianzas: $\operatorname{Var}(\bar y_{st})=\sum_hW_h^2\operatorname{Var}(\bar y_h)$, que es el primer miembro de [(3.2)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-var). Para la segunda igualdad, $W_h^2(1-f_h)S_h^2/n_h=W_h^2S_h^2/n_h-W_h^2S_h^2/N_h$ y $W_h^2/N_h=W_h/N$. La insesgadez del estimador de varianza viene de $E(s_h^2)=S_h^2$.
 
 ∎
 
@@ -101,7 +101,7 @@ $$
 \Big(\sum_hW_hS_h\sqrt{c_h}\Big)^2=\Big(\sum_ha_hb_h\Big)^2\le\Big(\sum_h\frac{W_h^2S_h^2}{n_h}\Big)\Big(\sum_hc_hn_h\Big)=V_0\,C' .
 $$
 
-Entonces $V_0\ge(\sum_hW_hS_h\sqrt{c_h})^2/C'$ para **toda** asignación con ese costo, y la igualdad ocurre si y solo si $a$ y $b$ son proporcionales: $W_hS_h/\sqrt{n_h}=\kappa\sqrt{c_hn_h}$, es decir $n_h=W_hS_h/(\kappa\sqrt{c_h})$. La constante $\kappa$ sale de la restricción: $\sum c_hn_h=\kappa^{-1}\sum W_hS_h\sqrt{c_h}=C'$, y sustituyendo queda [(3.3)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-opt). Con $c_h=1$ y $C'=n$ se obtiene el caso de Neyman. $\blacksquare$
+Entonces $V_0\ge(\sum_hW_hS_h\sqrt{c_h})^2/C'$ para **toda** asignación con ese costo, y la igualdad ocurre si y solo si $a$ y $b$ son proporcionales: $W_hS_h/\sqrt{n_h}=\kappa\sqrt{c_hn_h}$, es decir $n_h=W_hS_h/(\kappa\sqrt{c_h})$. La constante $\kappa$ sale de la restricción: $\sum c_hn_h=\kappa^{-1}\sum W_hS_h\sqrt{c_h}=C'$, y sustituyendo queda [(3.3)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-opt). Con $c_h=1$ y $C'=n$ se obtiene el caso de Neyman.
 
 ∎
 
@@ -171,7 +171,7 @@ $$
 (N-1)\Big(S^2-\sum_hW_hS_h^2\Big)=\sum_hW_hS_h^2-\sum_hS_h^2+N\sum_hW_h(\bar Y_h-\bar Y)^2,
 $$
 
-y como $\sum_hW_hS_h^2-\sum_hS_h^2=-\sum_h(1-W_h)S_h^2$, se obtiene [(3.5)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-dif). $\blacksquare$
+y como $\sum_hW_hS_h^2-\sum_hS_h^2=-\sum_h(1-W_h)S_h^2$, se obtiene [(3.5)](https://aaramirez.github.io/mate-muestreo/03-muestreo-estratificado.html#eq:mue03-dif).
 
 ∎
 
@@ -224,7 +224,7 @@ $$
 \sum_hW_hS_h\approx\frac1{\sqrt{12}}\int g(x)\,w(x)\,dx,\qquad\text{con la restricción}\qquad\int\frac{dx}{w(x)}=L .
 $$
 
-Se minimiza con un multiplicador de Lagrange (*Lagrange multiplier*, un número auxiliar $\lambda$ que mete la restricción en lo que se minimiza): el lagrangiano es $g\,w+\lambda/w$ y su derivada respecto de $w$, $g-\lambda/w^2$, se anula si $g=\lambda/w^2$, es decir $w(x)=\sqrt{\lambda/g(x)}\propto1/\sqrt{g(x)}$. Eso dice que la densidad de cortes, $1/w$, es proporcional a $\sqrt g$: cada estrato contiene el mismo $\int\sqrt g\,dx=\frac1L\int_a^b\sqrt g$. Al sustituir, $\int g\,w\,dx=\sqrt\lambda\int\sqrt g\,dx$ y, de la restricción, $\int dx/w=\int\sqrt{g/\lambda}\,dx=L$, o sea $\sqrt\lambda=\int\sqrt g/L$; luego $\sum_hW_hS_h\approx\frac1{\sqrt{12}\,L}\big(\int\sqrt g\big)^2$, y $\operatorname{Var}_{Ney}\approx(\sum W_hS_h)^2/n$ da la fórmula. $\blacksquare$
+Se minimiza con un multiplicador de Lagrange (*Lagrange multiplier*, un número auxiliar $\lambda$ que mete la restricción en lo que se minimiza): el lagrangiano es $g\,w+\lambda/w$ y su derivada respecto de $w$, $g-\lambda/w^2$, se anula si $g=\lambda/w^2$, es decir $w(x)=\sqrt{\lambda/g(x)}\propto1/\sqrt{g(x)}$. Eso dice que la densidad de cortes, $1/w$, es proporcional a $\sqrt g$: cada estrato contiene el mismo $\int\sqrt g\,dx=\frac1L\int_a^b\sqrt g$. Al sustituir, $\int g\,w\,dx=\sqrt\lambda\int\sqrt g\,dx$ y, de la restricción, $\int dx/w=\int\sqrt{g/\lambda}\,dx=L$, o sea $\sqrt\lambda=\int\sqrt g/L$; luego $\sum_hW_hS_h\approx\frac1{\sqrt{12}\,L}\big(\int\sqrt g\big)^2$, y $\operatorname{Var}_{Ney}\approx(\sum W_hS_h)^2/n$ da la fórmula.
 
 ∎
 

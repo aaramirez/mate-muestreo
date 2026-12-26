@@ -39,7 +39,7 @@ Los $k$ arranques posibles definen $k$ muestras disjuntas que juntas cubren el m
 
 **Proposición 5.2** (probabilidades de inclusión del sistemático). Si $N=nk$, toda muestra tiene exactamente $n$ unidades, $\pi_i=1/k$ para todo $i$, y $\pi_{ij}=1/k$ si $i\equiv j \pmod k$ y $\pi_{ij}=0$ en otro caso.
 
-**Demostración · [Proposición 5.2](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-inclusion).** La unidad $i$ está en la muestra si y solo si $r\equiv i\pmod k$, que ocurre con probabilidad $1/k$. Dos unidades están en la misma muestra si y solo si tienen el mismo residuo módulo $k$, y entonces están juntas con probabilidad $1/k$ (la de su arranque común); si tienen residuos distintos no pueden estar juntas jamás. Cada clase tiene $N/k=n$ unidades. $\blacksquare$
+**Demostración · [Proposición 5.2](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-inclusion).** La unidad $i$ está en la muestra si y solo si $r\equiv i\pmod k$, que ocurre con probabilidad $1/k$. Dos unidades están en la misma muestra si y solo si tienen el mismo residuo módulo $k$, y entonces están juntas con probabilidad $1/k$ (la de su arranque común); si tienen residuos distintos no pueden estar juntas jamás. Cada clase tiene $N/k=n$ unidades.
 
 ∎
 
@@ -73,7 +73,7 @@ El primero es el de Horvitz-Thompson con $\pi_i=1/k$: pesa cada hogar por $k$, y
 
 **Proposición 5.3** (insesgadez del sistemático). $\hat Y=k\sum_{s_r}y_i$ es insesgado para $Y$, aunque $N$ no sea múltiplo de $k$. Si $N=nk$, $\bar y$ es insesgado para $\bar Y$ y $p$ para $P$.
 
-**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado).** Las $k$ muestras son una partición del marco con $Y=\sum_{r=1}^k Y_r$, donde $Y_r=\sum_{i\in s_r}y_i$, y cada una sale con probabilidad $1/k$. Entonces $E(\hat Y)=\sum_r\frac1k\,kY_r=\sum_rY_r=Y$. Si $N=nk$ todas las muestras tienen $n$ unidades y $E(\bar y)=\sum_r\frac1k\frac{Y_r}{n}=\frac{Y}{nk}=\bar Y$. La proporción es el caso $y_i\in\{0,1\}$. $\blacksquare$
+**Demostración · [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado).** Las $k$ muestras son una partición del marco con $Y=\sum_{r=1}^k Y_r$, donde $Y_r=\sum_{i\in s_r}y_i$, y cada una sale con probabilidad $1/k$. Entonces $E(\hat Y)=\sum_r\frac1k\,kY_r=\sum_rY_r=Y$. Si $N=nk$ todas las muestras tienen $n$ unidades y $E(\bar y)=\sum_r\frac1k\frac{Y_r}{n}=\frac{Y}{nk}=\bar Y$. La proporción es el caso $y_i\in\{0,1\}$.
 
 ∎
 
@@ -95,7 +95,7 @@ $$
 \operatorname{Var}(\bar y)=\frac1k\sum_{r=1}^k(\bar y_r-\bar Y)^2 .\tag{5.3}
 $$
 
-**Demostración · [Teorema 5.5](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-varianza).** $\bar y$ toma el valor $\bar y_r$ con probabilidad $1/k$ y su esperanza es $\bar Y$ (proposición [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado)); la varianza de una variable discreta es el promedio de los desvíos al cuadrado respecto de su esperanza. $\blacksquare$
+**Demostración · [Teorema 5.5](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-varianza).** $\bar y$ toma el valor $\bar y_r$ con probabilidad $1/k$ y su esperanza es $\bar Y$ (proposición [Proposición 5.3](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-insesgado)); la varianza de una variable discreta es el promedio de los desvíos al cuadrado respecto de su esperanza.
 
 ∎
 
@@ -127,7 +127,7 @@ $$
 \operatorname{Var}(\bar y)=\frac1{kn^2}\bigl[N\sigma^2+kn(n-1)\rho_w\sigma^2\bigr]=\frac{\sigma^2}{n}\bigl[1+(n-1)\rho_w\bigr],
 $$
 
-porque $N=nk$. Al sustituir $\sigma^2=\frac{N-1}{N}S^2$ sale la fórmula. $\blacksquare$
+porque $N=nk$. Al sustituir $\sigma^2=\frac{N-1}{N}S^2$ sale la fórmula.
 
 ∎
 
@@ -135,7 +135,7 @@ La estructura de la fórmula es la del muestreo por conglomerados: la varianza q
 
 **Corolario 5.7** (cuándo gana el sistemático). Con $N=nk$, la varianza del sistemático es menor que la del aleatorio simple del mismo tamaño si y solo si $\rho_w<-\dfrac1{N-1}$.
 
-**Demostración · [Corolario 5.7](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-criterio).** La del aleatorio simple del mismo tamaño es $(1-\frac1k)\frac{S^2}{n}=\frac{k-1}{k}\frac{S^2}n$. Por [(5.5)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-varrho) la desigualdad es $\frac{nk-1}{nk}[1+(n-1)\rho_w]<\frac{k-1}{k}$, o sea $1+(n-1)\rho_w<\frac{n(k-1)}{nk-1}$. Restando 1, $(n-1)\rho_w<\frac{nk-n-nk+1}{nk-1}=-\frac{n-1}{nk-1}$, y al dividir entre $n-1>0$ sale $\rho_w<-\frac1{nk-1}=-\frac1{N-1}$. $\blacksquare$
+**Demostración · [Corolario 5.7](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-criterio).** La del aleatorio simple del mismo tamaño es $(1-\frac1k)\frac{S^2}{n}=\frac{k-1}{k}\frac{S^2}n$. Por [(5.5)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-varrho) la desigualdad es $\frac{nk-1}{nk}[1+(n-1)\rho_w]<\frac{k-1}{k}$, o sea $1+(n-1)\rho_w<\frac{n(k-1)}{nk-1}$. Restando 1, $(n-1)\rho_w<\frac{nk-n-nk+1}{nk-1}=-\frac{n-1}{nk-1}$, y al dividir entre $n-1>0$ sale $\rho_w<-\frac1{nk-1}=-\frac1{N-1}$.
 
 ∎
 
@@ -147,7 +147,7 @@ El umbral $-1/(N-1)$ es diminuto (en Valle Claro, $-0{,}0001$), pero la fórmula
 
 **Proposición 5.8** (no existe un estimador insesgado de la varianza). Si $N=nk$ y $k\ge2$, no existe una función $v(s_r)$ de la muestra observada que sea insesgada para $\operatorname{Var}(\bar y)$ en **todas** las poblaciones $(y_1,\dots,y_N)$.
 
-**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-sinestimador).** Si $v_r$ depende solo de los valores de la clase $r$, la insesgadez exige, para todo $y\in\mathbb R^N$, que $\frac1k\sum_rv_r(y_{(r)})=\operatorname{Var}(\bar y)=\frac1k\sum_r\bar y_r^2-\bar Y^2$ (se desarrolla el cuadrado en [(5.3)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-var)), con $y_{(r)}$ los valores de la clase $r$ y $\bar Y=\frac1k\sum_r\bar y_r$. El lado izquierdo es una suma de funciones de bloques disjuntos de variables, así que su segunda diferencia cruzada (la derivada cruzada, si las $v_r$ son derivables) respecto de una variable $y_a$ de la clase $r$ y una $y_b$ de otra clase $t\ne r$ vale cero. En el derecho, $\frac1k\sum_r\bar y_r^2$ tampoco depende de pares de clases distintas, pero $\bar Y^2=\frac1{k^2}\bigl(\sum_r\bar y_r\bigr)^2$ sí, con $\dfrac{\partial^2\bar Y^2}{\partial y_a\,\partial y_b}=\dfrac2{k^2n^2}\neq0$. Las dos no coinciden, y la igualdad no puede valer para todas las poblaciones. $\blacksquare$
+**Demostración · [Proposición 5.8](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-sinestimador).** Si $v_r$ depende solo de los valores de la clase $r$, la insesgadez exige, para todo $y\in\mathbb R^N$, que $\frac1k\sum_rv_r(y_{(r)})=\operatorname{Var}(\bar y)=\frac1k\sum_r\bar y_r^2-\bar Y^2$ (se desarrolla el cuadrado en [(5.3)](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#eq:mue05-var)), con $y_{(r)}$ los valores de la clase $r$ y $\bar Y=\frac1k\sum_r\bar y_r$. El lado izquierdo es una suma de funciones de bloques disjuntos de variables, así que su segunda diferencia cruzada (la derivada cruzada, si las $v_r$ son derivables) respecto de una variable $y_a$ de la clase $r$ y una $y_b$ de otra clase $t\ne r$ vale cero. En el derecho, $\frac1k\sum_r\bar y_r^2$ tampoco depende de pares de clases distintas, pero $\bar Y^2=\frac1{k^2}\bigl(\sum_r\bar y_r\bigr)^2$ sí, con $\dfrac{\partial^2\bar Y^2}{\partial y_a\,\partial y_b}=\dfrac2{k^2n^2}\neq0$. Las dos no coinciden, y la igualdad no puede valer para todas las poblaciones.
 
 ∎
 
@@ -161,7 +161,7 @@ El valor de $\rho_w$ lo decide el orden del marco. Tres casos de referencia.
 
 **Proposición 5.9** (el orden al azar convierte al sistemático en aleatorio simple). Si el marco se ordena con una permutación uniforme y luego se toma un sistemático con $N=nk$, la muestra resultante es un aleatorio simple de tamaño $n$, y por tanto $E\bigl[\operatorname{Var}(\bar y)\bigr]=\bigl(1-\frac nN\bigr)\frac{S^2}n$, con la esperanza tomada sobre las permutaciones.
 
-**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-azar).** Fijado el arranque $r$, las posiciones $r,r+k,\dots$ son $n$ posiciones fijas, y bajo una permutación uniforme el conjunto de unidades que las ocupa es un subconjunto de tamaño $n$ elegido con la misma probabilidad entre todos. Eso no depende de $r$, así que la muestra es un aleatorio simple y $\bar y$ tiene su varianza, que es la varianza total (sobre arranque y permutación). Esa varianza total es $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]+\operatorname{Var}_\pi\bigl(E_r(\bar y\mid\pi)\bigr)$, y el segundo término es cero porque $E_r(\bar y\mid\pi)=\bar Y$ para toda permutación $\pi$. Queda $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]$, la varianza del aleatorio simple. $\blacksquare$
+**Demostración · [Proposición 5.9](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-azar).** Fijado el arranque $r$, las posiciones $r,r+k,\dots$ son $n$ posiciones fijas, y bajo una permutación uniforme el conjunto de unidades que las ocupa es un subconjunto de tamaño $n$ elegido con la misma probabilidad entre todos. Eso no depende de $r$, así que la muestra es un aleatorio simple y $\bar y$ tiene su varianza, que es la varianza total (sobre arranque y permutación). Esa varianza total es $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]+\operatorname{Var}_\pi\bigl(E_r(\bar y\mid\pi)\bigr)$, y el segundo término es cero porque $E_r(\bar y\mid\pi)=\bar Y$ para toda permutación $\pi$. Queda $E_\pi[\operatorname{Var}_r(\bar y\mid\pi)]$, la varianza del aleatorio simple.
 
 ∎
 
@@ -171,7 +171,7 @@ Lo que se ve en un marco concreto es una realización de ese orden al azar, que 
 
 **Proposición 5.10** (tendencia lineal). Si $y_i=i$ para $i=1,\dots,N$ con $N=nk$, entonces $\operatorname{Var}(\bar y)=\dfrac{k^2-1}{12}$, la del aleatorio simple es $\dfrac{(k-1)(N+1)}{12}$, y el cociente es $\dfrac{k+1}{N+1}\approx\dfrac1n$.
 
-**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-tendencia).** La muestra $r$ tiene unidades $r+jk$, $j=0,\dots,n-1$, con promedio $\bar y_r=r+k\frac{n-1}2$. La media de la población es $\frac{N+1}2=\frac{nk+1}2$, y $\bar y_r-\bar Y=r-\frac{k+1}2$. Entonces $\operatorname{Var}=\frac1k\sum_{r=1}^k\bigl(r-\frac{k+1}2\bigr)^2=\frac{k^2-1}{12}$, la varianza de la uniforme discreta en $\{1,\dots,k\}$. El aleatorio simple tiene $S^2=\frac{N(N+1)}{12}$ y $(1-\frac nN)\frac{S^2}n=\frac{k-1}k\cdot\frac{N(N+1)}{12}\cdot\frac kN=\frac{(k-1)(N+1)}{12}$. El cociente es $\frac{k^2-1}{(k-1)(N+1)}=\frac{k+1}{N+1}$. $\blacksquare$
+**Demostración · [Proposición 5.10](https://aaramirez.github.io/mate-muestreo/05-muestreo-sistematico.html#mue05-tendencia).** La muestra $r$ tiene unidades $r+jk$, $j=0,\dots,n-1$, con promedio $\bar y_r=r+k\frac{n-1}2$. La media de la población es $\frac{N+1}2=\frac{nk+1}2$, y $\bar y_r-\bar Y=r-\frac{k+1}2$. Entonces $\operatorname{Var}=\frac1k\sum_{r=1}^k\bigl(r-\frac{k+1}2\bigr)^2=\frac{k^2-1}{12}$, la varianza de la uniforme discreta en $\{1,\dots,k\}$. El aleatorio simple tiene $S^2=\frac{N(N+1)}{12}$ y $(1-\frac nN)\frac{S^2}n=\frac{k-1}k\cdot\frac{N(N+1)}{12}\cdot\frac kN=\frac{(k-1)(N+1)}{12}$. El cociente es $\frac{k^2-1}{(k-1)(N+1)}=\frac{k+1}{N+1}$.
 
 ∎
 

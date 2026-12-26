@@ -33,7 +33,7 @@ $$
 \pi_i=\frac{\binom{N-1}{n-1}}{\binom Nn}=\frac{(N-1)!}{(n-1)!\,(N-n)!}\cdot\frac{n!\,(N-n)!}{N!}=\frac nN .
 $$
 
-Las que contienen a $i$ y a $j$ son $\binom{N-2}{n-2}$, y de la misma forma $\pi_{ij}=\binom{N-2}{n-2}/\binom Nn=\dfrac{n(n-1)}{N(N-1)}$. $\blacksquare$
+Las que contienen a $i$ y a $j$ son $\binom{N-2}{n-2}$, y de la misma forma $\pi_{ij}=\binom{N-2}{n-2}/\binom Nn=\dfrac{n(n-1)}{N(N-1)}$.
 
 ∎
 
@@ -69,7 +69,7 @@ Los estimadores naturales son los del cap. 1 con $\pi_i=n/N$: el promedio de la 
 
 **Teorema 2.4** (media y total insesgados). En el MAS, $E(\bar y)=\bar Y$ y $E(\hat Y)=Y$.
 
-**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-insesgado).** $\hat Y=N\bar y=\sum_s y_i/\pi_i$ con $\pi_i=n/N$ es el estimador de Horvitz-Thompson, insesgado por el [cap. 1](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html); y $\bar y=\hat Y/N$. Directamente: $\bar y=\frac1n\sum_{i\in U}I_iy_i$ y $E\bar y=\frac1n\sum_i\frac nNy_i=\bar Y$. $\blacksquare$
+**Demostración · [Teorema 2.4](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-insesgado).** $\hat Y=N\bar y=\sum_s y_i/\pi_i$ con $\pi_i=n/N$ es el estimador de Horvitz-Thompson, insesgado por el [cap. 1](https://aaramirez.github.io/mate-muestreo/01-elementos-de-muestreo.html); y $\bar y=\hat Y/N$. Directamente: $\bar y=\frac1n\sum_{i\in U}I_iy_i$ y $E\bar y=\frac1n\sum_i\frac nNy_i=\bar Y$.
 
 ∎
 
@@ -93,7 +93,7 @@ $$
 \operatorname{Var}\Big(\sum_UI_iy_i\Big)=f(1-f)\Big[\sum_Uy_i^2-\frac1{N-1}\sum_{i\ne j}y_iy_j\Big].
 $$
 
-Con $\sum_{i\ne j}y_iy_j=Y^2-\sum_Uy_i^2$ el corchete es $\frac N{N-1}\big[\sum_Uy_i^2-Y^2/N\big]=\frac N{N-1}\sum_U(y_i-\bar Y)^2=NS^2$. Así $\operatorname{Var}(\sum_sy_i)=f(1-f)NS^2$, y al dividir entre $n^2$: $\operatorname{Var}(\bar y)=\dfrac{f(1-f)NS^2}{n^2}=\dfrac{(1-f)S^2}n$, porque $fN=n$. La del total es $N^2$ veces esa. $\blacksquare$
+Con $\sum_{i\ne j}y_iy_j=Y^2-\sum_Uy_i^2$ el corchete es $\frac N{N-1}\big[\sum_Uy_i^2-Y^2/N\big]=\frac N{N-1}\sum_U(y_i-\bar Y)^2=NS^2$. Así $\operatorname{Var}(\sum_sy_i)=f(1-f)NS^2$, y al dividir entre $n^2$: $\operatorname{Var}(\bar y)=\dfrac{f(1-f)NS^2}{n^2}=\dfrac{(1-f)S^2}n$, porque $fN=n$. La del total es $N^2$ veces esa.
 
 ∎
 
@@ -107,7 +107,7 @@ $$
 E\big[(n-1)s^2\big]=f(N-1)S^2+n\bar Y^2-(1-f)S^2-n\bar Y^2=S^2\big[n-f-1+f\big]=(n-1)S^2,
 $$
 
-usando $f(N-1)=n-f$. Dividir entre $n-1$ da $E(s^2)=S^2$, y multiplicar por $(1-f)/n$ da el segundo resultado. $\blacksquare$
+usando $f(N-1)=n-f$. Dividir entre $n-1$ da $E(s^2)=S^2$, y multiplicar por $(1-f)/n$ da el segundo resultado.
 
 ∎
 
@@ -187,7 +187,7 @@ $$
 
 Para una proporción, $S^2\approx P(1-P)\le\tfrac14$, con máximo en $P=\tfrac12$.
 
-**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-n).** $z^2(1-n/N)S^2/n\le e^2$ se escribe $z^2S^2(\tfrac1n-\tfrac1N)\le e^2$, es decir $\tfrac1n\le\tfrac{e^2}{z^2S^2}+\tfrac1N=\tfrac1{n_0}+\tfrac1N$. Se invierte. Para la proporción, $P(1-P)=\tfrac14-(P-\tfrac12)^2\le\tfrac14$. $\blacksquare$
+**Demostración · [Proposición 2.9](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-n).** $z^2(1-n/N)S^2/n\le e^2$ se escribe $z^2S^2(\tfrac1n-\tfrac1N)\le e^2$, es decir $\tfrac1n\le\tfrac{e^2}{z^2S^2}+\tfrac1N=\tfrac1{n_0}+\tfrac1N$. Se invierte. Para la proporción, $P(1-P)=\tfrac14-(P-\tfrac12)^2\le\tfrac14$.
 
 ∎
 
@@ -232,7 +232,7 @@ $$
 \operatorname{Var}(\bar y_d)=S_d^2\,E\Big[\frac1{n_d}-\frac1{N_d}\Big]\approx\frac{(1-f)S_d^2}{nP_d}.\tag{2.5}
 $$
 
-**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-dominio).** Las muestras de tamaño $n$ cuyo conjunto de miembros del grupo es $s_d$ (con $|s_d|=m$) son $\binom{N-N_d}{n-m}$ para cada $s_d$, el mismo número, así que dado $n_d=m$ todas las $s_d$ de tamaño $m$ son igual de probables: un MAS del grupo. Aplicar a ese MAS el teorema de la varianza de este capítulo, con $N_d$ en lugar de $N$ y $m$ en lugar de $n$, da la varianza condicional, y la esperanza condicional $\bar Y_d$ no depende de $n_d$, así que la esperanza total es $\bar Y_d$. La varianza total es la esperanza de la condicional (más la varianza de la esperanza condicional, que es cero). La aproximación pone $n_d\approx nP_d$ en $1/n_d$, y $\frac1{nP_d}-\frac1{N_d}=\frac{1-f}{nP_d}$. $\blacksquare$
+**Demostración · [Proposición 2.10](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html#mue02-dominio).** Las muestras de tamaño $n$ cuyo conjunto de miembros del grupo es $s_d$ (con $|s_d|=m$) son $\binom{N-N_d}{n-m}$ para cada $s_d$, el mismo número, así que dado $n_d=m$ todas las $s_d$ de tamaño $m$ son igual de probables: un MAS del grupo. Aplicar a ese MAS el teorema de la varianza de este capítulo, con $N_d$ en lugar de $N$ y $m$ en lugar de $n$, da la varianza condicional, y la esperanza condicional $\bar Y_d$ no depende de $n_d$, así que la esperanza total es $\bar Y_d$. La varianza total es la esperanza de la condicional (más la varianza de la esperanza condicional, que es cero). La aproximación pone $n_d\approx nP_d$ en $1/n_d$, y $\frac1{nP_d}-\frac1{N_d}=\frac{1-f}{nP_d}$.
 
 ∎
 

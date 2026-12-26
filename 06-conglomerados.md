@@ -47,7 +47,7 @@ $$
 
 donde $\bar Y_i$ es la media de la manzana $i$ en la población. Un estimador insesgado de la varianza es $(1-\frac nK)\,s_b^2/n$, con $s_b^2$ la varianza de las $n$ medias muestrales. El factor $1-n/K$ es la **corrección por finitud** (*finite population correction*, `fpc` en el código de la práctica).
 
-**Demostración · [Teorema 6.2](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-igual).** Como todas las manzanas tienen $M$ hogares, $\bar Y=\frac1K\sum_i\bar Y_i$ y $\bar y_{cl}$ es la media de un aleatorio simple de $n$ elementos de la población de $K$ valores $\bar Y_1,\dots,\bar Y_K$. Por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), esa media es insesgada para $\bar Y$ con la varianza escrita, y $s_b^2$ es insesgada para $S_b^2$. $\blacksquare$
+**Demostración · [Teorema 6.2](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-igual).** Como todas las manzanas tienen $M$ hogares, $\bar Y=\frac1K\sum_i\bar Y_i$ y $\bar y_{cl}$ es la media de un aleatorio simple de $n$ elementos de la población de $K$ valores $\bar Y_1,\dots,\bar Y_K$. Por el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html), esa media es insesgada para $\bar Y$ con la varianza escrita, y $s_b^2$ es insesgada para $S_b^2$.
 
 ∎
 
@@ -79,7 +79,7 @@ $$
 \operatorname{Var}(\bar y_{cl})=\Bigl(1-\frac nK\Bigr)\frac{S_b^2}{n}=\Bigl(1-\frac nK\Bigr)\frac{S^2}{nM}\cdot\frac{(N-1)[1+(M-1)\rho]}{N-M},
 $$
 
-y el aleatorio simple de $nM$ hogares tiene $(1-\frac{nM}N)\frac{S^2}{nM}$ con el mismo $1-\frac nK=1-\frac{nM}N$. El cociente es la fórmula. Como $\frac{N-1}{N-M}\approx1$ cuando hay muchas manzanas, $\operatorname{deff}\approx1+(M-1)\rho$. $\blacksquare$
+y el aleatorio simple de $nM$ hogares tiene $(1-\frac{nM}N)\frac{S^2}{nM}$ con el mismo $1-\frac nK=1-\frac{nM}N$. El cociente es la fórmula. Como $\frac{N-1}{N-M}\approx1$ cuando hay muchas manzanas, $\operatorname{deff}\approx1+(M-1)\rho$.
 
 ∎
 
@@ -219,7 +219,7 @@ $$
 
 **Proposición 6.4** (el estimador insesgado del total). $\hat Y_u$ es insesgado para $Y$ y $\operatorname{Var}(\hat Y_u)=K^2\bigl(1-\frac nK\bigr)\dfrac{S_Y^2}{n}$, con $S_Y^2=\frac1{K-1}\sum_i(Y_i-\bar Y_K)^2$ la varianza de los totales de manzana y $\bar Y_K=Y/K$.
 
-**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-insesgado).** Es $K$ veces la media de un aleatorio simple de $n$ de los $K$ totales $Y_i$; se aplica el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html). $\blacksquare$
+**Demostración · [Proposición 6.4](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-insesgado).** Es $K$ veces la media de un aleatorio simple de $n$ de los $K$ totales $Y_i$; se aplica el [cap. 2](https://aaramirez.github.io/mate-muestreo/02-muestreo-aleatorio-simple.html).
 
 ∎
 
@@ -255,7 +255,7 @@ $$
 
 con estimador insesgado $\frac1{n(n-1)}\sum_t\bigl(Y_{i_t}/p_{i_t}-\hat Y_{HH}\bigr)^2$.
 
-**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-hh).** Los $Z_t=Y_{i_t}/p_{i_t}$ son independientes e idénticamente distribuidos con $E Z_t=\sum_ip_i\,Y_i/p_i=Y$ y $\operatorname{Var}Z_t=\sum_ip_i(Y_i/p_i-Y)^2$. Entonces $\hat Y_{HH}=\bar Z$ tiene esperanza $Y$ y varianza $\operatorname{Var}(Z_t)/n$. La varianza muestral de $Z_1,\dots,Z_n$ es insesgada para $\operatorname{Var}Z_t$, y dividida entre $n$ da el estimador. $\blacksquare$
+**Demostración · [Teorema 6.6](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-hh).** Los $Z_t=Y_{i_t}/p_{i_t}$ son independientes e idénticamente distribuidos con $E Z_t=\sum_ip_i\,Y_i/p_i=Y$ y $\operatorname{Var}Z_t=\sum_ip_i(Y_i/p_i-Y)^2$. Entonces $\hat Y_{HH}=\bar Z$ tiene esperanza $Y$ y varianza $\operatorname{Var}(Z_t)/n$. La varianza muestral de $Z_1,\dots,Z_n$ es insesgada para $\operatorname{Var}Z_t$, y dividida entre $n$ da el estimador.
 
 ∎
 
@@ -265,7 +265,7 @@ Si $Y_i$ es **proporcional** a $M_i$, $Y_i/p_i=NY_i/M_i$ es constante y la varia
 
 **Proposición 6.7** (el método de Lahiri). En cada intento, la probabilidad de aceptar la manzana $i$ es $\frac1K\frac{M_i}{M_{\max}}$ y la de aceptar alguna es $\bar M/M_{\max}$. Dado que se acepta, $P(i)=M_i/N$.
 
-**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-lahiri).** Aceptar $i$ exige elegirla ($1/K$) y que $r\le M_i$ ($M_i/M_{\max}$). Sumando, $\sum_i\frac{M_i}{KM_{\max}}=\frac{\bar M}{M_{\max}}$. El cociente es $\frac{M_i/(KM_{\max})}{\bar M/M_{\max}}=\frac{M_i}{K\bar M}=\frac{M_i}N$. $\blacksquare$
+**Demostración · [Proposición 6.7](https://aaramirez.github.io/mate-muestreo/06-conglomerados.html#mue06-lahiri).** Aceptar $i$ exige elegirla ($1/K$) y que $r\le M_i$ ($M_i/M_{\max}$). Sumando, $\sum_i\frac{M_i}{KM_{\max}}=\frac{\bar M}{M_{\max}}$. El cociente es $\frac{M_i/(KM_{\max})}{\bar M/M_{\max}}=\frac{M_i}{K\bar M}=\frac{M_i}N$.
 
 ∎
 
